@@ -34,7 +34,7 @@ export const owned: Step[] = [
 
 export const sprintsHero: Hero = {
   eyebrow: 'Sprints',
-  title: 'Senior work, on a *fixed date.*',
+  title: 'Senior work, on a fixed *date.*',
   line: 'Fixed scope, a day-by-day plan, and the creative director on every call. Start with an Audit if you’re not sure which you need.',
   image: { src: '/explore/design-a/assets/sprints-hero-galaxy.webp', w: 1152, h: 768, pos: 'center 95%' },
   ctas: [{ label: 'Start a sprint', href: TALK, style: 'light' }, { label: 'Start with an Audit', href: AUDIT_FREE, style: 'light-o' }],
@@ -63,7 +63,7 @@ const bookCall: Btn = { label: 'Book a call', href: AUDIT_CALL, style: 'light' }
 export const brandSprint = {
   hero: {
     eyebrow: 'Sprints · 02 · Brand Sprint',
-    title: 'A brand in *ten working days.*',
+    title: 'A brand in ten working *days.*',
     line: 'Logo system, color, type and real pieces of your brand in use, plus the guidelines and files your team needs to run with it. [[To come: how many applications]]',
     image: { src: '/explore/design-a/assets/sprints-hero-galaxy-2.webp', w: 1152, h: 768, pos: 'center 15%' },
     ctas: [bookCall, { label: 'See what’s included', href: '#included', style: 'light-o' }],
@@ -78,7 +78,7 @@ export const brandSprint = {
   ] as [string, string][],
   parts: {
     eyebrow: 'What you walk away with',
-    title: 'Three parts. *You choose.*',
+    title: 'Three parts. You *choose.*',
     side: 'The same for every Brand Sprint. Only the applications change, and you pick those at kickoff. [[To come: how many applications]]',
     cards: [
       { name: 'The identity', intro: 'The core system everything else is built from.', items: ['Logo, wordmark and mark', 'Color for screen and print', 'Type system', 'Image direction', 'One graphic element'] },
@@ -88,7 +88,7 @@ export const brandSprint = {
   },
   menu: {
     eyebrow: 'The menu',
-    title: 'Choose *your pieces.*',
+    title: 'Choose your *pieces.*',
     side: 'The pieces you need for what you’re launching. Chosen at kickoff, finished by day 10.',
     items: [
       ['Website hero', 'Desktop and mobile'], ['Product or app screen', 'One key screen'], ['Pitch deck template', 'Ten master slides'],
@@ -98,7 +98,7 @@ export const brandSprint = {
   },
   runs: {
     eyebrow: 'How it runs',
-    title: 'Ten days, *start to finish.*',
+    title: 'Ten days, start to *finish.*',
     side: 'A short questionnaire before day 1. Decisions happen on live calls, and nothing sits waiting for feedback.',
     decisionDays: [1, 3, 5, 8, 10],
     days: [
@@ -111,14 +111,14 @@ export const brandSprint = {
   },
   fit: {
     eyebrow: 'Is it right for you?',
-    title: 'Fast decisions, *fast brand.*',
+    title: 'Fast decisions, fast *brand.*',
     side: 'A sprint works when decisions can happen quickly. If that’s hard right now, a slower project may suit you better.',
     good: ['You’re launching or relaunching in the next three months', 'The people who decide can join a one-hour call', 'You want a system your team can run without us', 'Your positioning is clear, or you add a strategy day'],
     not: ['You need research across many stakeholders first', 'Every decision needs a committee’s sign-off', 'You’d like ten logo options to choose from', 'You’re rebranding a large family of products at once'],
   },
   yours: {
     eyebrow: 'Everything is yours',
-    title: 'One fixed price. *No surprises.*',
+    title: 'One fixed price. No *surprises.*',
     steps: [
       { k: '', t: 'In your name', p: 'Final files, source files and rights to the finished identity are yours at handover.' },
       { k: '', t: 'Recorded walkthrough', p: 'Every handover comes with a video of how to use it.' },
@@ -138,14 +138,14 @@ export const brandSprint = {
   ],
   others: {
     eyebrow: 'Other sprints',
-    title: 'Same model, *different job.*',
+    title: 'Same model, different *job.*',
     side: 'Fixed scope, fixed dates, one price, every time.',
     slugs: ['web-sprint', 'launch-film', 'creative-retainer'],
     lines: { 'creative-retainer': 'After launch, keep the same team: one request at a time, the same senior eye.' } as Record<string, string>,
   },
   cta: {
     eyebrow: 'Start a Brand Sprint',
-    title: 'Let’s talk about *your brand.*',
+    title: 'Let’s talk about your *brand.*',
     lead: 'Book a call [[To come: call length]]. We’ll check the fit, confirm the sprint and agree your start week.',
     ctas: [{ label: 'Book a call', href: AUDIT_CALL, style: 'teal' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'dark-o' }],
   } as Cta,

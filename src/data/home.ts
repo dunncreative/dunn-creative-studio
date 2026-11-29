@@ -6,9 +6,9 @@ import { AUDIT_FREE, TALK } from '../lib/site';
 
 export const homeHero: Hero = {
   eyebrow: 'Brand · Web & Digital · Film & Motion · AI',
-  title: 'Big-studio craft.\n*Small-studio care.*',
+  title: 'Big-studio craft.\nSmall-studio *care.*',
   // Live line (the buyer sentence Freeman settled, docs/duet/), same as the artboard.
-  line: 'Dunn Creative works with founder-led and family-run businesses whose brand hasn’t caught up with their work: outdoor and lifestyle brands, filmmakers and athletes, wellness studios and retreats, and established local companies ready to modernize.',
+  line: 'Dunn Creative works with founder-led and family-run businesses whose brand hasn’t caught up with their work: outdoor and lifestyle brands, filmmakers and athletes, creators and artists, and established local companies ready to modernize.',
   wideLine: true,
   // README hero mapping (proposed by Claude, Freeman can swap): dunncreative-website-hero-image-1.
   image: { src: '/explore/design-a/assets/heroes/home-hero-cd-book.webp', w: 1536, h: 1024, pos: 'center 40%' },
@@ -38,7 +38,7 @@ export const whoYouWorkWith = {
   // The portrait live on Home (public/v2/assets/chris-portrait.webp).
   img: { src: '/v2/assets/chris-portrait.webp', alt: 'Christopher Dunn', w: 900, h: 900 },
   eyebrow: 'Who you work with',
-  title: 'Every project is directed by Chris Dunn. *AI does the legwork.* People do the thinking.',
+  title: 'Every project is directed by Chris Dunn. AI does the *legwork.* People do the thinking.',
   body: '20+ years in creative direction, brand, web and content, most of it in action sports, film and lifestyle, where the work has to look as good as the footage.',
 };
 

@@ -42,10 +42,10 @@ Home, Services, AI, About, Work, Case study, Lab, Contact and Websites layouts i
 
 ## Decided by Freeman (24 Nov 2026)
 
-**Who Dunn Creative is for (use this sentence as written):**
+**Who Dunn Creative is for (use this sentence as written; Freeman changed "wellness studios and retreats" to "creators and artists" on 27 Nov):**
 
 > Dunn Creative works with founder-led and family-run businesses whose brand hasn't caught up with their
-> work: outdoor and lifestyle brands, filmmakers and athletes, wellness studios and retreats, and established
+> work: outdoor and lifestyle brands, filmmakers and athletes, creators and artists, and established
 > local companies ready to modernize.
 
 Internal version, for agents and outreach only: founder-led businesses of 1–50 people with a real product or

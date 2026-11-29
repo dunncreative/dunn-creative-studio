@@ -18,7 +18,7 @@ export const aboutHero: Hero = {
 
 export const aboutWhat = {
   eyebrow: '01 · What Dunn Creative is',
-  title: 'Small studio. Senior judgment. *Bigger output.*',
+  title: 'Small studio. Senior judgment. Bigger *output.*',
   side: 'Big-studio craft without the layers. You work with the person who makes the calls, and the work moves at the speed of a small team.',
   cards: [
     { name: 'The studio', line: `A brand and digital studio in ${PLACE}, working with clients local, national and remote.` },

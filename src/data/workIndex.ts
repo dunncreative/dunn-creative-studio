@@ -46,7 +46,7 @@ export const work: WorkEntry[] = [
 
 export const workHero: Hero = {
   eyebrow: 'Work · 6 projects',
-  title: 'Work that *holds up.*',
+  title: 'Work that *holds* up.',
   line: 'Brands, websites and films for founder-led businesses, outdoor brands and filmmakers. 20+ years of it, from Teton Gravity Research to a home builder in Star Valley.',
   // README hero mapping (proposed by Claude, Freeman can swap): Dunn-Creative-Graphics-Armor-009-Wide.
   image: { src: '/explore/design-a/assets/heroes/work-hero-cd-armor.webp', w: 1536, h: 1024, pos: 'center 40%' },
@@ -60,7 +60,7 @@ export const workFilters = ['brand-identity', 'web-digital', 'marketing-creative
 export const workCta: { cta: Cta; image: HeroImage; steps: Step[] } = {
   cta: {
     eyebrow: 'Next project',
-    title: 'Let’s make the brand *match the work.*',
+    title: 'Let’s make the brand match the *work.*',
     lead: 'Brand, web, film and AI under one creative director. Tell us what you’re building, and we’ll come back with a plan.',
     ctas: [{ label: 'Start a project', href: TALK, style: 'teal' } as Btn, { label: 'Get a free audit', href: AUDIT_FREE, style: 'light-o' } as Btn],
   },
