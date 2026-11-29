@@ -36,11 +36,10 @@ import { nn } from '../lib/rich';
         <label class="a-label">What’s the main goal?<textarea class="a-field" name="goal" rows="4"></textarea></label>
         <div class="a-btns"><button type="submit" class="a-btn is-ink">Send</button><p class="a-status" role="status" aria-live="polite" data-contact-status></p></div>
       </form>
-      <div>
+      <div class="a-panel a-next">
         <p class="a-eyebrow">What happens next</p>
-        <ol class="a-timeline" style="margin-top:16px">{nextSteps.map((s, i) => <li><span>{nn(i + 1)}</span><div><b>{s.t}</b><p>{s.p}</p></div></li>)}</ol>
-        <p class="a-eyebrow" style="margin-top:32px">Or write directly</p>
-        <p style="margin-top:8px"><a class="a-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> <span style="color:var(--a-g600)">· {PLACE}</span></p>
+        <ol class="a-timeline" style="margin-top:20px">{nextSteps.map((s, i) => <li><span>{nn(i + 1)}</span><div><b>{s.t}</b><p>{s.p}</p></div></li>)}</ol>
+        <p class="a-panel__note" style="margin-top:32px">Or write directly<br /><a class="a-link" href={`mailto:${EMAIL}`}>{EMAIL}</a> · {PLACE}</p>
       </div>
     </div>
   </ASection>
@@ -48,7 +47,7 @@ import { nn } from '../lib/rich';
   <ASection id="audit" title="Other ways to *start*" size="md" space="tight end">
     <ul class="a-cards is-narrow">
       {otherWays.map((w, i) => (
-        <li class={`a-card${i === 2 ? ' is-dk' : ''}`} data-way={w.id}>
+        <li class="a-card" data-way={w.id}>
           <span class="a-num">{nn(i + 1)}</span>
           <h3 class="a-d a-card__name">{w.name}</h3>
           <p class="a-card__line">{w.line}</p>

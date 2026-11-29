@@ -405,6 +405,11 @@ select.a-field{appearance:none;background-image:linear-gradient(45deg,transparen
 .a-timeline span{font-size:13px;color:var(--a-teal-deep);padding-top:3px}
 .a-timeline b{display:block;font-weight:500;font-size:17px}
 .a-timeline p{margin:4px 0 0;color:var(--a-g600);font-size:15px;line-height:1.5}
+/* Timeline inside a black panel (Contact 'What happens next', contact-a PNG). */
+.a-next{padding:clamp(28px,4vw,48px);align-self:start}
+.a-panel .a-timeline li{border-top-color:var(--a-g700)}
+.a-panel .a-timeline span{color:var(--a-teal)}
+.a-panel .a-timeline p{color:var(--a-g400)}
 .a-two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
 @media (max-width:900px){.a-two{grid-template-columns:1fr}}
 

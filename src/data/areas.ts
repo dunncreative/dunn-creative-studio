@@ -91,7 +91,7 @@ export const areas: Area[] = [
       },
       buy: {
         eyebrow: 'How to buy it',
-        title: 'The Brand Sprint. *Two weeks.*',
+        title: 'The Brand Sprint. Two *weeks.*',
         side: 'Fixed scope, fixed date. Everything is yours from day one.',
         // Settled (Freeman): check-ins on days 1, 3, 5, 8 and 10.
         steps: [
@@ -149,7 +149,7 @@ export const areas: Area[] = [
       },
       buy: {
         eyebrow: 'How to buy it',
-        title: 'The Web Sprint. *Two or four weeks.*',
+        title: 'The Web Sprint. Two or four *weeks.*',
         side: 'A landing page in two weeks, or a site of up to five pages in four. Draft terms.',
         steps: [
           { k: 'Day 1', t: 'Kickoff', p: 'Sitemap and page goals agreed.' },
@@ -177,7 +177,7 @@ export const areas: Area[] = [
       description: 'Ads, social, email, decks, print and packaging from Dunn Creative: one brand, every channel.',
       hero: {
         eyebrow: 'Services · 03 · Marketing Creative',
-        title: 'One brand, *every channel.*',
+        title: 'One brand, every *channel.*',
         line: 'The everyday work that keeps a brand in front of people: ads, social, email, decks, print and packaging.',
         image: { src: '/explore/design-a/assets/heroes/marketing-creative-hero-hoverboard.webp', w: 1152, h: 768, pos: 'center 45%' },
         ctas: [{ label: 'Start a marketing project', href: TALK, style: 'light' }, auditBtn('light-o')],
@@ -274,7 +274,7 @@ export const areas: Area[] = [
         ctas: [{ label: 'Start a Creative Retainer', href: TALK, style: 'teal' }, { label: 'See all sprints', href: '/sprints/', style: 'dark-o' }],
       },
       paired: ['marketing-creative', 'ai-for-teams'],
-      cta: { title: 'Want AI in your creative, *done properly?*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] },
+      cta: { title: 'Want AI in your creative, done *properly?*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] },
     },
   },
   {
@@ -288,7 +288,7 @@ export const areas: Area[] = [
       description: 'Practical AI for creative and marketing teams from Dunn Creative: workflows, training and strategy, set up in the tools you already use.',
       hero: {
         eyebrow: 'Services · 06 · AI for Teams',
-        title: 'Our pipeline, *your team.*',
+        title: 'Our pipeline, your *team.*',
         line: 'Practical AI for creative and marketing teams: the workflows, the training and the strategy, set up in the tools you already use.',
         image: { src: '/explore/design-a/assets/heroes/ai-for-teams-hero.webp', w: 1152, h: 768, pos: 'center 40%' },
         ctas: [{ label: 'Start an AI Workflow Sprint', href: TALK, style: 'light' }, { label: 'Schedule an AI consultation', href: '/contact/?way=call#audit', style: 'light-o' }],
@@ -304,7 +304,7 @@ export const areas: Area[] = [
       ],
       extra: {
         eyebrow: 'How the pipeline works',
-        title: 'Human creativity. *AI acceleration.*',
+        title: 'Human creativity. AI *acceleration.*',
         side: 'AI drafts, versions and resizes. A person directs every step, and taste decides what ships.',
         steps: [
           { k: '01', t: 'AI does the legwork', p: 'First drafts, versions and variations, resizes and production, checks against the brand.' },
@@ -314,7 +314,7 @@ export const areas: Area[] = [
       },
       buy: {
         eyebrow: 'How to buy it',
-        title: 'The AI Workflow Sprint. *Two weeks.*',
+        title: 'The AI Workflow Sprint. Two *weeks.*',
         side: 'We map how your team makes creative work, then set up and hand over an AI pipeline that fits it. Draft terms.',
         steps: [
           { k: 'Day 1', t: 'Kickoff', p: 'We walk through your current workflow and tools.' },
@@ -327,7 +327,7 @@ export const areas: Area[] = [
         ctas: [{ label: 'Start an AI Workflow Sprint', href: TALK, style: 'teal' }, { label: 'See all sprints', href: '/sprints/', style: 'dark-o' }],
       },
       paired: ['ai-creative', 'marketing-creative'],
-      cta: { title: 'Start small. *Scale when it works.*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] },
+      cta: { title: 'Start small. Scale when it *works.*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] },
     },
   },
 ];
