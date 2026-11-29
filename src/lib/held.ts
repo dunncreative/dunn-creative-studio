@@ -157,9 +157,15 @@ export const held = {
   },
   'lab-posts': {
     label: 'Lab pieces and dates',
-    ask: 'Which Lab pieces go up first, and when? (Celtic / triskele, Hoverboarding, Money history, Client Zero, Agent studio, Workflows.)',
+    ask: 'Which Lab pieces go up first, and when? (Celtic / triskele, Hoverboarding, The Financial Renaissance, Client Zero, Agent studio, Workflows.)',
     pages: ['Home', 'Lab', 'AI'],
     meanwhile: 'Titles from the wireframe, no dates. Live site (CONTEXT=production): each Lab story page shows its title and one line, “Full story coming soon.” Deploy Previews keep the full story template with “To come” chips (v04 · 10 QA).',
+  },
+  'financial-renaissance': {
+    label: 'The Financial Renaissance: chapter lines and two cards',
+    ask: 'The Financial Renaissance (/lab/financial-renaissance/): (1) one intro line per chapter, from the fact-checked In-Depth Timeline doc (the overnight build could not open Claude Docs, so none are written); (2) which file is the clean 2009 "Birth of Bitcoin" card (book p55); it is not in Select-Images-PNG-fixed; (3) the Continental currency card stays out until its portrait is fixed.',
+    pages: ['Lab: The Financial Renaissance'],
+    meanwhile: 'Freeman\'s 27 corrected cards are in (WebP, AI-directed illustrations), in six chapters plus the Rome vs United States close. Chapter lines show as "To come" chips on Deploy Previews and are left out on production. The 2009 slot is a marked placeholder on previews only. Continental is left out.',
   },
   newsletter: {
     label: 'email tool and send rhythm',

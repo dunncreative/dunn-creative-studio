@@ -18,7 +18,8 @@ export const lab: LabPiece[] = [
   { slug: 'client-zero', kind: 'rnd', label: 'R&D note', title: 'Client Zero: rebuilding our own site with an agent studio', sections: rndSections },
   { slug: 'celtic-triskele', kind: 'series', label: 'Series', title: 'Celtic / triskele', sections: seriesSections },
   { slug: 'hoverboarding', kind: 'series', label: 'Series', title: 'Hoverboarding', sections: seriesSections },
-  { slug: 'money-history', kind: 'series', label: 'Series', title: 'Money history', sections: seriesSections },
+  // Was 'Money history' (/lab/money-history/, redirected). Title and subtitle locked by Freeman, 29 Nov.
+  { slug: 'financial-renaissance', kind: 'series', label: 'Series', title: 'The Financial Renaissance', sections: seriesSections },
   { slug: 'agent-studio', kind: 'rnd', label: 'R&D note', title: 'Agent studio', sections: rndSections },
   { slug: 'workflows', kind: 'rnd', label: 'R&D note', title: 'Workflows', sections: rndSections },
   { slug: 'field-guide', kind: 'guide', label: 'Field guide', title: 'Field guide', titleHeld: true, sections: guideSections },

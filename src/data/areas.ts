@@ -190,7 +190,7 @@ export const areas: Area[] = [
         { name: 'Ad creative', line: 'Static, animated and video ads for every channel, with variations to test.', caps: ['Static ads', 'Animated ads', 'Video ads', 'Size sets', 'Test variations'] },
         { name: 'Social media creative', line: 'Posts, stories and short motion that look like you on every platform.', caps: ['Static posts', 'Motion posts', 'Stories and reels', 'Templates', 'Launch content'] },
         { name: 'Email design and campaigns', line: 'Branded templates and campaigns, designed to be read.', caps: ['Email templates', 'Campaign design', 'Newsletters', 'Launch emails'] },
-        { name: 'Decks and reports', line: 'Pitch decks, sales presentations and reports that tell the story clearly.', caps: ['Pitch decks', 'Sales presentations', 'Deck templates', 'eBooks', 'Reports'] },
+        { name: 'Decks and reports', line: 'Pitch decks, sales presentations and reports that tell the story clearly.', caps: ['Pitch decks', 'Sales presentations', 'Deck templates', 'Reports'] },
         { name: 'Print and collateral', line: 'The printed pieces that still matter, matched to the screen.', caps: ['Brochures', 'Business cards', 'Signage', 'Posters'] },
         { name: 'Packaging and merch', line: 'Packaging and merchandise that carry the brand off the screen.', caps: ['Packaging', 'Labels', 'Apparel', 'Merch'], dark: true },
       ],

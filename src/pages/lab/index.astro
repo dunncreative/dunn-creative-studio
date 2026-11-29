@@ -34,7 +34,7 @@ const title = (p: LabPiece) => (p.titleHeld ? (SHOW_HELD ? 'Field guide title to
             </div>
             <p class="a-eyebrow">{p.label}</p>
             <h2 class="a-d a-wcard__name">{title(p)}</h2>
-            <p class="a-wcard__line" set:html={post?.line && SHOW_HELD ? rich(`${post.line} [[Placeholder line]]`) : rich('[[To come: one line]]')} />
+            <p class="a-wcard__line" set:html={post?.ready && post.line ? rich(post.line) : post?.line && SHOW_HELD ? rich(`${post.line} [[Placeholder line]]`) : rich('[[To come: one line]]')} />
           </a></li>
         );
       })}

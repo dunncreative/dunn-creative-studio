@@ -20,17 +20,88 @@ export interface LabBlock {
 export interface LabPost {
   /** One line for the hero and the Lab card. Placeholder until Freeman writes it. */
   line?: string;
-  hero?: { src: string; pos: string; w: number; h: number };
+  hero?: { src: string; pos: string; w: number; h: number; tag?: string };
   card?: LabImage;
   facts: [string, string][];
   blocks: LabBlock[];
   ai: string;
+  /** Freeman has locked the title and line: production shows the line and the chapters (not "Full story coming soon."). */
+  ready?: boolean;
+  /** Timeline posts (The Financial Renaissance): chapters of cards in a swipeable row, with a jump strip. */
+  chapters?: LabChapter[];
+  /** The card the timeline closes on. */
+  closing?: LabCard;
+  closingTitle?: string;
 }
+/** One card on a timeline post: the moment's dates and name (as printed on the card), and the image. */
+export interface LabCard { date: string; name: string; src?: string; alt?: string; held?: string }
+export interface LabChapter { id: string; title: string; span: string; line?: string; cards: LabCard[] }
 // Freeman's full Celtic / triskele set (21 images, Dropbox 00_Brand-Brain/References/Lab-Posts/Celtic-Triskele/).
 const T = '/lab/celtic-triskele/';
 const t = (n: number, alt: string): LabImage => ({ src: `${T}celtic-triskele-${n}.webp`, alt });
 
+
+// The Financial Renaissance (v04 · 6, #50): Freeman's 27 corrected cards (29 Nov, Dropbox 00_Brand-Brain/References/
+// Lab-Posts/FINANCIAL-RENAISSANCE/Select-Images-PNG-fixed/), WebP in public/lab/financial-renaissance/. Every card is an
+// AI-directed illustration; each caption is the card's own date and title. Chapter names are from the Lab post plan in
+// task #50. Chapter intro lines wait on the In-Depth Timeline doc (held: financial-renaissance).
+const FR = '/lab/financial-renaissance/';
+const fr = (file: string, date: string, name: string): LabCard => ({ date, name, src: `${FR}${file}.webp`, alt: `Illustrated timeline card: ${date}, ${name}` });
+const finRen: LabPost = {
+  line: '5,000 years of money, from cowrie shells to Bitcoin.',
+  ready: true,
+  hero: { src: FR + 'hero-cards.webp', pos: 'center 0%', w: 2416, h: 608, tag: 'AI-directed illustrations' },
+  card: { src: FR + 'hero-cards.webp', alt: 'Six illustrated cards from The Financial Renaissance timeline' },
+  facts: [['Type', 'Series'], ['Topic', 'The history of money'], ['Tools', '[[To come: tools]]'], ['AI use', 'AI-directed illustrations'], ['Year', '[[To come: year]]']],
+  blocks: [],
+  ai: 'Every card in this series is an AI-directed illustration.',
+  chapters: [
+    { id: 'before-coins', title: 'Before *coins*', span: '3000–1000 BCE', cards: [
+      fr('3000-1000-BCE-proto-money', '3000–1000 BCE', 'Proto-money'),
+    ] },
+    { id: 'coins-and-empires', title: 'Coins and *empires*', span: '600 BCE–907 CE', cards: [
+      fr('c630BCE-age-of-metal-coinage', '600 BCE–500 CE', 'The age of metal coinage'),
+      fr('509BCE-476CE-roman-currency', '3rd century BCE–5th century CE', 'Roman currency'),
+      fr('618-907-tang-dynasty-flying-cash', '618–907', 'Tang dynasty China'),
+    ] },
+    { id: 'silver-and-the-first-banks', title: 'Silver and the first *banks*', span: '1497–1694', cards: [
+      fr('1497-spains-silver-empire', '1497', 'Spain’s silver empire'),
+      fr('1694-bank-of-england', '1694', 'Britain’s sterling standard'),
+    ] },
+    { id: 'americas-money-fights', title: 'America’s money *fights*', span: '1791–1900', cards: [
+      fr('1791-first-bank-of-the-united-states', '1791', 'First Bank of the United States'),
+      fr('1816-second-bank-of-the-united-states', '1816', 'Second Bank of the United States'),
+      fr('1819-panic-of-1819', '1819', 'Panic of 1819'),
+      fr('1837-1863-free-banking-era', '1837–1863', 'Free banking era'),
+      fr('1862-1865-greenback-era', '1862–1865', 'The greenback era'),
+      fr('1863-1864-national-banking-acts', '1863–64', 'National Banking Acts'),
+      fr('1873-coinage-act-crime-of-73', '1873', 'Coinage Act (‘Crime of ’73’)'),
+      fr('1893-panic-of-1893', '1893', 'The Panic of 1893'),
+      fr('1896-cross-of-gold-speech', '1896', 'Cross of Gold speech'),
+      fr('1900-us-gold-standard-act', '1900', 'U.S. Gold Standard Act'),
+    ] },
+    { id: 'gold-to-dollar', title: 'Gold to *dollar*', span: '1907–1971', cards: [
+      fr('1907-1944-rise-of-modern-central-banks', '1907–1944', 'Rise of modern central banks'),
+      fr('1913-federal-reserve-act', '1913', 'Federal Reserve Act'),
+      fr('1921-1923-weimar-hyperinflation', '1921–1923', 'Weimar Republic hyperinflation'),
+      fr('1929-1939-the-great-depression', '1929–39', 'The Great Depression'),
+      fr('1933-fdr-gold-order', '1933', 'FDR’s gold confiscation'),
+      fr('1913-1971-central-banking-and-fiat', '1913–1971', 'Central banking and fiat consolidation'),
+    ] },
+    { id: 'fiat-and-digital-money', title: 'The fiat era and digital *money*', span: '1971–2025', cards: [
+      fr('1971-2008-the-fiat-era', '1971–2008', 'The fiat era'),
+      fr('1999-repeal-of-glass-steagall', '1999', 'Repeal of the Glass-Steagall Act'),
+      { date: '2009', name: 'Birth of Bitcoin', held: 'To come: the clean 2009 card' },
+      fr('2020-2023-pandemic-stimulus-and-inflation', '2020–2023', 'Pandemic stimulus and inflation'),
+      fr('2025-strategic-bitcoin-reserve', '2025', 'Strategic Bitcoin Reserve'),
+    ] },
+  ],
+  closingTitle: 'Rome vs. United *States*',
+  closing: fr('rome-vs-united-states', 'Rome vs. United States', 'Imperial currencies'),
+};
+
 export const labPosts: Record<string, LabPost> = {
+  'financial-renaissance': finRen,
   'celtic-triskele': {
     line: 'Three spirals, one centre. An AI-directed series on the oldest Celtic mark and the worlds it holds.',
     hero: { src: T + 'celtic-triskele-8.webp', pos: 'center 40%', w: 1200, h: 800 },

@@ -17,6 +17,12 @@
   to = "/services/web-digital/"
   status = 301
 
+# v04 · 6 (#50): the Money history Lab piece is now The Financial Renaissance (Freeman, 29 Nov: title locked).
+[[redirects]]
+  from = "/lab/money-history/"
+  to = "/lab/financial-renaissance/"
+  status = 301
+
 # 24 Nov page picks: four case studies only, and three service pages. Older routes point to their new homes.
 # (302s: the content files stay in the repo and these can come back.)
 # v04 · 10 sent /services/ai-creative/ and /services/ai-for-teams/ to /ai/. v04 · 12 (Freeman's 27 Nov picks)
