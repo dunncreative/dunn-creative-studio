@@ -6,7 +6,8 @@
 // there that came from the same selects. Mountain Mind: three pages of the website and marketing plan PDF,
 // rendered as images. Asymbol: the Union bindings newsletter is in the selects twice; it is used once.
 // Ironwood Homes: every scene mockup is AI-made (the AI-Directed Brand Imagery folder) and carries an AI
-// label (ai: true).
+// label (ai: true). The business card is Dunn Creative's own design, not an AI mockup (Freeman, 29 Nov), so it
+// sits in its own chapter with no AI label. The Logo design tiles are cut from logo-suite-light (Freeman, 29 Nov).
 
 export interface CsImage { src: string; alt: string; w: number; h: number; caption?: string; ai?: boolean }
 export interface CsChapter { id: string; title: string; text?: string; note?: string; images?: CsImage[][]; held?: string; tags?: string[] }
@@ -67,6 +68,10 @@ export const caseStudies: CaseStudy[] = [
     facts: [['Client', 'Ironwood Homes'], ['Location', 'Afton, Wyoming'], ['Industry', 'Custom home building'], ['Brand words', 'Strong, Authentic, Premium, Enduring']],
     chapters: [
       { id: 'project', title: 'The project', text: "Ironwood Homes is a custom home builder and general contractor based in Afton, Wyoming, building new homes and remodels across Star Valley with modern ranch design, honest materials and a real respect for each client's budget. The team came to us with a strong visual concept: industrial, rustic, hand-forged and unmistakably Western. Our job was to turn it into a professional identity system that matches the homes behind the name. We built a flexible logo system around a primary vertical logo, with a horizontal lockup, an IH monogram and a circular badge, so it holds up at any size on any surface. Every color comes from the materials Ironwood builds with (iron, weathered steel, burnished bronze, timber and parchment), set in Crimson Pro and Work Sans. A quick-reference brand guide and production-ready files keep every touchpoint consistent, from business cards and letterhead to signage, trucks and a stitched hat." },
+      { id: 'logo', title: 'Logo design', images: [
+        [iw('logo-stacked.webp', 2400, 1500, 'Ironwood Homes stacked logo in iron black on bone white: the IH monogram over the Ironwood Homes wordmark', 'The stacked logo, the primary mark.')],
+        [iw('logo-monogram.webp', 1600, 1200, 'The IH monogram in iron black on bone white', 'The IH monogram.'), iw('logo-horizontal.webp', 1600, 1200, 'Ironwood Homes horizontal logo in iron black on bone white', 'The horizontal logo.')],
+      ] },
       { id: 'identity', title: 'The logo system', images: [
         [iw('logo-suite-light.webp', 2400, 1500, 'Ironwood Homes logo system on a light background: vertical logo, horizontal logo, IH monogram and circular badge', 'Vertical (primary), horizontal, IH monogram and circular badge.')],
         [iw('logo-suite-dark.webp', 2400, 1500, 'The same Ironwood Homes logo system reversed on a dark background', 'The same system, reversed.'), iw('logo-on-backgrounds.webp', 2400, 1500, 'The vertical Ironwood Homes logo on six brand colors', 'On the brand colors.')],
@@ -77,7 +82,9 @@ export const caseStudies: CaseStudy[] = [
         [iw('mockup-monogram-steel.webp', 1168, 880, 'Timber IH monogram mounted on scratched dark steel', 'Monogram in timber on steel.', true), iw('mockup-monogram-burned.webp', 1248, 832, 'IH monogram burned into weathered wood boards, with glowing embers at the edges', 'Monogram burned into wood.', true)],
         [iw('mockup-monogram-leather.webp', 1248, 832, 'IH monogram debossed into brown leather', 'Monogram in leather.', true), iw('mockup-cap-patch.webp', 1216, 848, 'Brown trucker cap with a leather patch carrying the vertical Ironwood Homes logo', 'Leather-patch cap.', true)],
         [iw('mockup-cap-charcoal.webp', 1184, 880, 'Charcoal cap with the vertical Ironwood Homes logo embroidered in white', 'Embroidered cap.', true), iw('mockup-tee-folded.webp', 1168, 880, 'Folded olive tee with the vertical Ironwood Homes logo, on a wooden barrel', 'Folded tee.', true)],
-        [iw('business-cards.webp', 2400, 1300, 'Ironwood Homes business card, front and back', 'Business card, front and back.', true)],
+      ] },
+      { id: 'cards', title: 'Business cards', images: [
+        [iw('business-cards.webp', 2400, 1300, 'Ironwood Homes business card, front and back', 'Business card, front and back. Designed by Dunn Creative and set up with the printer, with the IH emblem embossed on the front.')],
       ] },
       { id: 'delivered', title: 'What we delivered', tags: ['Logo system', 'Color palette', 'Typography', 'Material inspiration', 'Business cards and letterhead', 'Brand guide', 'Production files (AI, EPS, SVG, PDF, PNG, JPG)'] },
     ],
