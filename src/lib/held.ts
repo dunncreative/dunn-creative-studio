@@ -157,9 +157,15 @@ export const held = {
   },
   'lab-posts': {
     label: 'Lab pieces and dates',
-    ask: 'Which Lab pieces go up first, and when? (Celtic / triskele, Hoverboarding, Money history, Client Zero, Agent studio, Workflows.)',
+    ask: 'Which Lab pieces go up first, and when? (Celtic / triskele, Hoverboarding, The Financial Renaissance, Client Zero, Agent studio, Workflows.)',
     pages: ['Home', 'Lab', 'AI'],
     meanwhile: 'Titles from the wireframe, no dates. Live site (CONTEXT=production): each Lab story page shows its title and one line, “Full story coming soon.” Deploy Previews keep the full story template with “To come” chips (v04 · 10 QA).',
+  },
+  'financial-renaissance': {
+    label: 'The Financial Renaissance: chapter lines check',
+    ask: 'The Financial Renaissance (/lab/financial-renaissance/): the six chapter intro lines are a studio draft (Juno, 30 Nov) from the fact-checked In-Depth Timeline doc, at your ask in the PR #31 review. Keep them, or rewrite any line?',
+    pages: ['Lab: The Financial Renaissance'],
+    meanwhile: 'All 37 cards are in (WebP, AI-directed illustrations): your 27 corrected cards plus the ten from your PR #31 review, including Continental (regenerated) and the 2009 Birth of Bitcoin card without the typos. Chapter lines show as drafted; Quinn checks each fact against the In-Depth doc.',
   },
   newsletter: {
     label: 'email tool and send rhythm',
