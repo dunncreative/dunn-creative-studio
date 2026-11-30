@@ -61,9 +61,11 @@ const finRen: LabPost = {
     { id: 'before-coins', title: 'Before *coins*', span: '3000–1000 BCE',
       line: 'Money began as a record of trust: Mesopotamian scribes priced goods in weighed silver and barley and kept debts on clay tablets, long before the first coin.',
       cards: [
+      fr('3000-1000-BCE-mesopotamia-sumer', '3000–1000 BCE', 'Mesopotamia and Sumer'),
       fr('3000-1000-BCE-proto-money', '3000–1000 BCE', 'Proto-money'),
+      fr('shang-zhou-china-cowrie-shells', 'Shang–Zhou China', 'Cowrie shells'),
     ] },
-    { id: 'coins-and-empires', title: 'Coins and *empires*', span: '600 BCE–907 CE',
+    { id: 'coins-and-empires', title: 'Coins and *empires*', span: 'c. 630 BCE–907 CE',
       line: 'Lydia stamped the first coins around 630 BCE, Rome paid for its armies by shrinking the silver in its coins, and Tang merchants moved money between cities on paper drafts.',
       cards: [
       fr('c630BCE-age-of-metal-coinage', 'c. 630 BCE', 'The age of metal coinage'),
