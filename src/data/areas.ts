@@ -81,7 +81,7 @@ export const areas: Area[] = [
         eyebrow: 'Selected work',
         item: {
           href: '/work/ironwood-homes/',
-          img: { src: '/v2/assets/work/ironwood-homes-5.webp', alt: 'Ironwood Homes identity on signage, AI-directed mockup' },
+          img: { src: '/work/ironwood-homes/mockup-iron-letters-wall.webp', alt: 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall, AI-directed mockup' },
           ai: 'AI-directed mockup',
           label: 'Brand identity · Star Valley, WY',
           title: 'Ironwood *Homes*',

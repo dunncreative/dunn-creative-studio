@@ -11,7 +11,7 @@ export const work: WorkEntry[] = [
   {
     slug: 'ironwood-homes', title: 'Ironwood Homes', label: 'Ironwood Homes · Branding', homeLabel: 'Brand identity', href: '/work/ironwood-homes/',
     line: 'Brand identity for a custom home builder serving Star Valley, Wyoming.',
-    img: { src: '/v2/assets/work/ironwood-homes-5.webp', alt: 'Ironwood Homes logo carved into a wood entrance sign', w: 1280, h: 816 },
+    img: { src: '/work/ironwood-homes/mockup-iron-letters-wall.webp', alt: 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall', w: 1280, h: 960 },
     ai: 'AI-directed mockup', areas: ['brand-identity', 'ai-creative'],
   },
   {

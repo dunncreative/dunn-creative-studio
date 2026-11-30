@@ -20,26 +20,46 @@ const ratio = (im: CsImage) => `aspect-ratio:${im.w}/${im.h}`;
 // A portrait image alone on its row is capped at 480px wide, so it doesn't run full width and very tall (QA #49).
 const heroDark = cs.heroFit === 'contain';
 const pill = 'AI-directed mockup';
+// Brand-book hero (case study v7, Freeman 30 Nov): used when the case study sets brandHero (Ironwood today).
+const bh = cs.brandHero;
+const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.accent.length).trim() : cs.title;
 ---
 <A title={`${cs.title} · Work · Dunn Creative`} description={cs.summary} legacy>
-  <section class="lhero"><div class="wrap">
-    <p class="lbl">Work / {cs.category}</p>
-    <h1>{cs.title}</h1>
-    <div class="lh2"><p class="stand">{cs.titleLine}</p><div class="ctas"><a class="btn ghost" href={`#${cs.chapters[0].id}`}>Start reading ↓</a></div></div>
-  </div></section>
-  <div class="wrap">
-    <div class="media" style={`aspect-ratio:16/9${heroDark ? ';background:#0b0c0d' : ''}`}>
-      <img src={cs.hero.src} alt={cs.hero.alt} width={cs.hero.w} height={cs.hero.h} decoding="async" style={heroDark ? 'object-fit:contain;height:100%' : 'height:100%'} />
-      {cs.hero.ai && <span class="aipill" style="left:auto;right:12px;bottom:auto;top:12px">{pill}</span>}
-    </div>
-  </div>
+  {bh ? (
+    <section class="bh-s"><div class="wrap">
+      <div class="bh" style={bh.bg ? `background:${bh.bg}` : undefined}>
+        <div>
+          <p class="lbl">Work / {cs.category}</p>
+          <h1>{titleLead}{titleLead && ' '}<em>{bh.accent}</em></h1>
+          <p class="stand">{cs.titleLine}</p>
+          <div class="bh-ctas"><a class="btn" href={`#${cs.chapters[0].id}`}>Start reading ↓</a><a class="btn ghost" href={TALK}>Start a brand project</a></div>
+        </div>
+        <div class="bh-m"><img src={bh.monogram.src} alt={bh.monogram.alt} width={bh.monogram.w} height={bh.monogram.h} decoding="async" /></div>
+        <dl class="bh-f">{cs.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      </div>
+    </div></section>
+  ) : (
+    <Fragment>
+      <section class="lhero"><div class="wrap">
+        <p class="lbl">Work / {cs.category}</p>
+        <h1>{cs.title}</h1>
+        <div class="lh2"><p class="stand">{cs.titleLine}</p><div class="ctas"><a class="btn ghost" href={`#${cs.chapters[0].id}`}>Start reading ↓</a></div></div>
+      </div></section>
+      <div class="wrap">
+        <div class="media" style={`aspect-ratio:16/9${heroDark ? ';background:#0b0c0d' : ''}`}>
+          <img src={cs.hero.src} alt={cs.hero.alt} width={cs.hero.w} height={cs.hero.h} decoding="async" style={heroDark ? 'object-fit:contain;height:100%' : 'height:100%'} />
+          {cs.hero.ai && <span class="aipill" style="left:auto;right:12px;bottom:auto;top:12px">{pill}</span>}
+        </div>
+      </div>
+    </Fragment>
+  )}
   <section class="band"><div class="wrap tocgrid">
     <aside class="rail6">
       <p class="lbl teal">{cs.title}</p>
-      <dl class="facts" style="position:static">
+      {!bh && <dl class="facts" style="position:static">
         {cs.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         {cs.liveUrl && <div><dt>Live site</dt><dd><a href={cs.liveUrl} rel="noopener">{new URL(cs.liveUrl).hostname.replace(/^www\./, '')}</a></dd></div>}
-      </dl>
+      </dl>}
       <nav class="toc" aria-label="Chapters">
         {cs.chapters.map((c, i) => <a href={`#${c.id}`}>{String(i + 1).padStart(2, '0')} · {c.title}</a>)}
       </nav>
@@ -88,3 +108,18 @@ const pill = 'AI-directed mockup';
     ctas: [{ label: 'Start a project →', href: TALK, style: 'teal' }, { label: 'Get in touch', href: TALK, style: 'dark-o' }],
   }} />
 </A>
+
+<style>
+  .bh-s{padding:28px 0 0}
+  .bh{border-radius:24px;background:#EDEAE4;padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;min-height:620px;box-sizing:border-box}
+  .bh h1{font-size:clamp(56px,8.2vw,128px);font-weight:400;letter-spacing:-.045em;line-height:.94;margin:22px 0 0;color:#212121}
+  .bh h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .bh .stand{margin:28px 0 0;font-size:21px;line-height:1.5;color:#3A3C3E;max-width:30ch}
+  .bh-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .bh-m{display:flex;justify-content:center;align-items:center}
+  .bh-m img{height:min(440px,40vw);width:auto}
+  .bh-f{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 0;grid-column:1/-1;border-top:1px solid #CFCAC0;padding-top:20px}
+  .bh-f dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B6E72}
+  .bh-f dd{margin:6px 0 0;font-size:16px;color:#212121}
+  @media (max-width:900px){.bh{grid-template-columns:1fr;min-height:0}.bh-f{grid-template-columns:1fr 1fr}.bh-m{justify-content:flex-start}.bh-m img{height:200px}}
+</style>

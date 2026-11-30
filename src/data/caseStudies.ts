@@ -8,9 +8,14 @@
 // Ironwood Homes: every scene mockup is AI-made (the AI-Directed Brand Imagery folder) and carries an AI
 // label (ai: true). The business card is Dunn Creative's own design, not an AI mockup (Freeman, 29 Nov), so it
 // sits in its own chapter with no AI label. The Logo design tiles are cut from logo-suite-light (Freeman, 29 Nov).
+// 30 Nov (Freeman, case study v7): brand-book hero, six-up logo system in Ironwood's official colors, and no
+// entrance-sign image anywhere; the card is the iron-letters wall mockup.
 
 export interface CsImage { src: string; alt: string; w: number; h: number; caption?: string; ai?: boolean }
 export interface CsChapter { id: string; title: string; text?: string; note?: string; images?: CsImage[][]; held?: string; tags?: string[] }
+/** Brand-book hero (Freeman, 30 Nov, case study v7): a light panel with the title, line, the client's monogram
+ *  and the facts, in place of the lead image. The rail then shows only the chapters. */
+export interface BrandHero { accent: string; monogram: CsImage; bg?: string }
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -24,6 +29,7 @@ export interface CaseStudy {
   facts: [string, string][];
   liveUrl?: string;
   chapters: CsChapter[];
+  brandHero?: BrandHero;
 }
 
 const iw = (f: string, w: number, h: number, alt: string, caption?: string, ai = false): CsImage => ({ src: `/work/ironwood-homes/${f}`, w, h, alt, caption, ai });
@@ -63,8 +69,9 @@ export const caseStudies: CaseStudy[] = [
     category: 'Branding',
     titleLine: 'A brand as enduring as the homes.',
     summary: 'Brand identity for a custom home builder serving Star Valley, Wyoming.',
-    card: iw('mockup-entrance-sign.webp', 1280, 816, 'Ironwood Homes horizontal logo carved into a timber entrance sign on stone posts', undefined, true),
-    hero: iw('mockup-entrance-sign.webp', 1280, 816, 'Ironwood Homes horizontal logo carved into a timber entrance sign on stone posts', undefined, true),
+    card: iw('mockup-iron-letters-wall.webp', 1280, 960, 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall', undefined, true),
+    hero: iw('mockup-iron-letters-wall.webp', 1280, 960, 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall', undefined, true),
+    brandHero: { accent: 'Homes', monogram: iw('monogram-iron.webp', 1080, 1532, 'The IH monogram in iron black'), bg: '#EDEAE4' },
     facts: [['Client', 'Ironwood Homes'], ['Location', 'Afton, Wyoming'], ['Industry', 'Custom home building'], ['Brand words', 'Strong, Authentic, Premium, Enduring']],
     chapters: [
       { id: 'project', title: 'The project', text: "Ironwood Homes is a custom home builder and general contractor based in Afton, Wyoming, building new homes and remodels across Star Valley with modern ranch design, honest materials and a real respect for each client's budget. The team came to us with a strong visual concept: industrial, rustic, hand-forged and unmistakably Western. Our job was to turn it into a professional identity system that matches the homes behind the name. We built a flexible logo system around a primary vertical logo, with a horizontal lockup, an IH monogram and a circular badge, so it holds up at any size on any surface. Every color comes from the materials Ironwood builds with (iron, weathered steel, burnished bronze, timber and parchment), set in Crimson Pro and Work Sans. A quick-reference brand guide and production-ready files keep every touchpoint consistent, from business cards and letterhead to signage, trucks and a stitched hat." },
@@ -72,9 +79,10 @@ export const caseStudies: CaseStudy[] = [
         [iw('logo-stacked.webp', 2400, 1500, 'Ironwood Homes stacked logo in iron black on bone white: the IH monogram over the Ironwood Homes wordmark', 'The stacked logo, the primary mark.')],
         [iw('logo-monogram.webp', 1600, 1200, 'The IH monogram in iron black on bone white', 'The IH monogram.'), iw('logo-horizontal.webp', 1600, 1200, 'Ironwood Homes horizontal logo in iron black on bone white', 'The horizontal logo.')],
       ] },
-      { id: 'identity', title: 'The logo system', images: [
-        [iw('logo-suite-light.webp', 2400, 1500, 'Ironwood Homes logo system on a light background: vertical logo, horizontal logo, IH monogram and circular badge', 'Vertical (primary), horizontal, IH monogram and circular badge.')],
-        [iw('logo-suite-dark.webp', 2400, 1500, 'The same Ironwood Homes logo system reversed on a dark background', 'The same system, reversed.'), iw('logo-on-backgrounds.webp', 2400, 1500, 'The vertical Ironwood Homes logo on six brand colors', 'On the brand colors.')],
+      { id: 'identity', title: 'The logo system', note: 'Vertical (primary), horizontal, IH monogram and circular badge, in every brand color pairing.', images: [
+        [iw('logo-system-iron-on-bone.webp', 2400, 1500, 'Ironwood Homes logo system, iron black on bone white: vertical logo, horizontal logo, IH monogram and circular badge', 'Iron black on bone white.'), iw('logo-system-bone-on-iron.webp', 2400, 1500, 'Ironwood Homes logo system, bone white on iron black: vertical logo, horizontal logo, IH monogram and circular badge', 'Bone white on iron black.')],
+        [iw('logo-system-timber-on-bronze.webp', 2400, 1500, 'Ironwood Homes logo system, timber brown on burnished bronze: vertical logo, horizontal logo, IH monogram and circular badge', 'Timber brown on burnished bronze.'), iw('logo-system-bronze-on-timber.webp', 2400, 1500, 'Ironwood Homes logo system, burnished bronze on timber brown: vertical logo, horizontal logo, IH monogram and circular badge', 'Burnished bronze on timber brown.')],
+        [iw('logo-system-steel-on-parchment.webp', 2400, 1500, 'Ironwood Homes logo system, weathered steel on parchment: vertical logo, horizontal logo, IH monogram and circular badge', 'Weathered steel on parchment.'), iw('logo-system-iron-on-steel.webp', 2400, 1500, 'Ironwood Homes logo system, iron black on weathered steel: vertical logo, horizontal logo, IH monogram and circular badge', 'Iron black on weathered steel.')],
       ] },
       { id: 'inuse', title: 'In use', note: 'Every scene in this chapter is an AI-directed mockup, made to show the identity on real touchpoints.', images: [
         [iw('mockup-wood-wall.webp', 1280, 720, 'Ironwood Homes vertical logo in iron letters on a weathered wood wall', 'Wall sign.', true)],
