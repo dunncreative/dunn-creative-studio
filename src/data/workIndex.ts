@@ -11,13 +11,13 @@ export const work: WorkEntry[] = [
   {
     slug: 'ironwood-homes', title: 'Ironwood Homes', label: 'Ironwood Homes · Branding', homeLabel: 'Brand identity', href: '/work/ironwood-homes/',
     line: 'Brand identity for a custom home builder serving Star Valley, Wyoming.',
-    img: { src: '/v2/assets/work/ironwood-homes-5.webp', alt: 'Ironwood Homes logo carved into a wood entrance sign', w: 1280, h: 816 },
+    img: { src: '/work/ironwood-homes/mockup-iron-letters-wall.webp', alt: 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall', w: 1280, h: 960 },
     ai: 'AI-directed mockup', areas: ['brand-identity', 'ai-creative'],
   },
   {
     slug: 'mountain-mind-project', title: 'Mountain Mind Project', label: 'Mountain Mind Project · Web & Digital', homeLabel: 'Web & Digital', href: '/work/mountain-mind-project/',
     line: 'A full redesign for a mindfulness training company, with our own photography.',
-    img: { src: '/v2/assets/work/mountain-mind-project.webp', alt: 'Mountain Mind Project home page', w: 900, h: 562 },
+    img: { src: '/work/mountain-mind-project/mountain-mind-project-web-thumb.webp', alt: 'Mountain Mind Project home page on a laptop, in front of mountains and pines', w: 1600, h: 924 },
     areas: ['web-digital'],
   },
   {
@@ -29,7 +29,7 @@ export const work: WorkEntry[] = [
   {
     slug: 'asymbol', title: 'Asymbol', label: 'Asymbol · Campaigns', homeLabel: 'Marketing Creative', href: '/work/asymbol/',
     line: 'Ads, email, social and a binding launch with Union and Bryan Iguchi.',
-    img: { src: '/v2/assets/work/asymbol.webp', alt: 'Teaser image for the Asymbol × Union limited-edition binding, designed by Bryan Iguchi', w: 900, h: 900, fit: 'contain', dark: true },
+    img: { src: '/work/asymbol/asymbol-x-union-thumb.webp', alt: 'Asymbol × Union 2014/15 limited-edition binding, designed by Bryan Iguchi', w: 1600, h: 1010 },
     areas: ['marketing-creative'],
   },
   {

@@ -81,7 +81,7 @@ export const areas: Area[] = [
         eyebrow: 'Selected work',
         item: {
           href: '/work/ironwood-homes/',
-          img: { src: '/v2/assets/work/ironwood-homes-5.webp', alt: 'Ironwood Homes identity on signage, AI-directed mockup' },
+          img: { src: '/work/ironwood-homes/mockup-iron-letters-wall.webp', alt: 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall, AI-directed mockup' },
           ai: 'AI-directed mockup',
           label: 'Brand identity · Star Valley, WY',
           title: 'Ironwood *Homes*',
@@ -140,7 +140,7 @@ export const areas: Area[] = [
         eyebrow: 'Selected work',
         item: {
           href: '/work/mountain-mind-project/',
-          img: { src: '/v2/assets/work/mountain-mind-project.webp', alt: 'Mountain Mind Project website homepage' },
+          img: { src: '/work/mountain-mind-project/mountain-mind-project-web-thumb.webp', alt: 'Mountain Mind Project home page on a laptop, in front of mountains and pines' },
           label: 'Website · Jackson, WY',
           title: 'Mountain Mind *Project*',
           line: 'A full redesign for a mindfulness training company, with our own photography.',
@@ -198,7 +198,7 @@ export const areas: Area[] = [
         eyebrow: 'Selected work',
         item: {
           href: '/work/asymbol/',
-          img: { src: '/v2/assets/work/asymbol.webp', alt: 'Asymbol x Union limited-edition binding launch' },
+          img: { src: '/work/asymbol/asymbol-x-union-thumb.webp', alt: 'Asymbol × Union 2014/15 limited-edition binding, designed by Bryan Iguchi' },
           label: 'Marketing creative · Jackson, WY',
           title: '*Asymbol*',
           line: 'Ads, email, social and a binding launch with Union and Bryan Iguchi.',
