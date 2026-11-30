@@ -34,7 +34,8 @@ const post: LabPost = labPosts[p.slug] ?? {
 const hero: Hero = {
   eyebrow: `Lab · ${p.label}`,
   title: p.slug === 'celtic-triskele' ? 'Celtic / *triskele*' : title,
-  line: live ? 'Full story coming soon.' : (post.line ? `${post.line} [[Placeholder line]]` : '[[To come: standfirst]]'),
+  // A post whose title and line Freeman has locked (`ready`) shows its line everywhere; the rest stay held.
+  line: post.ready && post.line ? post.line : live ? 'Full story coming soon.' : (post.line ? `${post.line} [[Placeholder line]]` : '[[To come: standfirst]]'),
   image: post.hero
     ? { ...post.hero }
     : { src: '/explore/design-a/assets/heroes/spare-hero-galaxy-bw.webp', w: 1152, h: 768, pos: 'center 50%', tag: 'Placeholder image · AI-directed' },
@@ -52,11 +53,72 @@ const nextCard = (x: LabPiece) => labPosts[x.slug]?.card;
       <div class="a-author">
         <img src="/v2/assets/chris-portrait.webp" alt="Chris Dunn" width="52" height="52" loading="lazy" decoding="async" />
         <div><b>Chris Dunn</b><span>Founder and creative director</span></div>
-        {!live && <span style="margin-left:auto"><span class="held">Placeholder copy · date to come</span></span>}
+        {!live && <span style="margin-left:auto"><span class="held">{post.ready ? 'Date to come' : 'Placeholder copy · date to come'}</span></span>}
       </div>
-      <FactStrip facts={post.facts} style="margin-top:28px" />
+      {/* Production drops facts that are still held, so no empty value shows. */}
+      <FactStrip facts={live ? post.facts.filter(([, v]) => plain(v) !== '') : post.facts} style="margin-top:28px" />
     </div>
   </section>
+
+  {post.chapters && (
+    <section class="a-wrap a-sec is-flush" aria-label="Timeline">
+      <nav class="a-tl" aria-label="Jump to a chapter">
+        <ol>{post.chapters.map((c, i) => <li><a href={`#${c.id}`}><span>{nn(i + 1)}</span><b>{c.span}</b><em>{plain(c.title)}</em></a></li>)}</ol>
+      </nav>
+      {post.chapters.map((c, i) => {
+        const cards = c.cards.filter((k) => k.src || !live);
+        return (
+          <div class="a-chapter" id={c.id}>
+            <div class="a-read">
+              <p class="a-eyebrow">{nn(i + 1)} · {c.span}</p>
+              <h2 class="a-d" set:html={rich(c.title)} />
+              {c.line
+                ? <p class="a-body">{c.line}</p>
+                : !live && <p class="a-body"><span class="held">To come: chapter line (In-Depth Timeline doc)</span></p>}
+            </div>
+            <div class="a-swipe" data-swipe>
+              <ul class="a-swipe__track" tabindex="0" aria-label={`${plain(c.title)}: ${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`}>
+                {cards.map((k) => (
+                  <li><figure>
+                    {k.src
+                      ? <div class="a-media is-card"><img src={k.src} alt={k.alt ?? ''} width="1024" height="1536" loading="lazy" decoding="async" /><span class="a-pill">AI-directed illustration</span></div>
+                      : <div class="a-media is-card"><div class="a-ph"><span class="held">{k.held}</span></div></div>}
+                    <figcaption class="a-cap"><b>{k.date}</b> · {k.name}</figcaption>
+                  </figure></li>
+                ))}
+              </ul>
+              {cards.length > 2 && (
+                <div class="a-swipe__btns">
+                  <button type="button" class="a-chip" data-dir="-1" aria-label="Previous cards">←</button>
+                  <button type="button" class="a-chip" data-dir="1" aria-label="Next cards">→</button>
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })}
+      {post.closing && (
+        <div class="a-chapter" id="close">
+          <div class="a-read">
+            <p class="a-eyebrow">To close</p>
+            <h2 class="a-d" set:html={rich(post.closingTitle ?? post.closing.name)} />
+          </div>
+          <figure class="a-closing">
+            <div class="a-media is-card"><img src={post.closing.src} alt={post.closing.alt ?? ''} width="1024" height="1536" loading="lazy" decoding="async" /><span class="a-pill">AI-directed illustration</span></div>
+            <figcaption class="a-cap"><b>{post.closing.date}</b> · {post.closing.name}</figcaption>
+          </figure>
+        </div>
+      )}
+      <script is:inline>
+        document.querySelectorAll('[data-swipe]').forEach(function (s) {
+          var t = s.querySelector('.a-swipe__track');
+          s.querySelectorAll('[data-dir]').forEach(function (b) {
+            b.addEventListener('click', function () { t.scrollBy({ left: Number(b.dataset.dir) * t.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+          });
+        });
+      </script>
+    </section>
+  )}
 
   <section class="a-wrap a-sec is-flush">
     {post.blocks.map((b, i) => (

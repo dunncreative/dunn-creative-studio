@@ -25,9 +25,9 @@ export const nextSteps = [
   { t: 'A clear next step', p: 'An audit or a plan, with the scope written down.' },
 ];
 
-/** "Other ways to start": the three ways in (src/lib/site.ts WAYS_IN, settled 18 Nov), artboard lines, held details. */
+/** "Other ways to start": the ways in (src/lib/site.ts WAYS_IN, settled 18 Nov), artboard lines, held details.
+ *  The paid 'Advanced audit' card is out: Freeman's Decision A (25 Nov) is one free audit everywhere (#62 QA, 29 Nov). */
 export const otherWays = [
   { id: 'free', name: 'Free audit', line: 'A senior review of brand, site or workflow, with what to fix.', held: 'To come: audit format', href: WAYS_IN[0].href },
   { id: 'call', name: 'Book a call', line: 'Talk it through with Chris before you write anything up.', held: 'To come: booking link', href: WAYS_IN[1].href },
-  { id: 'advanced', name: 'Advanced audit', line: 'A deeper, paid review.', held: 'To come: advanced audit scope and fee', href: WAYS_IN[2].href },
 ];
