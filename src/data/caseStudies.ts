@@ -10,11 +10,14 @@
 // sits in its own chapter with no AI label. The Logo design tiles are cut from logo-suite-light (Freeman, 29 Nov).
 // 30 Nov (Freeman, case study v7): brand-book hero, six-up logo system in Ironwood's official colors, and no
 // entrance-sign image anywhere; the card is the iron-letters wall mockup.
+// 30 Nov (task #65): Business Cards & Letterhead sits above In use: card front and back (rendered from the
+// print proof PDF, cropped to trim), then the bronze, gray and iron black letterheads. No AI label.
 
 export interface CsImage { src: string; alt: string; w: number; h: number; caption?: string; ai?: boolean }
 /** Condensed overview (Freeman, 30 Nov): an italic statement with one accent phrase, then three short columns. */
 export interface CsIntro { statement: string; accent: string; cols: [string, string][] }
-export interface CsChapter { id: string; title: string; text?: string; intro?: CsIntro; note?: string; images?: CsImage[][]; held?: string; tags?: string[] }
+/** caption: one caption for the whole chapter, shown under its images (Ironwood cards and letterhead, 30 Nov). */
+export interface CsChapter { id: string; title: string; text?: string; intro?: CsIntro; note?: string; images?: CsImage[][]; caption?: string; held?: string; tags?: string[] }
 /** Brand-book hero (Freeman, 30 Nov, case study v7): a light panel with the title, line, the client's monogram
  *  and the facts, in place of the lead image. The rail then shows only the chapters. */
 export interface BrandHero { accent: string; monogram: CsImage; bg?: string }
@@ -86,15 +89,16 @@ export const caseStudies: CaseStudy[] = [
         [iw('logo-system-timber-on-bronze.webp', 2400, 1500, 'Ironwood Homes logo system, timber brown on burnished bronze: vertical logo, horizontal logo, IH monogram and circular badge', 'Timber brown on burnished bronze.'), iw('logo-system-bronze-on-timber.webp', 2400, 1500, 'Ironwood Homes logo system, burnished bronze on timber brown: vertical logo, horizontal logo, IH monogram and circular badge', 'Burnished bronze on timber brown.')],
         [iw('logo-system-steel-on-parchment.webp', 2400, 1500, 'Ironwood Homes logo system, weathered steel on parchment: vertical logo, horizontal logo, IH monogram and circular badge', 'Weathered steel on parchment.'), iw('logo-system-iron-on-steel.webp', 2400, 1500, 'Ironwood Homes logo system, iron black on weathered steel: vertical logo, horizontal logo, IH monogram and circular badge', 'Iron black on weathered steel.')],
       ] },
+      { id: 'cards', title: 'Business Cards & Letterhead', caption: 'Business card, front and back, and letterhead. Designed by Dunn Creative. The card was set up with the printer, with the IH emblem embossed on the front.', images: [
+        [iw('business-card-front.webp', 1750, 1000, 'Ironwood Homes business card, front: the iron IH logo and Ironwood Homes wordmark on weathered wood'), iw('business-card-back.webp', 1750, 1000, 'Ironwood Homes business card, back: Cory Bergquist, Founder & Craftsman, with phone, email, website and Afton, Wyoming')],
+        [iw('letterhead-bronze.webp', 1300, 1682, 'Ironwood Homes letterhead with the stacked logo in burnished bronze'), iw('letterhead-gray.webp', 1300, 1682, 'Ironwood Homes letterhead with the stacked logo in gray'), iw('letterhead-iron-black.webp', 1300, 1682, 'Ironwood Homes letterhead with the stacked logo in iron black')],
+      ] },
       { id: 'inuse', title: 'In use', note: 'Every scene in this chapter is an AI-directed mockup, made to show the identity on real touchpoints.', images: [
         [iw('mockup-iron-letters-wall-16x9.webp', 1600, 900, 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall', 'Wall sign.', true)],
         [iw('mockup-truck-door.webp', 1248, 832, 'Ironwood Homes horizontal logo on the door of a dark pickup truck', 'Truck door.', true), iw('mockup-embossed.webp', 1312, 784, 'Ironwood Homes vertical logo embossed on a dark textured surface', 'Embossed.', true)],
         [iw('mockup-monogram-steel.webp', 1168, 880, 'Timber IH monogram mounted on scratched dark steel', 'Monogram in timber on steel.', true), iw('mockup-monogram-burned.webp', 1248, 832, 'IH monogram burned into weathered wood boards, with glowing embers at the edges', 'Monogram burned into wood.', true)],
         [iw('mockup-monogram-leather.webp', 1248, 832, 'IH monogram debossed into brown leather', 'Monogram in leather.', true), iw('mockup-cap-patch.webp', 1216, 848, 'Brown trucker cap with a leather patch carrying the vertical Ironwood Homes logo', 'Leather-patch cap.', true)],
         [iw('mockup-cap-charcoal.webp', 1184, 880, 'Charcoal cap with the vertical Ironwood Homes logo embroidered in white', 'Embroidered cap.', true), iw('mockup-tee-folded.webp', 1168, 880, 'Folded olive tee with the vertical Ironwood Homes logo, on a wooden barrel', 'Folded tee.', true)],
-      ] },
-      { id: 'cards', title: 'Business cards', images: [
-        [iw('business-cards.webp', 2400, 1300, 'Ironwood Homes business card, front and back', 'Business card, front and back. Designed by Dunn Creative and set up with the printer, with the IH emblem embossed on the front.')],
       ] },
       { id: 'delivered', title: 'What we delivered', tags: ['Logo system', 'Color palette', 'Typography', 'Material inspiration', 'Business cards and letterhead', 'Brand guide', 'Production files (AI, EPS, SVG, PDF, PNG, JPG)'] },
     ],

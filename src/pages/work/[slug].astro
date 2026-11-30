@@ -81,7 +81,7 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
           {c.images && (
             <div style="margin-top:28px;display:grid;gap:12px">
               {c.images.map((row) => (
-                <div class={row.length > 1 ? 'mods c2' : ''} style={row.length > 1 ? 'align-items:start' : ''}>
+                <div class={row.length > 2 ? 'mods c3' : row.length > 1 ? 'mods c2' : ''} style={row.length > 1 ? 'align-items:start' : ''}>
                   {row.map((im) => (
                     <figure style={row.length === 1 && im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
                       <div class="media" style={ratio(im)}>
@@ -95,6 +95,7 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
               ))}
             </div>
           )}
+          {c.caption && <p class="cap">{c.caption}</p>}
           {c.held && <p style="margin-top:18px"><span class="held">{c.held}</span></p>}
           {c.tags && <div class="dlv">{c.tags.map((t) => <span>{t}</span>)}</div>}
         </section>
