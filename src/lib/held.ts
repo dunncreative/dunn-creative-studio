@@ -162,10 +162,10 @@ export const held = {
     meanwhile: 'Titles from the wireframe, no dates. Live site (CONTEXT=production): each Lab story page shows its title and one line, “Full story coming soon.” Deploy Previews keep the full story template with “To come” chips (v04 · 10 QA).',
   },
   'financial-renaissance': {
-    label: 'The Financial Renaissance: chapter lines and two cards',
-    ask: 'The Financial Renaissance (/lab/financial-renaissance/): (1) one intro line per chapter, from the fact-checked In-Depth Timeline doc (the overnight build could not open Claude Docs, so none are written); (2) which file is the clean 2009 "Birth of Bitcoin" card (book p55); it is not in Select-Images-PNG-fixed; (3) the Continental currency card stays out until its portrait is fixed.',
+    label: 'The Financial Renaissance: chapter lines check',
+    ask: 'The Financial Renaissance (/lab/financial-renaissance/): the six chapter intro lines are a studio draft (Juno, 30 Nov) from the fact-checked In-Depth Timeline doc, at your ask in the PR #31 review. Keep them, or rewrite any line?',
     pages: ['Lab: The Financial Renaissance'],
-    meanwhile: 'Freeman\'s 27 corrected cards are in (WebP, AI-directed illustrations), in six chapters plus the Rome vs United States close. Chapter lines show as "To come" chips on Deploy Previews and are left out on production. The 2009 slot is a marked placeholder on previews only. Continental is left out.',
+    meanwhile: 'All 37 cards are in (WebP, AI-directed illustrations): your 27 corrected cards plus the ten from your PR #31 review, including Continental (regenerated) and the 2009 Birth of Bitcoin card without the typos. Chapter lines show as drafted; Quinn checks each fact against the In-Depth doc.',
   },
   newsletter: {
     label: 'email tool and send rhythm',
