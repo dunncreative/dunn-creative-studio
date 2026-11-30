@@ -485,7 +485,14 @@ select.a-field{appearance:none;background-image:linear-gradient(45deg,transparen
 .a-swipe__track>li{scroll-snap-align:start;min-width:0}
 .a-swipe__track figure,.a-closing{margin:0}
 .a-media.is-card{aspect-ratio:2/3;background:var(--a-card)}
+/* Timeline cards carry baked-in text edge to edge (the date runs to within ~4% of the top), so the AI-directed
+   pill sits at each card's top-right corner just above the image, where it can cover no card text (task #50). */
+.a-media.is-card{overflow:visible}
+.a-media.is-card img{border-radius:inherit}
+.a-media.is-card .a-pill{left:auto;top:auto;right:0;bottom:calc(100% + 8px);background:var(--a-white);border:1px solid var(--a-g200);padding:4px 10px}
+.a-swipe__track{padding-top:38px}
+.a-swipe{margin-top:calc(var(--a-sp-5) - 38px)}
 .a-swipe .a-cap b,.a-closing .a-cap b{font-weight:500;color:var(--a-ink)}
 .a-swipe__btns{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
-.a-closing{max-width:520px;margin-top:var(--a-sp-5)}
+.a-closing{max-width:520px;padding-top:38px;margin-top:calc(var(--a-sp-5) - 38px)}
 @media (max-width:700px){.a-swipe__track{grid-auto-columns:86%;gap:16px}.a-swipe__btns{display:none}}

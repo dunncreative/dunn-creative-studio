@@ -45,7 +45,7 @@ const hero: Hero = {
 const lc = (s: string) => plain(s).charAt(0).toLowerCase() + plain(s).slice(1);
 const nextCard = (x: LabPiece) => labPosts[x.slug]?.card;
 ---
-<A title={`${p.titleHeld ? p.label : p.title} · Lab · Dunn Creative`} description={`${p.label} from the Dunn Creative Lab. Every piece says what was AI-assisted.`}>
+<A title={`${p.titleHeld ? p.label : p.title} · Lab · Dunn Creative`} description={post.ready && post.line ? post.line : `${p.label} from the Dunn Creative Lab. Every piece says what was AI-assisted.`}>
   <AHero hero={hero} />
 
   <section class="a-wrap a-sec is-tight" id="read">
