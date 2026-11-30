@@ -12,7 +12,9 @@
 // entrance-sign image anywhere; the card is the iron-letters wall mockup.
 
 export interface CsImage { src: string; alt: string; w: number; h: number; caption?: string; ai?: boolean }
-export interface CsChapter { id: string; title: string; text?: string; note?: string; images?: CsImage[][]; held?: string; tags?: string[] }
+/** Condensed overview (Freeman, 30 Nov): an italic statement with one accent phrase, then three short columns. */
+export interface CsIntro { statement: string; accent: string; cols: [string, string][] }
+export interface CsChapter { id: string; title: string; text?: string; intro?: CsIntro; note?: string; images?: CsImage[][]; held?: string; tags?: string[] }
 /** Brand-book hero (Freeman, 30 Nov, case study v7): a light panel with the title, line, the client's monogram
  *  and the facts, in place of the lead image. The rail then shows only the chapters. */
 export interface BrandHero { accent: string; monogram: CsImage; bg?: string }
@@ -74,7 +76,11 @@ export const caseStudies: CaseStudy[] = [
     brandHero: { accent: 'Homes', monogram: iw('monogram-iron.webp', 1080, 1532, 'The IH monogram in iron black'), bg: '#EDEAE4' },
     facts: [['Client', 'Ironwood Homes'], ['Location', 'Afton, Wyoming'], ['Industry', 'Custom home building'], ['Brand words', 'Strong, Authentic, Premium, Enduring']],
     chapters: [
-      { id: 'project', title: 'The project', text: "Ironwood Homes is a custom home builder and general contractor based in Afton, Wyoming, building new homes and remodels across Star Valley with modern ranch design, honest materials and a real respect for each client's budget. The team came to us with a strong visual concept: industrial, rustic, hand-forged and unmistakably Western. Our job was to turn it into a professional identity system that matches the homes behind the name. We built a flexible logo system around a primary vertical logo, with a horizontal lockup, an IH monogram and a circular badge, so it holds up at any size on any surface. Every color comes from the materials Ironwood builds with (iron, weathered steel, burnished bronze, timber and parchment), set in Crimson Pro and Work Sans. A quick-reference brand guide and production-ready files keep every touchpoint consistent, from business cards and letterhead to signage, trucks and a stitched hat." },
+      { id: 'project', title: 'Overview', intro: { statement: 'Industrial, rustic, hand-forged and unmistakably', accent: 'Western.', cols: [
+        ['The client', 'A custom home builder in Afton, Wyoming, building across Star Valley.'],
+        ['The brief', 'Turn the team’s hand-forged, Western concept into a professional identity system.'],
+        ['What we built', 'A flexible logo system, a palette drawn from the materials Ironwood builds with, Crimson Pro and Work Sans, and a quick-reference brand guide.'],
+      ] } },
       { id: 'logo', title: 'Logo design', images: [
         [iw('logo-stacked.webp', 2400, 1500, 'Ironwood Homes stacked logo in iron black on bone white: the IH monogram over the Ironwood Homes wordmark', 'The stacked logo, the primary mark.')],
         [iw('logo-monogram.webp', 1600, 1200, 'The IH monogram in iron black on bone white', 'The IH monogram.'), iw('logo-horizontal.webp', 1600, 1200, 'Ironwood Homes horizontal logo in iron black on bone white', 'The horizontal logo.')],
