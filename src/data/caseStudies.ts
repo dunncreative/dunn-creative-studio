@@ -76,11 +76,7 @@ export const caseStudies: CaseStudy[] = [
     brandHero: { accent: 'Homes', monogram: iw('monogram-iron.webp', 1080, 1532, 'The IH monogram in iron black'), bg: '#EDEAE4' },
     facts: [['Client', 'Ironwood Homes'], ['Location', 'Afton, Wyoming'], ['Industry', 'Custom home building'], ['Brand words', 'Strong, Authentic, Premium, Enduring']],
     chapters: [
-      { id: 'project', title: 'Overview', intro: { statement: 'Industrial, rustic, hand-forged and unmistakably', accent: 'Western.', cols: [
-        ['The client', 'A custom home builder in Afton, Wyoming, building across Star Valley.'],
-        ['The brief', 'Turn the team’s hand-forged, Western concept into a professional identity system.'],
-        ['What we built', 'A flexible logo system, a palette drawn from the materials Ironwood builds with, Crimson Pro and Work Sans, and a quick-reference brand guide.'],
-      ] } },
+      { id: 'project', title: 'The project', text: "Ironwood Homes is a custom home builder in Afton, Wyoming, building new homes and remodels across Star Valley with honest materials and a real respect for each client's budget. The team came to us with an initial concept, industrial, rustic, hand-forged and Western, and we made it strong: a flexible logo system built around a primary vertical logo, a palette drawn from the materials Ironwood builds with, and a quick-reference brand guide that keeps every touchpoint consistent." },
       { id: 'logo', title: 'Logo design', images: [
         [iw('logo-stacked.webp', 2400, 1500, 'Ironwood Homes stacked logo in iron black on bone white: the IH monogram over the Ironwood Homes wordmark', 'The stacked logo, the primary mark.')],
         [iw('logo-monogram.webp', 1600, 1200, 'The IH monogram in iron black on bone white', 'The IH monogram.'), iw('logo-horizontal.webp', 1600, 1200, 'Ironwood Homes horizontal logo in iron black on bone white', 'The horizontal logo.')],

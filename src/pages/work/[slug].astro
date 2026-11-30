@@ -56,10 +56,10 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
   <section class="band"><div class="wrap tocgrid">
     <aside class="rail6">
       <p class="lbl teal">{cs.title}</p>
-      {!bh && <dl class="facts" style="position:static">
+      <dl class="facts" style="position:static">
         {cs.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
         {cs.liveUrl && <div><dt>Live site</dt><dd><a href={cs.liveUrl} rel="noopener">{new URL(cs.liveUrl).hostname.replace(/^www\./, '')}</a></dd></div>}
-      </dl>}
+      </dl>
       <nav class="toc" aria-label="Chapters">
         {cs.chapters.map((c, i) => <a href={`#${c.id}`}>{String(i + 1).padStart(2, '0')} · {c.title}</a>)}
       </nav>
