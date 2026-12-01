@@ -3,3 +3,5 @@
 User-agent: *
 Disallow: /explore/
 Disallow: /held/
+
+Sitemap: https://dunncreative.com/sitemap.xml

@@ -16,7 +16,8 @@ import { rich } from '../../lib/rich';
 import type { Hero } from '../../lib/a';
 const hero: Hero = { ...labHero, ctas: [{ label: 'Read the pieces ↓', href: '#pieces', style: 'light' }, { label: 'Let’s talk', href: TALK, style: 'light-o' }] };
 // Celtic first (the one piece with images), then the rest in their lab.ts order.
-const pieces = [...lab].sort((a, b) => Number(Boolean(labPosts[b.slug]?.card)) - Number(Boolean(labPosts[a.slug]?.card)));
+// v06 §5 (task #67): production shows finished pieces only; placeholder tiles stay on Deploy Previews.
+const pieces = [...lab].filter((p) => SHOW_HELD || labPosts[p.slug]?.ready).sort((a, b) => Number(Boolean(labPosts[b.slug]?.card)) - Number(Boolean(labPosts[a.slug]?.card)));
 const title = (p: LabPiece) => (p.titleHeld ? (SHOW_HELD ? 'Field guide title to come' : p.label) : p.title);
 ---
 <A title="Lab · Dunn Creative" description="Chris Dunn's experiments, series and notes. Every piece says what was AI-assisted.">
