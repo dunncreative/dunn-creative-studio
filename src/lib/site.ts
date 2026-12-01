@@ -13,7 +13,9 @@ export const AUDIT_FREE = '/contact/?way=free#audit';
 export const AUDIT_CALL = '/contact/?way=call#audit';
 export const AUDIT_ADV = '/contact/?way=advanced#audit';
 
-export const FREE_AUDIT_LINE = 'A short written review of your site with the top fixes, within 5 business days.';
+/** The audit wording (Website Master Brief v06 §4, Proposed: Freeman confirms or edits before launch). Single source:
+ *  Home, Sprints and Contact use it word for word. */
+export const FREE_AUDIT_LINE = 'Free. A written fix list and a short recorded walkthrough of your brand, site and search, within a week.';
 export const WAYS_IN = [
   { id: 'free', name: 'Free audit', line: FREE_AUDIT_LINE, href: AUDIT_FREE, credit: false },
   { id: 'call', name: 'Book a call', line: 'A short call to talk through what you need and where to start.', href: AUDIT_CALL, credit: false },
