@@ -5,14 +5,13 @@
 import type { Hero } from '../lib/a';
 import { FREE_AUDIT_LINE } from '../lib/site';
 
-export const contactHero: Hero = {
+/** v06 §2: Contact takes a type-only hero panel (the DC-logo moon art is off the sales pages). */
+export const contactHero: Omit<Hero, 'image'> = {
   eyebrow: 'Contact',
   title: 'Tell us what you’re *building.*',
   line: 'We’ll review it and follow up with the best next step.',
-  // README hero mapping (proposed by Claude, Freeman can swap): dunncreative-website-hero-image-4.
-  image: { src: '/images/heroes/contact-hero-cd-moon.webp', w: 1248, h: 832, pos: 'center 60%' },
-  ctas: [{ label: 'Start the form ↓', href: '#form', style: 'light' }, { label: 'Get a free audit', href: '#audit', style: 'light-o' }],
-  height: 560,
+  ctas: [{ label: 'Start the form ↓', href: '#form', style: 'teal' }, { label: 'Get a free audit', href: '#audit', style: 'ink-o' }],
+  height: 460,
 };
 
 /** Locked chips (Brief v06 §1). */
