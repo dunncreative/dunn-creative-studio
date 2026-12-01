@@ -20,21 +20,21 @@ const ratio = (im: CsImage) => `aspect-ratio:${im.w}/${im.h}`;
 // A portrait image alone on its row is capped at 480px wide, so it doesn't run full width and very tall (QA #49).
 const heroDark = cs.heroFit === 'contain';
 const pill = 'AI-directed mockup';
-// Brand-book hero (case study v7, Freeman 30 Nov): used when the case study sets brandHero (Ironwood today).
+// Brand-book hero (case study v7, Freeman 30 Nov): used when the case study sets brandHero (Ironwood and Deeper).
 const bh = cs.brandHero;
 const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.accent.length).trim() : cs.title;
 ---
 <A title={`${cs.title} · Work · Dunn Creative`} description={cs.summary} legacy>
   {bh ? (
     <section class="bh-s"><div class="wrap">
-      <div class="bh" style={bh.bg ? `background:${bh.bg}` : undefined}>
+      <div class:list={['bh', bh.large && 'lg']} style={bh.bg ? `background:${bh.bg}` : undefined}>
         <div>
           <p class="lbl">Work / {cs.category}</p>
           <h1>{titleLead}{titleLead && ' '}<em>{bh.accent}</em></h1>
           <p class="stand">{cs.titleLine}</p>
-          <div class="bh-ctas"><a class="btn k" href={`#${cs.chapters[0].id}`}>Read the story ↓</a><a class="btn ghost" href={TALK}>Start a brand project</a></div>
+          <div class="bh-ctas"><a class="btn k" href={`#${cs.chapters[0].id}`}>Read the story ↓</a><a class="btn ghost" href={TALK}>{bh.cta ?? 'Start a project'}</a></div>
         </div>
-        <div class="bh-m"><img src={bh.monogram.src} alt={bh.monogram.alt} width={bh.monogram.w} height={bh.monogram.h} decoding="async" /></div>
+        <div class:list={['bh-m', bh.large && 'lg']}><img src={bh.monogram.src} alt={bh.monogram.alt} width={bh.monogram.w} height={bh.monogram.h} decoding="async" /></div>
         <dl class="bh-f">{cs.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
     </div></section>
@@ -137,8 +137,10 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
   .ov p{margin:10px 0 0;font-size:16px;line-height:1.55;color:#3A3C3E}
   .bh-m{display:flex;justify-content:center;align-items:center}
   .bh-m img{height:min(440px,40vw);width:auto}
+  .bh.lg h1{font-size:clamp(52px,7vw,104px)}
+  .bh-m.lg img{height:min(520px,44vw);filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
   .bh-f{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 0;grid-column:1/-1;border-top:1px solid #CFCAC0;padding-top:20px}
   .bh-f dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B6E72}
   .bh-f dd{margin:6px 0 0;font-size:16px;color:#212121}
-  @media (max-width:900px){.ov{grid-template-columns:1fr;gap:20px}.bh{grid-template-columns:1fr;min-height:0}.bh-f{grid-template-columns:1fr 1fr}.bh-m{justify-content:flex-start}.bh-m img{height:200px}}
+  @media (max-width:900px){.ov{grid-template-columns:1fr;gap:20px}.bh{grid-template-columns:1fr;min-height:0}.bh-f{grid-template-columns:1fr 1fr}.bh-m{justify-content:flex-start}.bh-m img{height:200px}.bh-m.lg img{height:min(520px,44vw)}}
 </style>
