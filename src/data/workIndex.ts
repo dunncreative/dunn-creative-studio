@@ -49,7 +49,7 @@ export const workHero: Hero = {
   title: 'Work that *holds* up.',
   line: 'Brands, websites and films for founder-led businesses, outdoor brands and filmmakers. 20+ years of it, from Teton Gravity Research to a home builder in Star Valley.',
   // README hero mapping (proposed by Claude, Freeman can swap): Dunn-Creative-Graphics-Armor-009-Wide.
-  image: { src: '/explore/design-a/assets/heroes/work-hero-cd-armor.webp', w: 1536, h: 1024, pos: 'center 40%' },
+  image: { src: '/images/heroes/work-hero-cd-armor.webp', w: 1536, h: 1024, pos: 'center 40%' },
   ctas: [{ label: 'Start a project', href: TALK, style: 'light' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'light-o' }],
   height: 560,
 };
@@ -65,7 +65,7 @@ export const workCta: { cta: Cta; image: HeroImage; steps: Step[] } = {
     ctas: [{ label: 'Start a project', href: TALK, style: 'teal' } as Btn, { label: 'Get a free audit', href: AUDIT_FREE, style: 'light-o' } as Btn],
   },
   // As on the artboard: Freeman's galaxy image, framed differently from the Sprints hero (center 30% vs 95%).
-  image: { src: '/explore/design-a/assets/sprints-hero-galaxy.webp', w: 1152, h: 768, pos: 'center 30%' },
+  image: { src: '/images/sprints-hero-galaxy.webp', w: 1152, h: 768, pos: 'center 30%' },
   steps: [
     { k: '01', t: 'Free audit', p: 'An honest look at your brand and site: what’s working and what isn’t.' },
     { k: '02', t: 'Sprint', p: 'Fixed scope, fixed date, senior work. Brand, web or a launch film.' },

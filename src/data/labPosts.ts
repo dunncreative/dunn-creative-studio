@@ -6,7 +6,7 @@
 // marked placeholder until Freeman writes it: on Deploy Previews it shows with a "Placeholder copy" chip, on
 // production it is left out and the page says "Full story coming soon." The other pieces keep their titles and
 // stay marked (placeholder image, held line, held body).
-const C = '/explore/design-a/assets/lab/celtic/';
+const C = '/images/lab/celtic/';
 export interface LabImage { src: string; alt: string }
 export interface LabBlock {
   title: string;

@@ -11,7 +11,7 @@ export const homeHero: Hero = {
   line: 'Dunn Creative works with founder-led and family-run businesses whose brand hasn’t caught up with their work: outdoor and lifestyle brands, filmmakers and athletes, creators and artists, and established local companies ready to modernize.',
   wideLine: true,
   // README hero mapping (proposed by Claude, Freeman can swap): dunncreative-website-hero-image-1.
-  image: { src: '/explore/design-a/assets/heroes/home-hero-cd-book.webp', w: 1536, h: 1024, pos: 'center 40%' },
+  image: { src: '/images/heroes/home-hero-cd-book.webp', w: 1536, h: 1024, pos: 'center 40%' },
   ctas: [{ label: 'Let’s talk', href: TALK, style: 'light' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'light-o' }],
   height: 600,
 };

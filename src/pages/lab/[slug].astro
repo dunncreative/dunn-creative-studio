@@ -38,7 +38,7 @@ const hero: Hero = {
   line: post.ready && post.line ? post.line : live ? 'Full story coming soon.' : (post.line ? `${post.line} [[Placeholder line]]` : '[[To come: standfirst]]'),
   image: post.hero
     ? { ...post.hero }
-    : { src: '/explore/design-a/assets/heroes/spare-hero-galaxy-bw.webp', w: 1152, h: 768, pos: 'center 50%', tag: 'Placeholder image · AI-directed' },
+    : { src: '/images/heroes/spare-hero-galaxy-bw.webp', w: 1152, h: 768, pos: 'center 50%', tag: 'Placeholder image · AI-directed' },
   ctas: [{ label: 'Start reading ↓', href: '#read', style: 'light' }, { label: 'All Lab pieces', href: '/lab/', style: 'light-o' }],
   height: 560,
 };

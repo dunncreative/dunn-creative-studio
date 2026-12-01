@@ -9,7 +9,7 @@ export const contactHero: Hero = {
   title: 'Tell us what you’re *building.*',
   line: 'We’ll review it and follow up with the best next step.',
   // README hero mapping (proposed by Claude, Freeman can swap): dunncreative-website-hero-image-4.
-  image: { src: '/explore/design-a/assets/heroes/contact-hero-cd-moon.webp', w: 1248, h: 832, pos: 'center 60%' },
+  image: { src: '/images/heroes/contact-hero-cd-moon.webp', w: 1248, h: 832, pos: 'center 60%' },
   ctas: [{ label: 'Start the form ↓', href: '#form', style: 'light' }, { label: 'Get a free audit', href: '#audit', style: 'light-o' }],
   height: 560,
 };

@@ -4,7 +4,7 @@
 import type { Btn, Hero } from '../lib/a';
 import { TALK, AUDIT_FREE, PLACE } from '../lib/site';
 
-const A = '/explore/design-a/assets';
+const A = '/images';
 
 export const aboutHero: Hero = {
   eyebrow: 'About Dunn Creative',
