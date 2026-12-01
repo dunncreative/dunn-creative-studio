@@ -20,7 +20,13 @@ export interface CsIntro { statement: string; accent: string; cols: [string, str
 export interface CsChapter { id: string; title: string; text?: string; intro?: CsIntro; note?: string; images?: CsImage[][]; caption?: string; held?: string; tags?: string[] }
 /** Brand-book hero (Freeman, 30 Nov, case study v7): a light panel with the title, line, the client's monogram
  *  and the facts, in place of the lead image. The rail then shows only the chapters. */
-export interface BrandHero { accent: string; monogram: CsImage; bg?: string }
+export interface BrandHero {
+  accent: string; monogram: CsImage; bg?: string;
+  /** Second hero button label (Deeper v3, Freeman 30 Nov). Default 'Start a project'; Ironwood sets 'Start a brand project'. */
+  cta?: string;
+  /** Larger image with a soft drop shadow (Deeper v3's DVD box). Off by default, so Ironwood's monogram is unchanged. */
+  large?: boolean;
+}
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -52,9 +58,10 @@ export const caseStudies: CaseStudy[] = [
     card: dp('jeremy-jones-deeper.webp', 1400, 1054, 'Deeper key art: the film title over a black-and-white mountain face'),
     hero: dp('jeremy-jones-deeper.webp', 1400, 1054, 'Deeper key art: the film title over a black-and-white mountain face'),
     heroFit: 'contain',
+    brandHero: { accent: 'Deeper', monogram: dp('deeper-box-3d.webp', 491, 800, 'Deeper DVD box: the film title over a black-and-white mountain face'), bg: '#ECEDEE', large: true },
     facts: [['For', 'Teton Gravity Research'], ['Made', 'In-house at Teton Gravity Research'], ['Services', 'Art direction, packaging, poster, magazine ads, DVD menu, marketing collateral']],
     chapters: [
-      { id: 'project', title: 'The project', text: "Deeper is Teton Gravity Research's snowboard film with Jeremy Jones, the first in the Deeper, Further, Higher trilogy, following Jeremy and other top freeriders past the reach of helicopters, snowmobiles and lifts into untouched terrain. Chris made this work in-house as TGR's Creative Director, working closely with Jeremy and Director of Photography and Producer Chris Edmands on the art direction, reviews and revisions. The look was built from the trip photographers' images and frames pulled from the film, with some scenes composited to tell the story better, like tents camped in the snow added to the mountain shot with hikers. Jeremy's own hand-drawn notes run across the inside of the DVD box. The work covered the DVD packaging, poster, magazine ads, DVD menu and the marketing collateral around the release." },
+      { id: 'project', title: 'The project', text: "Deeper is Teton Gravity Research's snowboard film with Jeremy Jones, the first in the Deeper, Further, Higher trilogy, following top freeriders past the reach of helicopters, snowmobiles and lifts into untouched terrain. Chris made the work in-house as TGR's Creative Director, with Jeremy and Director of Photography and Producer Chris Edmands, building the look from the trip photographers' images and frames from the film: DVD packaging, poster, magazine ads, DVD menu and release collateral." },
       { id: 'packaging', title: 'Packaging and ads', images: [
         [dp('jeremy-jones-deeper-box-wide.webp', 1239, 800, 'Deeper DVD packaging, back and front covers', 'DVD packaging, back and front.')],
         [dp('box-inside.webp', 1239, 800, 'Inside of the Deeper DVD box: a black-and-white mountain photo covered in hand-drawn notes, with tents at the bottom', 'Inside the box, with Jeremy’s hand-drawn notes.')],
@@ -76,7 +83,7 @@ export const caseStudies: CaseStudy[] = [
     summary: 'Brand identity for a custom home builder serving Star Valley, Wyoming.',
     card: iw('mockup-iron-letters-wall.webp', 1280, 960, 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall', undefined, true),
     hero: iw('mockup-iron-letters-wall.webp', 1280, 960, 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall', undefined, true),
-    brandHero: { accent: 'Homes', monogram: iw('monogram-iron.webp', 1080, 1532, 'The IH monogram in iron black'), bg: '#EDEAE4' },
+    brandHero: { accent: 'Homes', monogram: iw('monogram-iron.webp', 1080, 1532, 'The IH monogram in iron black'), bg: '#EDEAE4', cta: 'Start a brand project' },
     facts: [['Client', 'Ironwood Homes'], ['Location', 'Afton, Wyoming'], ['Industry', 'Custom home building'], ['Brand words', 'Strong, Authentic, Premium, Enduring']],
     chapters: [
       { id: 'project', title: 'The project', text: "Ironwood Homes is a custom home builder in Afton, Wyoming, building new homes and remodels across Star Valley with honest materials and a real respect for each client's budget. The team came to us with an initial concept, industrial, rustic, hand-forged and Western, and we made it strong: a flexible logo system built around a primary vertical logo, a palette drawn from the materials Ironwood builds with, and a quick-reference brand guide that keeps every touchpoint consistent." },
