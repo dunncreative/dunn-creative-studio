@@ -22,10 +22,17 @@ export const WAYS_IN = [
   { id: 'advanced', name: 'Advanced audit', line: 'A deeper, paid review of your brand, site and creative workflow, including AI workflow recommendations, with a prioritized plan.', href: AUDIT_ADV, credit: true },
 ] as const;
 
-// Main nav (24 Nov page picks): Work · Services · Sprints · Lab · About. AI lives under Services.
+// Main nav (Website Master Brief v06 §5): Work · Services · Sprints · About, plus "Let's talk". Lab moves to the
+// footer at launch and returns to the nav once three Lab pieces are finished.
 export const NAV = [
   { label: 'Work', href: '/work/' },
   { label: 'Services', href: '/services/' },
+  { label: 'Sprints', href: '/sprints/' },
+  { label: 'About', href: '/about/' },
+];
+/** Footer "Studio" column (v06 §5): Work, Sprints, Lab, About. */
+export const FOOTER_STUDIO = [
+  { label: 'Work', href: '/work/' },
   { label: 'Sprints', href: '/sprints/' },
   { label: 'Lab', href: '/lab/' },
   { label: 'About', href: '/about/' },
@@ -70,13 +77,11 @@ export const defaults = [
 /** Nav look for every page: 'light' for now (Freeman, 18 Nov). A page can pass nav="dark" to Work. */
 export const NAV_THEME: 'light' | 'dark' = 'light';
 
-/** The six service areas, everywhere on the site (24 Nov page picks). v04 · 12 (27 Nov picks): AI Creative and
- *  AI for Teams have their own area pages again; /ai/ stays live as it was. */
+/** The four service areas (Website Master Brief v06 §3, task #68), in the footer and the old v2 footer. AI Creative
+ *  and AI for Teams retired as areas; Marketing Creative became Content & Campaigns. */
 export const SERVICE_AREAS = [
   { label: 'Brand Identity', href: '/services/brand-identity/' },
   { label: 'Web & Digital', href: '/services/web-digital/' },
-  { label: 'Marketing Creative', href: '/services/marketing-creative/' },
+  { label: 'Content & Campaigns', href: '/services/content-campaigns/' },
   { label: 'Film & Motion', href: '/services/film-motion/' },
-  { label: 'AI Creative', href: '/services/ai-creative/' },
-  { label: 'AI for Teams', href: '/services/ai-for-teams/' },
 ];

@@ -15,7 +15,7 @@ const style = `--h:${hero.height ?? 560}px;--hm:${Math.min(hero.height ?? 560, 5
 <section class="a-wrap a-hero">
   <div class={`a-hero__panel${image ? '' : ' is-type'}`} style={style}>
     {image && <img class="a-hero__img" src={image.src} alt={image.alt ?? ''} width={image.w} height={image.h} style={image.pos ? `--pos:${image.pos}` : undefined} fetchpriority="high" decoding="async" />}
-    {image && <span class="a-tag">{image.tag ?? 'AI-directed image'}</span>}
+    {image && !image.real && <span class="a-tag">{image.tag ?? 'AI-directed image'}</span>}
     <p class="a-eyebrow">{plain(hero.eyebrow)}</p>
     <h1 class={`a-d a-h1 a-hero__title${hero.small ? ' is-sm' : ''}`} set:html={rich(hero.title)} />
     <div class="a-hero__row">

@@ -1,24 +1,29 @@
-// The six service areas and their Direction A area pages (v04 · 12, Freeman's 27 Nov picks).
-// Copy comes from the picked artboards in public/explore/design-a/ (brand-identity-offer-v2, web-digital-v2,
-// marketing-creative-v2, ai-creative-v2, ai-for-teams-v2, services-v2 and home-v2c), with the live copy kept where
-// the live page already had the same line. Edit copy here; the markup lives in src/components/a/.
+// The four service areas and their area pages (Website Master Brief v06 §3, task #68). Areas are what we do;
+// sprints are how people buy. Each area page: hero (that area's case study as the image, real client work, no AI
+// tag) → six offer cards → "How AI helps here" line → selected work → How to buy it → Often paired with → FAQ →
+// the site-wide closing CTA. Copy: v06 where it is locked; card lines carried over from the 27 Nov picks
+// (brand-identity-offer-v2, web-digital-v2, marketing-creative-v2, ai-creative-v2) where v06 names the same offer.
+// Lines drafted for #68 are marked "Draft (#68)" and logged on the task for Freeman's read.
 //
-// Markup in strings (src/lib/rich.ts): *accent word* (one per headline), [[To come: …]] for a held chip.
-// No prices anywhere. Sprint lengths are draft terms (held: sprint-prices / "To come: sprint lengths and terms").
+// Retired as areas (v06 §3): Marketing Creative (→ Content & Campaigns), AI Creative (→ Content & Campaigns) and
+// AI for Teams (→ /sprints/ai-workflow-sprint/). Their old routes 301 in netlify.toml.
+//
+// Markup in strings (src/lib/rich.ts): *accent word* (one per headline). No prices anywhere: the locked price
+// line only. No [[To come]] chips (v06 §6: no "Terms To come" in the How to buy it panel).
 import type { Btn, BuyPanel, Cta, Feature, Hero, Offer, Step } from '../lib/a';
 import { AUDIT_FREE, TALK } from '../lib/site';
+import { CLOSING_CTA, PRICE_LINE, BRAND_SPRINT, startHref } from './sprints';
 
 export interface Area {
   slug: string;
   name: string;
   href: string;
-  /** One line, used on Home "What we do", the Services hub and "Often paired with". */
+  /** One line (v06 §3), used on the Services hub, "Often paired with" and llms.txt. */
   line: string;
-  /** Sub-services as capsules on the Services hub. */
+  /** Sub-services as capsules on the Services hub: the six offer names. */
   caps: string[];
   buyAs: { name: string; term?: string };
   seeIn?: string;
-  /** The area page. Film & Motion has none in the 27 Nov picks: its live page stays as it is. */
   page?: AreaPage;
 }
 
@@ -28,23 +33,24 @@ export interface AreaPage {
   offersLead: string;
   offersSide: string;
   offers: Offer[];
+  /** Locked (v06 §3): one "How AI helps here" line, under 20 words, under the offer cards. */
+  aiLine: string;
   feature?: Feature;
-  /** Extra white section before How to buy it (AI for Teams: how the pipeline works). */
+  /** Extra white section before How to buy it. */
   extra?: { eyebrow: string; title: string; side: string; steps: Step[] };
   buy: BuyPanel;
   paired: [string, string];
+  /** 4–6 questions (v06 §6). */
+  faq: { q: string; a: string }[];
   cta: Cta;
   description: string;
 }
 
 const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', href: AUDIT_FREE, style });
-const notSure: Cta = { title: 'Not sure where to *start?*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] };
-const retainerSteps: Step[] = [
-  { k: 'How it works', t: 'One request at a time', p: 'As many as fit the month.' },
-  { k: 'Who does it', t: 'The same senior eye', p: 'On everything, every month.' },
-  { k: 'Terms', t: 'To come', p: 'Draft, not final. [[To come: retainer terms]]' },
-];
-const SPRINT_BRAND = '/sprints/brand-sprint/';
+/** Locked (v06 §1): the site-wide closing CTA, with the two locked calls to action. */
+export const closingCta: Cta = { title: CLOSING_CTA, ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] };
+const allSprints: Btn = { label: 'See all sprints', href: '/sprints/', style: 'dark-o' };
+const costFaq = (sprint: string) => ({ q: 'What does it cost?', a: `${PRICE_LINE} Buy it as the ${sprint}, with the scope set before we start.` });
 
 export const areas: Area[] = [
   {
@@ -52,8 +58,7 @@ export const areas: Area[] = [
     name: 'Brand Identity',
     href: '/services/brand-identity/',
     line: 'Strategy, identity and the system that holds it together.',
-    // Settled 27 Nov (Freeman): the six Brand Identity offers replace the brief's locked list.
-    caps: ['Brand strategy', 'Logo and identity system', 'Brand guidelines', 'Story and messaging', 'Branded imagery', 'Rebrand and refresh'],
+    caps: ['Brand strategy', 'Logo and identity system', 'Brand guidelines', 'Story, messaging and copywriting', 'Branded imagery', 'Print, packaging and merch'],
     buyAs: { name: 'Brand Sprint', term: '2 weeks' },
     seeIn: 'Ironwood Homes',
     page: {
@@ -61,9 +66,11 @@ export const areas: Area[] = [
       hero: {
         eyebrow: 'Services · 01 · Brand Identity',
         title: 'A brand that *lasts.*',
+        // v06 §3: "Rebrand and refresh" leaves the cards and becomes the hero line.
         line: 'Strategy, a logo system and the guidelines that hold it together. For a new business, or one that’s outgrown its look.',
-        image: { src: '/images/brand-identity-hero.webp', w: 1152, h: 768, pos: 'center 75%' },
-        ctas: [{ label: 'Start a Brand Sprint', href: SPRINT_BRAND, style: 'light' }, auditBtn('light-o')],
+        // v06 §2: area heroes are that area's case study. Ironwood Homes logo system (client work, not AI).
+        image: { src: '/work/ironwood-homes/logo-system-bone-on-iron.webp', alt: 'Ironwood Homes logo system: stacked logo, horizontal lockup, monogram and seal in bone on iron', w: 2400, h: 1500, pos: 'center 100%', real: true },
+        ctas: [{ label: 'Start a Brand Sprint', href: BRAND_SPRINT, style: 'light' }, auditBtn('light-o')],
         height: 520,
       },
       next: 'web-digital',
@@ -73,16 +80,19 @@ export const areas: Area[] = [
         { name: 'Brand strategy', line: 'Who you’re for, what sets you apart, and the one idea everything else is built on.', caps: ['Positioning session', 'Audience', 'Competitive review', 'Brand architecture'] },
         { name: 'Logo and identity system', line: 'A logo system and visual language that holds up on a website, a truck door or a business card.', caps: ['Primary logo', 'Secondary marks', 'Icon mark', 'Responsive versions', 'Type and color'] },
         { name: 'Brand guidelines', line: 'Clear standards your team, partners and vendors can follow without calling us.', caps: ['Logo use', 'Type and color', 'Image direction', 'Applications'] },
-        { name: 'Story and messaging', line: 'How you sound: the story, the voice and the few messages worth repeating.', caps: ['Mission and vision', 'Values', 'Tone of voice', 'Messaging pillars', 'Brand story'] },
+        // v06 §3 renames "Story and messaging". Draft (#68): "and the words" and the Copywriting capsule.
+        { name: 'Story, messaging and copywriting', line: 'How you sound: the story, the voice and the words on every page.', caps: ['Brand story', 'Tone of voice', 'Messaging pillars', 'Taglines', 'Website copy'] },
         { name: 'Branded imagery', line: 'How the brand looks in photography, motion and AI-directed images, labelled honestly.', caps: ['Art direction', 'Photo direction', 'AI-directed imagery', 'Motion logo', 'Image library'] },
-        { name: 'Rebrand and refresh', line: 'For a business that’s outgrown its look. Keep the equity, fix what’s holding it back.', label: 'Ideal for', caps: ['Repositioning', 'Growth', 'Mergers', 'New launches', 'A tired brand'], dark: true },
+        // v06 §3: print and packaging move here from Marketing Creative (card lines merged from its two cards).
+        { name: 'Print, packaging and merch', line: 'The printed pieces that still matter, and packaging that carries the brand off the screen.', caps: ['Business cards', 'Brochures', 'Signage', 'Packaging', 'Labels', 'Merch'], dark: true },
       ],
+      aiLine: 'AI speeds exploration and mockups. Final marks are drawn and decided by people.',
       feature: {
         eyebrow: 'Selected work',
         item: {
           href: '/work/ironwood-homes/',
-          img: { src: '/work/ironwood-homes/mockup-iron-letters-wall.webp', alt: 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall, AI-directed mockup' },
-          ai: 'AI-directed mockup',
+          // v06 §2: sales pages show real work; the AI-directed mockups stay on the case study.
+          img: { src: '/work/ironwood-homes/logo-on-backgrounds.webp', alt: 'Ironwood Homes stacked logo on six brand colors: iron, bronze, steel, timber and bone' },
           label: 'Brand identity · Star Valley, WY',
           title: 'Ironwood *Homes*',
           line: 'Identity, guidelines and AI-directed mockups for a custom home builder in Star Valley.',
@@ -101,10 +111,19 @@ export const areas: Area[] = [
           { k: 'Day 8', t: 'Menu pieces', p: 'Your chosen pieces, adjusted live.' },
           { k: 'Day 10', t: 'Handover', p: 'Guidelines and every file, in your name.' },
         ],
-        ctas: [{ label: 'Start a Brand Sprint', href: SPRINT_BRAND, style: 'teal' }, { label: 'See all sprints', href: '/sprints/', style: 'dark-o' }],
+        note: PRICE_LINE,
+        ctas: [{ label: 'Start a Brand Sprint', href: BRAND_SPRINT, style: 'teal' }, allSprints],
       },
-      paired: ['web-digital', 'marketing-creative'],
-      cta: notSure,
+      paired: ['web-digital', 'content-campaigns'],
+      // Draft (#68): answers built only from v06 and the page's own copy.
+      faq: [
+        costFaq('Brand Sprint'),
+        { q: 'How long does it take?', a: 'Two weeks. Two directions on day 3, a finished identity on day 10.' },
+        { q: 'Do you do rebrands?', a: 'Yes. For a business that’s outgrown its look, we keep the equity that works and fix what’s holding it back.' },
+        { q: 'Who owns the files?', a: 'You do. The guidelines and every file are handed over in your name.' },
+        { q: 'How do you use AI?', a: 'AI speeds exploration and mockups. Final marks are drawn and decided by people, and every AI-directed image is labelled.' },
+      ],
+      cta: closingCta,
     },
   },
   {
@@ -112,8 +131,8 @@ export const areas: Area[] = [
     name: 'Web & Digital',
     href: '/services/web-digital/',
     line: 'Sites that look right, load fast and get found.',
-    caps: ['Web design', 'Website development', 'Landing pages', 'Custom CMS', 'E-commerce', 'SEO and AEO'],
-    buyAs: { name: 'Web Sprint', term: '2–4 weeks' },
+    caps: ['Web design', 'Website development', 'Landing pages', 'E-commerce', 'Get found: SEO and AEO', 'Care and updates'],
+    buyAs: { name: 'Web Sprint, then Care', term: '2–4 weeks' },
     seeIn: 'Mountain Mind Project',
     page: {
       description: 'Websites and landing pages from Dunn Creative, designed and built to look right, load fast and get found.',
@@ -121,27 +140,30 @@ export const areas: Area[] = [
         eyebrow: 'Services · 02 · Web & Digital',
         title: 'A website that *works.*',
         line: 'Sites that look right, load fast and get found. For a first site, a redesign or a single landing page.',
-        image: { src: '/images/heroes/web-digital-hero-orbits.webp', w: 1152, h: 768, pos: 'center 40%' },
-        ctas: [{ label: 'Start a Web Sprint', href: TALK, style: 'light' }, auditBtn('light-o')],
+        // v06 §2: Mountain Mind Project screens (client work).
+        image: { src: '/images/heroes/web-digital-hero-mountain-mind.webp', alt: 'Mountain Mind Project home page on a laptop, in front of mountains and pines', w: 1600, h: 923, pos: 'center 45%', real: true },
+        ctas: [{ label: 'Start a Web Sprint', href: startHref('web'), style: 'light' }, auditBtn('light-o')],
         height: 520,
       },
-      next: 'marketing-creative',
+      next: 'content-campaigns',
       offersLead: 'Websites built to look right, load fast and get found.',
       offersSide: 'A first site, a redesign or one landing page, designed and built by the same team.',
       offers: [
         { name: 'Web design', line: 'Sites built around your audience, your content and the one thing you want visitors to do.', caps: ['Sitemap and page goals', 'Wireframes', 'Page design', 'Responsive layouts', 'Design system'] },
-        { name: 'Website development', line: 'Built on the platform that fits how you work, with editing your team can handle.', caps: ['Astro builds', '[[To come: Webflow builds]]', 'Custom CMS', 'Blog setup', 'Speed and accessibility'] },
+        // v06 §3: "Built on Webflow, Astro or Shopify, whichever your team can run."
+        { name: 'Website development', line: 'Built on Webflow, Astro or Shopify, whichever your team can run.', caps: ['Webflow', 'Astro', 'Shopify', 'Blog setup', 'Speed and accessibility'] },
         { name: 'Landing pages', line: 'One page, one goal, for a launch, a campaign or an offer.', caps: ['Launch pages', 'Campaign pages', 'Lead forms', 'Test variations'] },
         { name: 'E-commerce', line: 'An online store, so customers can buy from you direct.', caps: ['Store design', 'Product pages', 'Collections', 'Checkout flow'] },
         { name: 'Get found: SEO and AEO', line: 'So people, and the AI tools they ask, can find you.', caps: ['Technical SEO', 'Site structure', 'Schema markup', 'Search-ready copy', 'Local search'] },
         { name: 'Care and updates', line: 'New pages and changes, ordered as you need them, from the team that built the site.', caps: ['New pages', 'Content updates', 'Fixes', 'Performance checks'], dark: true },
       ],
+      aiLine: 'AI drafts copy variants and runs checks. Design and build stay human.',
       feature: {
         eyebrow: 'Selected work',
         item: {
           href: '/work/mountain-mind-project/',
-          img: { src: '/work/mountain-mind-project/mountain-mind-project-web-thumb.webp', alt: 'Mountain Mind Project home page on a laptop, in front of mountains and pines' },
-          label: 'Website · Jackson, WY',
+          img: { src: '/work/mountain-mind-project/site-devices.webp', alt: 'Mountain Mind Project pages on two tablets' },
+          label: 'Web & Digital · Jackson, WY',
           title: 'Mountain Mind *Project*',
           line: 'A full redesign for a mindfulness training company, with our own photography.',
           caps: ['Web design', 'Website development', 'Photography'],
@@ -150,7 +172,7 @@ export const areas: Area[] = [
       buy: {
         eyebrow: 'How to buy it',
         title: 'The Web Sprint. Two or four *weeks.*',
-        side: 'A landing page in two weeks, or a site of up to five pages in four. Draft terms.',
+        side: 'A landing page in two weeks, or up to five pages in four, live on your domain.',
         steps: [
           { k: 'Day 1', t: 'Kickoff', p: 'Sitemap and page goals agreed.' },
           { k: 'Day 5', t: 'Homepage design', p: 'Shown on a live call, decided on the call.' },
@@ -158,48 +180,62 @@ export const areas: Area[] = [
           { k: 'Day 15', t: 'Staging review', p: 'The working site on a private link.' },
           { k: 'Day 20', t: 'Live', p: 'Launched on your domain, with a recorded walkthrough.' },
         ],
-        note: 'A landing page runs the same steps in 10 days.',
-        ctas: [{ label: 'Start a Web Sprint', href: TALK, style: 'teal' }, { label: 'See all sprints', href: '/sprints/', style: 'dark-o' }],
+        note: `A landing page runs the same steps in 10 days. ${PRICE_LINE}`,
+        ctas: [{ label: 'Start a Web Sprint', href: startHref('web'), style: 'teal' }, allSprints],
       },
-      paired: ['brand-identity', 'marketing-creative'],
-      cta: notSure,
+      paired: ['brand-identity', 'content-campaigns'],
+      // Draft (#68): answers built only from v06 and the page's own copy.
+      faq: [
+        costFaq('Web Sprint'),
+        { q: 'How long does it take?', a: 'A landing page in two weeks, or up to five pages in four, live on your domain.' },
+        { q: 'Which platform do you build on?', a: 'Webflow, Astro or Shopify, whichever your team can run.' },
+        { q: 'What happens after launch?', a: 'You own the site. For new pages and changes, Care and updates comes from the team that built it.' },
+        { q: 'How do you use AI?', a: 'AI drafts copy variants and runs checks. Design and build stay human.' },
+      ],
+      cta: closingCta,
     },
   },
   {
-    slug: 'marketing-creative',
-    name: 'Marketing Creative',
-    href: '/services/marketing-creative/',
-    line: 'The everyday work that keeps a brand in front of people.',
-    caps: ['Ad creative', 'Social media creative', 'Email campaigns', 'Pitch decks', 'Print and collateral', 'Packaging and merch'],
-    buyAs: { name: 'Creative Retainer', term: 'Monthly' },
+    slug: 'content-campaigns',
+    name: 'Content & Campaigns',
+    href: '/services/content-campaigns/',
+    line: 'The ongoing work that keeps a brand in front of people.',
+    caps: ['Ad creative', 'Social content', 'Email campaigns', 'Content and copywriting', 'Pitch decks and presentations', 'AI-directed imagery and content at scale'],
+    buyAs: { name: 'Creative Retainer, or the Pitch Deck Sprint', term: 'Ongoing' },
     seeIn: 'Asymbol',
     page: {
-      description: 'Ads, social, email, decks, print and packaging from Dunn Creative: one brand, every channel.',
+      description: 'Ads, social, email, content and pitch decks from Dunn Creative: the ongoing work that keeps a brand in front of people.',
       hero: {
-        eyebrow: 'Services · 03 · Marketing Creative',
+        eyebrow: 'Services · 03 · Content & Campaigns',
+        // Drafted 24 Nov for Marketing Creative, still waiting on Freeman's check (CLAUDE.md).
         title: 'One brand, every *channel.*',
-        line: 'The everyday work that keeps a brand in front of people: ads, social, email, decks, print and packaging.',
-        image: { src: '/images/heroes/marketing-creative-hero-hoverboard.webp', w: 1152, h: 768, pos: 'center 45%' },
-        ctas: [{ label: 'Start a marketing project', href: TALK, style: 'light' }, auditBtn('light-o')],
+        line: 'The ongoing work that keeps a brand in front of people: ads, social, email, content and decks.',
+        // v06 §2: the Asymbol launch (client work).
+        image: { src: '/work/asymbol/asymbol-x-union-thumb.webp', alt: 'Asymbol × Union 2014/15 limited-edition binding launch, designed by Bryan Iguchi', w: 1600, h: 1010, pos: 'center 40%', real: true },
+        ctas: [{ label: 'Start a Creative Retainer', href: startHref('retainer'), style: 'light' }, auditBtn('light-o')],
         height: 520,
       },
       next: 'film-motion',
-      offersLead: 'Marketing creative for a launch, a campaign or the everyday work in between.',
+      offersLead: 'Creative for a launch, a campaign or the everyday work in between.',
       offersSide: 'Designed by the team that knows your brand, so every piece looks like it came from the same place.',
       offers: [
         { name: 'Ad creative', line: 'Static, animated and video ads for every channel, with variations to test.', caps: ['Static ads', 'Animated ads', 'Video ads', 'Size sets', 'Test variations'] },
-        { name: 'Social media creative', line: 'Posts, stories and short motion that look like you on every platform.', caps: ['Static posts', 'Motion posts', 'Stories and reels', 'Templates', 'Launch content'] },
-        { name: 'Email design and campaigns', line: 'Branded templates and campaigns, designed to be read.', caps: ['Email templates', 'Campaign design', 'Newsletters', 'Launch emails'] },
-        { name: 'Decks and reports', line: 'Pitch decks, sales presentations and reports that tell the story clearly.', caps: ['Pitch decks', 'Sales presentations', 'Deck templates', 'Reports'] },
-        { name: 'Print and collateral', line: 'The printed pieces that still matter, matched to the screen.', caps: ['Brochures', 'Business cards', 'Signage', 'Posters'] },
-        { name: 'Packaging and merch', line: 'Packaging and merchandise that carry the brand off the screen.', caps: ['Packaging', 'Labels', 'Apparel', 'Merch'], dark: true },
+        { name: 'Social content', line: 'Posts, stories and short motion that look like you on every platform.', caps: ['Static posts', 'Motion posts', 'Stories and reels', 'Templates', 'Launch content'] },
+        { name: 'Email campaigns', line: 'Branded templates and campaigns, designed to be read.', caps: ['Email templates', 'Campaign design', 'Newsletters', 'Launch emails'] },
+        // Draft (#68): new card from v06 §3.
+        { name: 'Content and copywriting', line: 'Articles, product copy and campaign lines, written in your voice.', caps: ['Articles', 'Product copy', 'Campaign lines', 'Website updates'] },
+        // v06 §1: the locked Pitch Deck Sprint line.
+        { name: 'Pitch decks and presentations', line: 'A clear, senior pitch deck built for the conversation you’re having next.', caps: ['Pitch decks', 'Sales presentations', 'Deck templates', 'Reports'] },
+        // From the retired AI Creative area (its "AI imagery" and "Content at scale" cards).
+        { name: 'AI-directed imagery and content at scale', line: 'On-brand images, versions and resizes for every channel, directed by a person and labelled honestly.', caps: ['Image libraries', 'Resizes', 'Versions', 'Channel sets', 'Labelled as AI'], dark: true },
       ],
+      aiLine: 'AI handles versions, resizes and drafts. A creative director picks what ships. Every AI image is labelled.',
       feature: {
         eyebrow: 'Selected work',
         item: {
           href: '/work/asymbol/',
-          img: { src: '/work/asymbol/asymbol-x-union-thumb.webp', alt: 'Asymbol × Union 2014/15 limited-edition binding, designed by Bryan Iguchi' },
-          label: 'Marketing creative · Jackson, WY',
+          img: { src: '/work/asymbol/union-now-available.webp', alt: 'Asymbol × Union binding, Now available social post' },
+          label: 'Content & Campaigns · Jackson, WY',
           title: '*Asymbol*',
           line: 'Ads, email, social and a binding launch with Union and Bryan Iguchi.',
           caps: ['Campaign design', 'Email marketing', 'Social media'],
@@ -207,127 +243,93 @@ export const areas: Area[] = [
       },
       buy: {
         eyebrow: 'How to buy it',
-        title: 'The Creative Retainer. *Monthly.*',
-        side: 'Ongoing design for teams that ship every week: ads, social, email, decks and site updates. Draft terms.',
-        steps: retainerSteps,
-        ctas: [{ label: 'Start a Creative Retainer', href: TALK, style: 'teal' }, { label: 'See all sprints', href: '/sprints/', style: 'dark-o' }],
+        title: 'The Creative Retainer. *Ongoing.*',
+        side: 'For teams that ship every week. Need one deck? The Pitch Deck Sprint takes a week.',
+        steps: [
+          { k: 'How it works', t: 'One request at a time', p: 'As many as fit the month.' },
+          { k: 'Who does it', t: 'The same senior eye', p: 'On everything, month to month.' },
+          { k: 'Or', t: 'The Pitch Deck Sprint', p: 'One week, one deck.' },
+        ],
+        note: PRICE_LINE,
+        ctas: [{ label: 'Start a Creative Retainer', href: startHref('retainer'), style: 'teal' }, { label: 'Start a Pitch Deck Sprint', href: startHref('deck'), style: 'dark-o' }],
       },
-      paired: ['brand-identity', 'ai-creative'],
-      cta: notSure,
+      paired: ['brand-identity', 'film-motion'],
+      // Draft (#68): answers built only from v06 and the page's own copy. No retainer terms (v06 §4: unconfirmed).
+      faq: [
+        { q: 'What does it cost?', a: `${PRICE_LINE} Buy it as the Creative Retainer, or the Pitch Deck Sprint for a single deck.` },
+        { q: 'How does the retainer work?', a: 'One request at a time, the same senior eye, month to month.' },
+        { q: 'We only need a pitch deck. Can we do just that?', a: 'Yes. The Pitch Deck Sprint takes one week: a clear, senior deck built for the conversation you’re having next.' },
+        { q: 'Is AI imagery labelled?', a: 'Always. Every AI-made image carries “AI-directed image”, and AI images never stand in for client work.' },
+        { q: 'How do you use AI?', a: 'AI handles versions, resizes and drafts. A creative director picks what ships.' },
+      ],
+      cta: closingCta,
     },
   },
   {
     slug: 'film-motion',
     name: 'Film & Motion',
     href: '/services/film-motion/',
-    line: 'Film-grade work for launches and campaigns.',
-    caps: ['Launch films', 'Motion design', 'Key art and packaging', 'Titles and intros', 'Edits and cutdowns'],
-    buyAs: { name: 'Launch Film', term: '3 weeks' },
+    line: 'Film-grade campaigns, key art and motion for launches.',
+    caps: ['Film campaigns', 'Key art and packaging', 'Trailers and cutdowns', 'Titles and intros', 'Motion design'],
+    buyAs: { name: 'Film Campaign Sprint', term: '3 weeks' },
     seeIn: 'Jeremy Jones’ Deeper',
-  },
-  {
-    slug: 'ai-creative',
-    name: 'AI Creative',
-    href: '/services/ai-creative/',
-    line: 'Human-led AI imagery, directed and labelled.',
-    caps: ['AI imagery', 'AI illustration', 'AI video', 'Product and concept visuals', 'Content at scale'],
-    buyAs: { name: 'Creative Retainer', term: 'Monthly' },
-    seeIn: 'Ironwood Homes mockups',
     page: {
-      description: 'Human-led AI imagery, illustration and video from Dunn Creative. A creative director runs every step, and every piece is labelled.',
+      description: 'Film campaigns, key art, trailers and motion from Dunn Creative, for film releases, athlete projects and launches.',
       hero: {
-        eyebrow: 'Services · 05 · AI Creative',
-        title: 'AI, with a *director.*',
-        line: 'Human-led AI imagery, illustration and video. A creative director runs every step, and every piece is labelled.',
-        image: { src: '/images/heroes/ai-creative-hero.webp', w: 1152, h: 768, pos: 'center 40%' },
-        ctas: [{ label: 'Start a project', href: TALK, style: 'light' }, auditBtn('light-o')],
+        eyebrow: 'Services · 04 · Film & Motion',
+        // Draft (#68): the 24 Nov page's section heading, promoted to the hero.
+        title: 'Film and motion, *directed.*',
+        line: 'Film-grade campaigns, key art and motion for launches. For a film, an athlete project or a brand with a release date.',
+        // v06 §2 and §6: Deeper key art (client work).
+        image: { src: '/work/jeremy-jones-deeper/magazine-ad-landscape.webp', alt: 'Jeremy Jones’ Deeper key art: the film title over a black-and-white mountain face', w: 1200, h: 775, pos: 'center 72%', real: true },
+        ctas: [{ label: 'Start a Film Campaign Sprint', href: startHref('film'), style: 'light' }, auditBtn('light-o')],
         height: 520,
       },
-      next: 'ai-for-teams',
-      offersLead: 'AI in the production line, with a creative director in charge of it.',
-      offersSide: 'More options, faster, without giving up the craft or the brand.',
+      next: 'brand-identity',
+      // Draft (#68).
+      offersLead: 'Everything a release needs, from key art to the last cutdown.',
+      offersSide: 'Film marketing from a team that has worked on the films: campaigns, packaging and motion that carry the brand.',
+      // v06 §3: five cards. Launch films are added only once one can be shown.
       offers: [
-        { name: 'AI imagery', line: 'A library of on-brand images, directed by a person and labelled honestly.', caps: ['Image libraries', 'Lifestyle scenes', 'Hero images', 'Backgrounds'] },
-        { name: 'AI illustration', line: 'Custom illustration that extends the identity across marketing and products.', caps: ['Spot illustrations', 'Editorial art', 'Icons and patterns', 'Series art'] },
-        { name: 'AI video', line: 'Storyboards, footage, edits and voiceover, with AI in each stage.', caps: ['Storyboards', 'Generated footage', 'Edits', 'Voiceover', 'Social cutdowns'] },
-        { name: 'Product and concept visuals', line: 'New product scenes and seasonal visuals from what you already have.', caps: ['Product scenes', 'Mockups', 'Concept boards', 'Seasonal visuals'] },
-        { name: 'Content at scale', line: 'Resizes, versions and variants for every channel.', caps: ['Resizes', 'Versions', 'Variants', 'Channel sets'] },
-        { name: 'Directed and labelled', line: 'AI drafts, versions and resizes. A person directs every step, and taste decides what ships.', label: 'Every piece is', caps: ['Human-directed', 'Labelled as AI', 'Checked against your brand', 'Yours to use'], dark: true },
+        { name: 'Film campaigns', line: 'The campaign around a release: key art, trailers, ads and launch assets.', caps: ['Campaign plan', 'Key art', 'Trailers', 'Ads', 'Launch assets'] },
+        { name: 'Key art and packaging', line: 'Posters, covers and packaging for films and series.', caps: ['Posters', 'Covers', 'Packaging', 'Magazine ads'] },
+        { name: 'Trailers and cutdowns', line: 'Trailers, teasers and cutdowns sized for each channel.', caps: ['Trailers', 'Teasers', 'Cutdowns', 'Channel sizes'] },
+        { name: 'Titles and intros', line: 'Opening titles and branded intros for film and video.', caps: ['Opening titles', 'Branded intros', 'End cards', 'Lower thirds'] },
+        { name: 'Motion design', line: 'Animated graphics, logos and type for screens and social.', caps: ['Logo animation', 'Animated type', 'Social motion', 'Screen graphics'], dark: true },
       ],
+      aiLine: 'AI helps with storyboards, cutdowns and resizes. Key art and edits are directed by hand.',
       feature: {
         eyebrow: 'Selected work',
         item: {
-          href: '/work/ironwood-homes/',
-          img: { src: '/work/ironwood-homes/mockup-merch.webp', alt: 'Ironwood Homes caps and tee, AI-directed mockup' },
-          ai: 'AI-directed mockup',
-          label: 'AI-directed mockups · Star Valley, WY',
-          title: 'Ironwood *Homes*',
-          line: 'Every scene is an AI-directed mockup, made to show the identity on real touchpoints.',
-          caps: ['Truck door', 'Wall sign', 'Caps and tee'],
+          href: '/work/jeremy-jones-deeper/',
+          img: { src: '/work/jeremy-jones-deeper/jeremy-jones-deeper-box-wide.webp', alt: 'Deeper special collector’s edition two-disc DVD packaging, front and back' },
+          label: 'Film & Motion · Teton Gravity Research',
+          title: 'Jeremy Jones’ *Deeper*',
+          line: 'Packaging, poster, ads and DVD menu for TGR’s snowboard film Deeper.',
+          caps: ['Key art and packaging', 'Magazine ads', 'DVD menu'],
         },
       },
       buy: {
         eyebrow: 'How to buy it',
-        title: 'The Creative Retainer. *Monthly.*',
-        side: 'Ongoing design for teams that ship every week: ads, social, email, decks and site updates. Draft terms.',
-        steps: retainerSteps,
-        ctas: [{ label: 'Start a Creative Retainer', href: TALK, style: 'teal' }, { label: 'See all sprints', href: '/sprints/', style: 'dark-o' }],
+        title: 'The Film Campaign Sprint. Three *weeks.*',
+        side: 'Key art, trailer cutdowns and launch assets for a film or athlete project.',
+        // v06 §4 gives the length and the line, not a day plan, so the panel shows what's set and nothing more.
+        steps: [
+          { k: 'Length', t: 'Three weeks', p: 'Fixed scope, fixed date.' },
+          { k: 'You get', t: 'Key art, cutdowns, launch assets', p: 'Sized for each channel.' },
+          { k: 'Price', t: 'Fixed', p: PRICE_LINE },
+        ],
+        ctas: [{ label: 'Start a Film Campaign Sprint', href: startHref('film'), style: 'teal' }, allSprints],
       },
-      paired: ['marketing-creative', 'ai-for-teams'],
-      cta: { title: 'Want AI in your creative, done *properly?*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] },
-    },
-  },
-  {
-    slug: 'ai-for-teams',
-    name: 'AI for Teams',
-    href: '/services/ai-for-teams/',
-    line: 'The pipeline we run, set up for your team.',
-    caps: ['AI workflow setup', 'Team training', 'AI consulting and strategy'],
-    buyAs: { name: 'AI Workflow Sprint', term: '2 weeks' },
-    page: {
-      description: 'Practical AI for creative and marketing teams from Dunn Creative: workflows, training and strategy, set up in the tools you already use.',
-      hero: {
-        eyebrow: 'Services · 06 · AI for Teams',
-        title: 'Our pipeline, your *team.*',
-        line: 'Practical AI for creative and marketing teams: the workflows, the training and the strategy, set up in the tools you already use.',
-        image: { src: '/images/heroes/ai-for-teams-hero.webp', w: 1152, h: 768, pos: 'center 40%' },
-        ctas: [{ label: 'Start an AI Workflow Sprint', href: TALK, style: 'light' }, { label: 'Schedule an AI consultation', href: '/contact/?way=call#audit', style: 'light-o' }],
-        height: 520,
-      },
-      next: 'brand-identity',
-      offersLead: 'Practical AI for creative and marketing teams.',
-      offersSide: 'We set up the same human-led pipeline we run every day, in your tools, for the jobs your team does every week.',
-      offers: [
-        { name: 'AI workflow setup', line: 'AI built into the work you already do: brand, social, campaigns, decks, web and video.', caps: ['Workflow map', 'Tool setup', 'Template library', 'Brand rules for AI', 'QA checklist'] },
-        { name: 'Team training', line: 'Prompting and AI-assisted design and writing, used well and responsibly.', caps: ['Live team session', 'Recorded walkthrough', 'How-we-use-AI guide', '[[To come: 30-day check-in]]'] },
-        { name: 'AI consulting and strategy', line: 'Where AI fits your workflows, skills and readiness, with quick wins first.', caps: ['Readiness review', 'Tool choices', 'Roadmap', 'Quick wins'] },
+      paired: ['content-campaigns', 'brand-identity'],
+      // Draft (#68): answers built only from v06 and the page's own copy. No launch-film claims (v06 §6).
+      faq: [
+        costFaq('Film Campaign Sprint'),
+        { q: 'What’s in the Film Campaign Sprint?', a: 'Key art, trailer cutdowns and launch assets for a film or athlete project, in three weeks.' },
+        { q: 'Who is it for?', a: 'Filmmakers, athletes and brands with a release date: a film, a series, a season or a launch.' },
+        { q: 'How do you use AI?', a: 'AI helps with storyboards, cutdowns and resizes. Key art and edits are directed by hand.' },
       ],
-      extra: {
-        eyebrow: 'How the pipeline works',
-        title: 'Human creativity. AI *acceleration.*',
-        side: 'AI drafts, versions and resizes. A person directs every step, and taste decides what ships.',
-        steps: [
-          { k: '01', t: 'AI does the legwork', p: 'First drafts, versions and variations, resizes and production, checks against the brand.' },
-          { k: '02', t: 'People do the thinking', p: 'Strategy, creative direction, taste and curation, and the final call.' },
-          { k: '03', t: 'Labelled, always', p: 'You always know what was AI-assisted, on every project and every image.' },
-        ],
-      },
-      buy: {
-        eyebrow: 'How to buy it',
-        title: 'The AI Workflow Sprint. Two *weeks.*',
-        side: 'We map how your team makes creative work, then set up and hand over an AI pipeline that fits it. Draft terms.',
-        steps: [
-          { k: 'Day 1', t: 'Kickoff', p: 'We walk through your current workflow and tools.' },
-          { k: 'Day 3', t: 'Pipeline plan', p: 'You approve what gets automated and what stays human.' },
-          { k: 'Day 6', t: 'Setup', p: 'Templates, board and QA steps set up in your tools.' },
-          { k: 'Day 8', t: 'Training', p: 'A live session with the people who will run it.' },
-          { k: 'Day 10', t: 'Handover', p: 'Playbook and recorded walkthrough.' },
-        ],
-        note: 'Before day 1: a short questionnaire on how your team makes and approves creative work.',
-        ctas: [{ label: 'Start an AI Workflow Sprint', href: TALK, style: 'teal' }, { label: 'See all sprints', href: '/sprints/', style: 'dark-o' }],
-      },
-      paired: ['ai-creative', 'marketing-creative'],
-      cta: { title: 'Start small. Scale when it *works.*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] },
+      cta: closingCta,
     },
   },
 ];

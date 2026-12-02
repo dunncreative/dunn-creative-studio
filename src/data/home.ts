@@ -5,7 +5,7 @@ import type { BuyPanel, Cta, Hero } from '../lib/a';
 import { AUDIT_FREE, TALK } from '../lib/site';
 
 export const homeHero: Hero = {
-  eyebrow: 'Brand · Web & Digital · Film & Motion · AI',
+  eyebrow: 'Brand · Web & Digital · Content & Campaigns · Film & Motion',
   title: 'Big-studio craft.\nSmall-studio *care.*',
   // Live line (the buyer sentence Freeman settled, docs/duet/), same as the artboard.
   line: 'Dunn Creative works with founder-led and family-run businesses whose brand hasn’t caught up with their work: outdoor and lifestyle brands, filmmakers and athletes, creators and artists, and established local companies ready to modernize.',
