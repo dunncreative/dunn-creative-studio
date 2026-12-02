@@ -14,6 +14,8 @@ export interface HeroImage {
   h?: number;
   /** Corner tag. Every AI image is labelled; default 'AI-directed image'. */
   tag?: string;
+  /** Real client work (v06 §2 area heroes): no AI tag. */
+  real?: boolean;
 }
 
 export interface Hero {

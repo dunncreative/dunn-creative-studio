@@ -1,10 +1,7 @@
 ---
-// Film & Motion stub area page (v04 · 10), unchanged. It is not in Freeman's 27 Nov picks, so it keeps its live
-// 24 Nov layout until he picks one (v04 · 12 moved the other area pages to the Direction A template; this route
-// moved out of [service].astro so it keeps working as it was).
-import V2 from '../../layouts/V2.astro';
-import filmMotion from '../../v2/film-motion.html?raw';
+// Film & Motion (v06 §6, task #68): rebuilt on the area template, with the film-marketing positioning and Deeper key
+// art as the hero. No launch-film claims. The 24 Nov page (src/v2/film-motion.html) stays in the repo as reference.
+import AreaPage from '../../components/a/AreaPage.astro';
+import { area } from '../../data/areas';
 ---
-<V2 title="Film & Motion · Services · Dunn Creative" description="Launch films, motion design and film packaging, made to carry the brand.">
-  <Fragment set:html={filmMotion} />
-</V2>
+<AreaPage a={area('film-motion')} />

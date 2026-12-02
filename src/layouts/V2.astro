@@ -1,4 +1,5 @@
 ---
+import SeoHead from '../components/SeoHead.astro';
 // Layout for the pages Freeman picked on 24 Nov (Page Explorations v2). Styles: public/v2/v2.css,
 // copied from the explorations. The other versions stay at /explore/pages/ for reference.
 import V2Header from '../components/v2/V2Header.astro';
@@ -19,8 +20,7 @@ if (hideHeld) body = body.replace(/<span class="held"[^>]*>[^<]*<\/span>/g, '');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <SeoHead title={title} description={description} />
     <!-- Type option 1 (v04 · 1): self-hosted, see public/fonts/ and the @font-face rules in public/v2/v2.css. -->
     <link rel="preload" href="/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/v2/v2.css" />

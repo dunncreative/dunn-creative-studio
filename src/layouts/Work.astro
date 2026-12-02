@@ -1,4 +1,5 @@
 ---
+import SeoHead from '../components/SeoHead.astro';
 // Site layout: Moodboard v02.2 "White Room" tokens with the Ridge page system (picked 18 Nov).
 // Light-first, one solid teal button per screen.
 import SiteHeader from '../components/SiteHeader.astro';
@@ -19,8 +20,7 @@ const hideHeld = process.env.CONTEXT === 'production' && !Astro.url.pathname.sta
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{title}</title>
-    {description && <meta name="description" content={description} />}
+    <SeoHead title={title} description={description} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />

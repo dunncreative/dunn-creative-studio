@@ -1,0 +1,49 @@
+---
+// One area page on the Direction A template (Website Master Brief v06 §3, task #68): hero (the area's case study)
+// → What we offer (six cards) → How AI helps here (one line) → selected work → How to buy it → Often paired with →
+// FAQ → closing CTA. Copy: src/data/areas.ts. Used by src/pages/services/[service].astro and film-motion.astro.
+import A from '../../layouts/A.astro';
+import AHero from './AHero.astro';
+import ASection from './ASection.astro';
+import OfferGrid from './OfferGrid.astro';
+import FeatureWork from './FeatureWork.astro';
+import Steps from './Steps.astro';
+import BuyPanel from './BuyPanel.astro';
+import NumberedRows from './NumberedRows.astro';
+import Faq from './Faq.astro';
+import CtaPanel from './CtaPanel.astro';
+import { area, areaNumber, type Area } from '../../data/areas';
+interface Props { a: Area }
+const { a } = Astro.props;
+const p = a.page!;
+const next = area(p.next);
+const paired = p.paired.map((s) => { const x = area(s); return { n: areaNumber(s), name: x.name, line: x.line, href: x.href }; });
+---
+<A title={`${a.name} · Services · Dunn Creative`} description={p.description}>
+  <AHero hero={p.hero}>
+    <div class="a-hero__after"><a href="/services/">← All services</a><span>Next: <a class="is-strong" href={next.href}>{next.name}</a></span></div>
+  </AHero>
+  <ASection title="What we *offer*" lead={p.offersLead} side={p.offersSide}>
+    <OfferGrid offers={p.offers} />
+    <p class="a-ai-line"><span class="a-eyebrow">How AI helps here</span>{p.aiLine}</p>
+  </ASection>
+  {p.feature && <FeatureWork feature={p.feature} />}
+  {p.extra && (
+    <ASection eyebrow={p.extra.eyebrow} title={p.extra.title} side={p.extra.side} space="tight">
+      <Steps steps={p.extra.steps} tone="light" />
+    </ASection>
+  )}
+  <BuyPanel panel={p.buy} id="buy" />
+  <ASection eyebrow="Often paired with" space="tight">
+    <NumberedRows items={paired} />
+  </ASection>
+  <ASection eyebrow="Questions" title="Good *questions.*" space="tight">
+    <Faq items={p.faq} />
+  </ASection>
+  <CtaPanel cta={p.cta} />
+</A>
+
+<style>
+  .a-ai-line{margin:32px 0 0;max-width:62ch;color:var(--a-ink);font-size:17px;line-height:1.5}
+  .a-ai-line .a-eyebrow{display:block;margin-bottom:8px;color:var(--a-g600)}
+</style>

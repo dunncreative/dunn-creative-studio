@@ -1,27 +1,46 @@
 ---
-// Services hub (v04 · 12): Freeman's 27 Nov pick, A · Services v2 (services-v2.html, moon hero, two-column cards
-// with capsules, "Buy it as" and "See it in"). Cards: src/data/areas.ts. The 24 Nov Services I markup
-// (src/v2/services.html) stays in the repo until Freeman confirms it can go.
+// Services hub (Website Master Brief v06 §3 and §6, task #68): the locked headline and supporting line, the four
+// area cards (src/data/areas.ts), the "For teams" line, a five-question FAQ and the closing CTA. Type-only hero:
+// v06 §2 keeps moon and galaxy imagery off sales pages. The 24 Nov Services I markup (src/v2/services.html) stays
+// in the repo until Freeman confirms it can go.
 import A from '../../layouts/A.astro';
 import AHero from '../../components/a/AHero.astro';
+import ASection from '../../components/a/ASection.astro';
 import ServiceCards from '../../components/a/ServiceCards.astro';
+import Faq from '../../components/a/Faq.astro';
 import CtaPanel from '../../components/a/CtaPanel.astro';
-import { areas } from '../../data/areas';
-import { AUDIT_FREE, TALK } from '../../lib/site';
-import type { Hero } from '../../lib/a';
-const hero: Hero = {
+import { areas, closingCta } from '../../data/areas';
+import { AI_SPRINT, PRICE_LINE } from '../../data/sprints';
+import { AUDIT_FREE } from '../../lib/site';
+import type { Hero, HeroImage } from '../../lib/a';
+const hero: Omit<Hero, 'image'> & { image?: HeroImage } = {
   eyebrow: 'Services',
-  title: 'Six areas. *One* studio.',
-  line: 'One creative director on every project, specialists by the job, and AI in the production line. Buy any of it as a sprint.',
-  image: { src: '/explore/design-a/assets/services-hero-moons.webp', w: 1600, h: 1200, pos: 'center 55%' },
-  ctas: [{ label: 'See the sprints', href: '/sprints/', style: 'light' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'light-o' }],
-  height: 520,
+  title: 'Everything a brand needs. *One* studio.',
+  line: 'One creative director on every project, specialists by the job, AI in the production line.',
+  ctas: [{ label: 'See the sprints', href: '/sprints/', style: 'teal' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'ink-o' }],
+  height: 460,
 };
+// Draft (#68): answers built from v06 and the Sprints page FAQ, logged on the task for Freeman's read.
+const faq = [
+  { q: 'What does it cost?', a: `${PRICE_LINE} Every area is bought as a sprint or the Creative Retainer, with the scope set before we start.` },
+  { q: 'How long does a project take?', a: 'Sprints run one to four weeks, on a fixed date: a pitch deck in one, a Brand Sprint in two, a Web Sprint in two to four, a Film Campaign Sprint in three. The Creative Retainer is ongoing.' },
+  { q: 'Who does the work?', a: 'Every project is directed by Chris Dunn, with specialists by the job. AI does the legwork. People do the thinking.' },
+  { q: 'How do you use AI?', a: 'AI drafts, versions and resizes. People decide what ships, and every AI-made image is labelled.' },
+  { q: 'Do you work with clients outside Jackson?', a: 'Yes. The studio is in Jackson, WY, and every call is on video, so you can be anywhere.' },
+];
 ---
-<A title="Services · Dunn Creative" description="Brand Identity, Web & Digital, Marketing Creative, Film & Motion, AI Creative and AI for Teams from Dunn Creative in Jackson, WY.">
+<A title="Services · Dunn Creative" description="Brand Identity, Web & Digital, Content & Campaigns and Film & Motion from Dunn Creative in Jackson, WY.">
   <AHero hero={hero} />
-  <section class="a-wrap a-sec is-tight" aria-label="The six areas">
+  <section class="a-wrap a-sec is-tight" aria-label="Service areas">
     <ServiceCards areas={areas} />
+    <p class="svc-teams"><a href={AI_SPRINT}>For teams: the AI Workflow Sprint →</a></p>
   </section>
-  <CtaPanel cta={{ title: 'Not sure where to *start?*', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'dark-o' }] }} />
+  <ASection eyebrow="Questions" title="Good *questions.*" space="tight">
+    <Faq items={faq} />
+  </ASection>
+  <CtaPanel cta={closingCta} />
 </A>
+
+<style>
+  .svc-teams{margin:28px 0 0;font-size:17px}
+</style>

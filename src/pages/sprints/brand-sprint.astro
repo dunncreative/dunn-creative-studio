@@ -1,7 +1,7 @@
 ---
-// Brand Sprint (v04 · 12): Freeman's 27 Nov pick, A · Brand Sprint (public/explore/design-a/brand-sprint.html,
-// galaxy image 2), on the Direction A template. Copy: src/data/sprints.ts (brandSprint). No prices: the price,
-// the add-on prices and the FAQ price answer are held chips.
+// Brand Sprint (v04 · 12, updated v06 · 3, task #69): Freeman's 27 Nov pick, A · Brand Sprint (brand-sprint.html),
+// on the Direction A template. Copy: src/data/sprints.ts (brandSprint). v06: every held chip filled or reworded,
+// three applications from the menu, the locked price line, a type-only hero, Start links to /contact/?sprint=brand.
 import A from '../../layouts/A.astro';
 import AHero from '../../components/a/AHero.astro';
 import ASection from '../../components/a/ASection.astro';
@@ -17,7 +17,7 @@ import { rich, nn } from '../../lib/rich';
 const others = b.others.slugs.map((s) => {
   const i = sprints.findIndex((x) => x.slug === s);
   const sp = sprints[i];
-  return { s: sp, n: nn(i + 1), line: b.others.lines[s], cta: `See ${sp.name} →` };
+  return { s: sp, n: nn(i + 1), line: b.others.lines[s] };
 });
 const feature = { ...area('brand-identity').page!.feature!, eyebrow: 'Brand work' };
 feature.item = { ...feature.item, caps: undefined, img: { src: feature.item.img.src, alt: 'Ironwood Homes stacked logo in hammered iron letters on a weathered wood wall, AI-directed mockup' } };

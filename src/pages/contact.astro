@@ -1,41 +1,57 @@
 ---
 // Contact (v04 · 12): Freeman's 27 Nov pick, A · Contact (public/explore/design-a/contact-a.html), on the Direction A
-// template. Copy and form options: src/data/contact.ts. The budget step stays out (held: budget-ranges).
-// The form is a preview, as on the live page: it validates and says nothing was sent. The 24 Nov Contact E markup
-// (src/v2/contact.html, six-step form) stays in the repo until Freeman confirms it can go.
+// template. Copy and form options: src/data/contact.ts.
+// v06 (task #67, Brief v06 §6 Contact): the form sends through Netlify Forms (form name "contact"), with a honeypot
+// field and a success state. Netlify finds the form in the built HTML at deploy. Email notifications to
+// chris@dunncreative.com are set in the Netlify dashboard (Forms → Form notifications), not in code.
+// ?sprint=audit|brand|web|deck|film|ai|retainer (the Sprints "Start" links) preselects the sprint and its chip.
+// The budget question stays out until Freeman sets the four ranges. The 24 Nov Contact E markup
+// (src/v2/contact.html) stays in the repo until Freeman confirms it can go.
 import A from '../layouts/A.astro';
 import AHero from '../components/a/AHero.astro';
 import ASection from '../components/a/ASection.astro';
-import { contactHero, needs, kinds, timings, nextSteps, otherWays } from '../data/contact';
+import { contactHero, needs, kinds, timings, nextSteps, otherWays, sprintOptions, REPLY_LINE } from '../data/contact';
 import { EMAIL, PLACE } from '../lib/site';
 import { nn } from '../lib/rich';
 ---
 <A title="Let’s talk · Dunn Creative" description="Tell Dunn Creative what you’re building, or start smaller with a free audit.">
   <AHero hero={contactHero} />
 
-  <ASection id="form" eyebrow="Your project" title="A few quick *questions.*" side="Skip what doesn’t fit.">
+  <ASection id="form" eyebrow="Your project" title="A few quick *questions.*" side={`Skip what doesn’t fit. ${REPLY_LINE}`}>
     <div class="a-two">
-      <form class="a-form a-card" style="background:var(--a-card)" data-contact-form novalidate>
-        <fieldset>
-          <legend>What do you need help with?</legend>
-          <div class="a-checks">{needs.map((n) => <label><input type="checkbox" name="area" value={n} /><span>{n}</span></label>)}</div>
-        </fieldset>
-        <div class="a-row2">
-          <label class="a-label">What kind of project is it?
-            <select class="a-field" name="kind"><option value="">Choose one</option>{kinds.map((k) => <option>{k}</option>)}</select>
-          </label>
+      <div class="a-card" style="background:var(--a-card)">
+        <form class="a-form" name="contact" method="POST" action="/contact/?sent=1#form" data-netlify="true" netlify-honeypot="bot-field" data-contact-form>
+          <input type="hidden" name="form-name" value="contact" />
+          <p class="dc-hp" aria-hidden="true"><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+          <fieldset>
+            <legend>What do you need help with?</legend>
+            <div class="a-checks">{needs.map((n) => <label><input type="checkbox" name="area" value={n} /><span>{n}</span></label>)}</div>
+          </fieldset>
+          <div class="a-row2">
+            <label class="a-label">Starting with a sprint?
+              <select class="a-field" name="sprint" data-sprint><option value="">Not sure yet</option>{sprintOptions.map((s) => <option value={s.label} data-id={s.id}>{s.label}</option>)}</select>
+            </label>
+            <label class="a-label">What kind of project is it?
+              <select class="a-field" name="kind"><option value="">Choose one</option>{kinds.map((k) => <option>{k}</option>)}</select>
+            </label>
+          </div>
           <label class="a-label">When do you need it?
             <select class="a-field" name="timing"><option value="">Choose one</option>{timings.map((k) => <option>{k}</option>)}</select>
           </label>
+          <div class="a-row2">
+            <label class="a-label">Name*<input class="a-field" name="name" required autocomplete="name" /></label>
+            <label class="a-label">Email*<input class="a-field" name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <label class="a-label">Company or brand<input class="a-field" name="company" autocomplete="organization" /></label>
+          <label class="a-label">What’s the main goal?<textarea class="a-field" name="goal" rows="4"></textarea></label>
+          <div class="a-btns"><button type="submit" class="a-btn is-ink">Send</button><p class="a-status" role="status" aria-live="polite" data-contact-status></p></div>
+        </form>
+        <div class="dc-sent" data-contact-sent hidden tabindex="-1">
+          <p class="a-eyebrow">Sent</p>
+          <h3 class="a-d a-card__name">Thanks. We have it.</h3>
+          <p>{REPLY_LINE} If it’s urgent, write to <a class="a-link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
         </div>
-        <div class="a-row2">
-          <label class="a-label">Name*<input class="a-field" name="name" required autocomplete="name" /></label>
-          <label class="a-label">Email*<input class="a-field" name="email" type="email" required autocomplete="email" /></label>
-        </div>
-        <label class="a-label">Company or brand<input class="a-field" name="company" autocomplete="organization" /></label>
-        <label class="a-label">What’s the main goal?<textarea class="a-field" name="goal" rows="4"></textarea></label>
-        <div class="a-btns"><button type="submit" class="a-btn is-ink">Send</button><p class="a-status" role="status" aria-live="polite" data-contact-status></p></div>
-      </form>
+      </div>
       <div class="a-panel a-next">
         <p class="a-eyebrow">What happens next</p>
         <ol class="a-timeline" style="margin-top:20px">{nextSteps.map((s, i) => <li><span>{nn(i + 1)}</span><div><b>{s.t}</b><p>{s.p}</p></div></li>)}</ol>
@@ -51,28 +67,49 @@ import { nn } from '../lib/rich';
           <span class="a-num">{nn(i + 1)}</span>
           <h3 class="a-d a-card__name">{w.name}</h3>
           <p class="a-card__line">{w.line}</p>
-          <div class="a-card__inc"><span class="held">{w.held}</span></div>
+          <p style="margin-top:16px"><a class="a-link" href={w.href}>{w.cta} →</a></p>
         </li>
       ))}
     </ul>
   </ASection>
 
+  <style is:global>
+    .dc-hp{position:absolute!important;left:-10000px;width:1px;height:1px;overflow:hidden}
+    .dc-sent{display:grid;gap:12px}
+    .dc-sent[hidden]{display:none}
+  </style>
+
   <script is:inline>
     (function () {
       var form = document.querySelector('[data-contact-form]');
-      if (form) {
-        var status = form.querySelector('[data-contact-status]');
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var n = form.elements.namedItem('name'), m = form.elements.namedItem('email');
-          if (!n.checkValidity() || !m.checkValidity()) { status.textContent = 'Please add your name and a valid email.'; return; }
-          status.textContent = 'Preview only. Nothing was sent.';
-        });
+      var sent = document.querySelector('[data-contact-sent]');
+      var params = new URLSearchParams(location.search);
+      function showSent() { if (!form || !sent) return; form.hidden = true; sent.hidden = false; sent.focus(); }
+      // No-JS fallback: Netlify posts the form, then returns the visitor to /contact/?sent=1.
+      if (params.get('sent') === '1') showSent();
+      // ?sprint=… from the Sprints "Start" links: preselect the sprint and tick its chip.
+      var sprint = params.get('sprint');
+      if (sprint && form) {
+        var opt = form.querySelector('[data-sprint] option[data-id="' + sprint + '"]');
+        if (opt) {
+          opt.selected = true;
+          var chips = { brand: 'Brand Identity', web: 'Web & Digital', deck: 'Pitch deck', film: 'Film & Motion', ai: 'AI for my team', retainer: 'Content & Campaigns' };
+          var box = chips[sprint] && form.querySelector('input[name="area"][value="' + chips[sprint] + '"]');
+          if (box) box.checked = true;
+        }
       }
-      // ?way=free|call|advanced (the site's audit links) marks that way in.
-      var way = new URLSearchParams(location.search).get('way');
-      var card = way && document.querySelector('[data-way="' + way + '"]');
-      if (card) card.style.outline = '2px solid #1AA6AA';
+      if (!form) return;
+      var status = form.querySelector('[data-contact-status]');
+      form.addEventListener('submit', function (e) {
+        var n = form.elements.namedItem('name'), m = form.elements.namedItem('email');
+        if (!n.checkValidity() || !m.checkValidity()) { e.preventDefault(); status.textContent = 'Please add your name and a valid email.'; return; }
+        e.preventDefault();
+        status.textContent = 'Sending…';
+        var body = new URLSearchParams(new FormData(form)).toString();
+        fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+          .then(function (r) { if (!r.ok) throw new Error(String(r.status)); showSent(); })
+          .catch(function () { status.innerHTML = 'That didn’t send. Please try again, or write to <a class="a-link" href="mailto:chris@dunncreative.com">chris@dunncreative.com</a>.'; });
+      });
     })();
   </script>
 </A>

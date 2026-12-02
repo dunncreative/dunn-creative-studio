@@ -2,18 +2,20 @@
 // Image hero panel (README page system, rule 1): rounded image panel, white text over a bottom gradient,
 // eyebrow, one h1 with one italic accent word, one line, two buttons inside the panel, and a corner tag for
 // any AI or placeholder image. Slot: content under the panel (client names, back/next links, fact strip).
-import type { Hero } from '../../lib/a';
+// Type-only variant (v06 §2: Sprints, Brand Sprint, AI Workflow Sprint): leave out `image` and the panel turns
+// grey with near-black type, no image, no gradient and no AI tag. Use teal / ink-o buttons on it.
+import type { Hero, HeroImage } from '../../lib/a';
 import { rich, plain } from '../../lib/rich';
 import ABtns from './ABtns.astro';
-interface Props { hero: Hero }
+interface Props { hero: Omit<Hero, 'image'> & { image?: HeroImage } }
 const { hero } = Astro.props;
 const { image } = hero;
 const style = `--h:${hero.height ?? 560}px;--hm:${Math.min(hero.height ?? 560, 540)}px`;
 ---
 <section class="a-wrap a-hero">
-  <div class="a-hero__panel" style={style}>
-    <img class="a-hero__img" src={image.src} alt={image.alt ?? ''} width={image.w} height={image.h} style={image.pos ? `--pos:${image.pos}` : undefined} fetchpriority="high" decoding="async" />
-    <span class="a-tag">{image.tag ?? 'AI-directed image'}</span>
+  <div class={`a-hero__panel${image ? '' : ' is-type'}`} style={style}>
+    {image && <img class="a-hero__img" src={image.src} alt={image.alt ?? ''} width={image.w} height={image.h} style={image.pos ? `--pos:${image.pos}` : undefined} fetchpriority="high" decoding="async" />}
+    {image && !image.real && <span class="a-tag">{image.tag ?? 'AI-directed image'}</span>}
     <p class="a-eyebrow">{plain(hero.eyebrow)}</p>
     <h1 class={`a-d a-h1 a-hero__title${hero.small ? ' is-sm' : ''}`} set:html={rich(hero.title)} />
     <div class="a-hero__row">
@@ -23,3 +25,14 @@ const style = `--h:${hero.height ?? 560}px;--hm:${Math.min(hero.height ?? 560, 5
   </div>
   <slot />
 </section>
+
+<style>
+  .a-hero__panel.is-type{background:var(--a-card);color:var(--a-ink);height:auto;min-height:var(--h,560px)}
+  .a-hero__panel.is-type::after{display:none}
+  .a-hero__panel.is-type .a-eyebrow{color:var(--a-g600)}
+  .a-hero__panel.is-type .a-hero__title{color:var(--a-ink)}
+  .a-hero__panel.is-type .a-hero__line{color:var(--a-g600)}
+  @media (max-width:760px){
+    .a-hero__panel.is-type{min-height:0;padding-top:72px}
+  }
+</style>

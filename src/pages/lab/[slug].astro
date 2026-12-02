@@ -18,7 +18,9 @@ import { rich, plain, nn } from '../../lib/rich';
 import type { Hero } from '../../lib/a';
 
 export function getStaticPaths() {
-  return lab.map((p, i) => ({ params: { slug: p.slug }, props: { p, nextTwo: [lab[(i + 1) % lab.length], lab[(i + 2) % lab.length]] } }));
+  // v06 §5 (task #67): production builds finished pieces only (labPosts[slug].ready); previews build them all.
+  const list = process.env.CONTEXT === 'production' ? lab.filter((p) => labPosts[p.slug]?.ready) : lab;
+  return list.map((p, i) => ({ params: { slug: p.slug }, props: { p, nextTwo: [list[(i + 1) % list.length], list[(i + 2) % list.length]].filter((x) => x !== p) } }));
 }
 const { p, nextTwo } = Astro.props as { p: LabPiece; nextTwo: LabPiece[] };
 const live = !SHOW_HELD;
@@ -38,7 +40,7 @@ const hero: Hero = {
   line: post.ready && post.line ? post.line : live ? 'Full story coming soon.' : (post.line ? `${post.line} [[Placeholder line]]` : '[[To come: standfirst]]'),
   image: post.hero
     ? { ...post.hero }
-    : { src: '/explore/design-a/assets/heroes/spare-hero-galaxy-bw.webp', w: 1152, h: 768, pos: 'center 50%', tag: 'Placeholder image · AI-directed' },
+    : { src: '/images/heroes/spare-hero-galaxy-bw.webp', w: 1152, h: 768, pos: 'center 50%', tag: 'Placeholder image · AI-directed' },
   ctas: [{ label: 'Start reading ↓', href: '#read', style: 'light' }, { label: 'All Lab pieces', href: '/lab/', style: 'light-o' }],
   height: 560,
 };
@@ -155,7 +157,7 @@ const nextCard = (x: LabPiece) => labPosts[x.slug]?.card;
     </div>
   </section>
 
-  <section class="a-wrap a-sec is-tight">
+  {nextTwo.length > 0 && <section class="a-wrap a-sec is-tight">
     <div class="a-shead"><h2 class="a-d a-h2">Next in the <em>Lab</em></h2><a class="a-link" href="/lab/">The Lab →</a></div>
     <ul class="a-work">
       {nextTwo.map((x) => (
@@ -168,7 +170,7 @@ const nextCard = (x: LabPiece) => labPosts[x.slug]?.card;
         </a></li>
       ))}
     </ul>
-  </section>
+  </section>}
 
   <CtaPanel cta={{ title: 'Want this thinking on your *brand?*', lead: 'Tell us what you’re building.', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'Get a free audit', href: '/contact/?way=free#audit', style: 'dark-o' }] }} />
 </A>

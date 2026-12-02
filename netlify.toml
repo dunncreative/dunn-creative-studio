@@ -23,22 +23,51 @@
   to = "/lab/financial-renaissance/"
   status = 301
 
-# 24 Nov page picks: four case studies only, and three service pages. Older routes point to their new homes.
-# (302s: the content files stay in the repo and these can come back.)
-# v04 · 10 sent /services/ai-creative/ and /services/ai-for-teams/ to /ai/. v04 · 12 (Freeman's 27 Nov picks)
-# gives both their own area pages again, so those two redirects are gone; /ai/ itself stays live.
+# v06 · 2 (#68): four service areas (Website Master Brief v06 §5, Redirects). Permanent moves.
+# /ai/ and /ai-statement/ → /how-we-use-ai/ wait until that page is built (Freeman approves its draft first).
+[[redirects]]
+  from = "/services/marketing-creative/"
+  to = "/services/content-campaigns/"
+  status = 301
+[[redirects]]
+  from = "/services/ai-creative/"
+  to = "/services/content-campaigns/"
+  status = 301
+[[redirects]]
+  from = "/services/ai-for-teams/"
+  to = "/sprints/ai-workflow-sprint/"
+  status = 301
 [[redirects]]
   from = "/services/campaigns-content/"
-  to = "/services/marketing-creative/"
-  status = 302
+  to = "/services/content-campaigns/"
+  status = 301
+[[redirects]]
+  from = "/services/campaigns/"
+  to = "/services/content-campaigns/"
+  status = 301
+[[redirects]]
+  from = "/services/print/"
+  to = "/services/brand-identity/"
+  status = 301
 [[redirects]]
   from = "/services/print-packaging/"
-  to = "/services/marketing-creative/"
-  status = 302
+  to = "/services/brand-identity/"
+  status = 301
+[[redirects]]
+  from = "/services/decks/"
+  to = "/sprints/"
+  status = 301
+[[redirects]]
+  from = "/services/pitch-decks/"
+  to = "/sprints/"
+  status = 301
 [[redirects]]
   from = "/services/decks-presentations/"
-  to = "/services/marketing-creative/"
-  status = 302
+  to = "/sprints/"
+  status = 301
+
+# 24 Nov page picks: four case studies only. Older work routes point to /work/.
+# (302s: the content files stay in the repo and these can come back.)
 [[redirects]]
   from = "/work/animal-hospital-of-boone/"
   to = "/work/"

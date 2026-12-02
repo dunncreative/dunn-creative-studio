@@ -2,8 +2,10 @@
 // Direction A footer. The artboards' footer line ("Strategic thinking. Clean design. Built to perform." and
 // "Dunn Creative · Jackson, WY · chris@dunncreative.com"), above the live footer's link columns, so the
 // AI statement and Privacy links stay reachable from every page.
-import { SERVICE_AREAS, NAV, TALK, PLACE, EMAIL } from '../../lib/site';
-const studio = NAV.filter((n) => n.href !== '/services/');
+// v06 §5: the four areas · Work, Sprints, Lab, About · Let's talk, email, AI statement (How we use AI once Freeman
+// approves that page), Privacy.
+import { SERVICE_AREAS, FOOTER_STUDIO, TALK, PLACE, EMAIL } from '../../lib/site';
+const studio = FOOTER_STUDIO;
 ---
 <footer class="afoot"><div class="a-wrap">
   <div class="a-foot-grid">

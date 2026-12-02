@@ -1,15 +1,14 @@
 ---
-// 404 on the V2 layout and footer (v04 · 10 QA: no old SiteFooter, so no /explore or /held links).
-import V2 from '../layouts/V2.astro';
+// 404 on the Direction A template (Brief v06 §5, task #67): header, footer and type match every other page.
+import A from '../layouts/A.astro';
+import ABtns from '../components/a/ABtns.astro';
 import { TALK } from '../lib/site';
 ---
-<V2 title="Page not found · Dunn Creative" description="This page doesn't exist.">
-  <section class="lhero"><div class="wrap">
-    <p class="lbl">404</p>
-    <h1>This page doesn't exist.</h1>
-    <div class="lh2">
-      <p class="stand">The link may be old or mistyped. Start from one of these.</p>
-      <div class="ctas"><a class="tlink" href="/">Home +</a><a class="tlink" href="/work/">See the work +</a><a class="btn" href={TALK}>Let's talk</a></div>
-    </div>
-  </div></section>
-</V2>
+<A title="Page not found · Dunn Creative" description="This page doesn’t exist.">
+  <section class="a-wrap a-sec">
+    <p class="a-eyebrow">404</p>
+    <h1 class="a-d a-h1" style="margin-top:12px">This page doesn’t <em>exist.</em></h1>
+    <p class="a-body" style="margin-top:20px;max-width:46ch">The link may be old or mistyped. Start from one of these.</p>
+    <div style="margin-top:28px"><ABtns items={[{ label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'See the work', href: '/work/', style: 'ink-o' }, { label: 'Home', href: '/', style: 'ink-o' }]} /></div>
+  </section>
+</A>
