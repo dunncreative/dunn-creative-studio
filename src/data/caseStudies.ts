@@ -155,7 +155,6 @@ export const caseStudies: CaseStudy[] = [
         [mm('screen-home-1440.webp', 1440, 900, 'Mountain Mind Project home page', 'Home page.')],
         [mm('screen-inner-1440.webp', 1440, 900, 'Mountain Mind Project About page', 'About page.')],
         [mm('site-laptop-about.webp', 2400, 1385, 'Mountain Mind Project About page on a laptop, over a mountain landscape', 'About, on a laptop.')],
-        [mm('site-tablets.webp', 1100, 765, 'Two Mountain Mind Project pages on tablets: Courses & Retreats and mPEAK', 'Course pages, on tablets.')],
         [mm('site-phone-home.webp', 305, 600, 'Mountain Mind Project home page on a phone', 'Home, on a phone.'), mm('site-phone-mpeak.webp', 305, 600, 'Mountain Mind Project mPEAK course page on a phone', 'mPEAK, on a phone.')],
       ] },
       { id: 'photography', title: 'Photography', note: 'Photos by Chris Dunn.', images: [
