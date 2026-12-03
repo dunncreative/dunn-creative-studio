@@ -1,15 +1,35 @@
 ---
-// Direction A header: light nav, logo black on light, "Let's talk" always visible. At 760px and below the links
-// fold into a "Menu" <details> (README page system, rule 6: classes ahdr, anav, amenu, acta).
+// Header B v2 (Freeman, 3 Dec: canvas board "Header B v2 · clean at top, floats on scroll (spec)").
+// At the top: logo + nav on the left on white, outlined "Let's talk" on the right. Past 40px of scroll a small
+// listener adds .is-s: the header stays pinned, logo + nav move into a frosted pill and "Let's talk" grows into a
+// matching pill. `tone="dark"` is for dark pages (near-black pill, white logo and links, white button).
+// At 760px and below the links fold into "Menu" inside the pill. Classes ahdr / anav / amenu / acta kept (rule 6).
 import { NAV, TALK } from '../../lib/site';
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
 const path = Astro.url.pathname;
 const current = (href: string) => (path === href || path.startsWith(href) ? 'page' : undefined);
 ---
-<header class="ahdr"><div class="a-wrap">
-  <a class="a-logo" href="/" aria-label="Dunn Creative home"><img src="/v2/assets/dunn-creative-logo-black.png" alt="Dunn Creative" width="84" height="40" /></a>
-  <nav aria-label="Main"><ul class="anav">{NAV.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul></nav>
-  <details class="amenu"><summary>Menu</summary><div class="a-menu-panel">
-    {NAV.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
-  </div></details>
+<header class="ahdr" data-tone={tone}><div class="a-wrap"><div class="hb-row">
+  <div class="hb-pill">
+    <a class="a-logo" href="/" aria-label="Dunn Creative home">
+      <img class="lb" src="/v2/assets/dunn-creative-logo-black.png" alt="Dunn Creative" width="84" height="40" />
+      <img class="lw" src="/v2/assets/dunn-creative-logo-white.png" alt="" width="84" height="40" aria-hidden="true" loading="lazy" />
+    </a>
+    <nav aria-label="Main"><ul class="anav">{NAV.map((n) => <li><a href={n.href} aria-current={current(n.href)}>{n.label}</a></li>)}</ul></nav>
+    <details class="amenu"><summary>Menu</summary><div class="a-menu-panel">
+      {NAV.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+    </div></details>
+  </div>
   <a class="acta" href={TALK}>Let’s talk</a>
-</div></header>
+</div></div></header>
+<script is:inline>
+  (function () {
+    var h = document.querySelector('.ahdr');
+    if (!h) return;
+    var on = false, tick = false;
+    function set() { tick = false; var s = window.scrollY > 40; if (s !== on) { on = s; h.classList.toggle('is-s', s); } }
+    set();
+    window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(set); } }, { passive: true });
+  })();
+</script>
