@@ -7,9 +7,10 @@ export const PLACE = 'Jackson, WY';
 
 /** Main CTA, "Let's talk". */
 export const TALK = '/contact/';
-/** Audit and lead path (decided 18 Nov): three ways in, all on /contact/#audit. `way` preselects one. No prices. */
+/** Audit and lead path (decided 18 Nov). The free-audit links go to the form with the Audit preselected
+ *  (?sprint=audit, #67 QA, 2 Dec); the other two keep `way`. No prices. */
 export const AUDIT = '/contact/#audit';
-export const AUDIT_FREE = '/contact/?way=free#audit';
+export const AUDIT_FREE = '/contact/?sprint=audit#form';
 export const AUDIT_CALL = '/contact/?way=call#audit';
 export const AUDIT_ADV = '/contact/?way=advanced#audit';
 
