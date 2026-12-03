@@ -130,14 +130,17 @@ export const webSprint: SprintPage = {
 };
 
 // ---------- Pitch Deck Sprint (v06 §1 and §4 row 04, line locked) ----------
-const startDeck: Btn = { label: 'Start a sprint', href: startHref('deck'), style: 'teal' };
+// Freeman, 3 Dec (chat): hero, the four parts, the day plan (days 1, 2, 3, 5), fit, ownership with 30 days of fixes,
+// the two FAQ answers below and the "Start a Pitch Deck Sprint" buttons are his. Card details, day notes and the
+// other FAQ answers are drafts that expand on them.
+const startDeck: Btn = { label: 'Start a Pitch Deck Sprint', href: startHref('deck'), style: 'teal' };
 export const deckSprint: SprintPage = {
   title: 'Pitch Deck Sprint · Sprints · Dunn Creative',
-  description: 'A Pitch Deck Sprint from Dunn Creative: a clear, senior pitch deck built for the conversation you’re having next, in one week.',
+  description: 'A Pitch Deck Sprint from Dunn Creative: a clear, senior pitch deck built for the conversation you’re having next. Finished deck and editable template in five working days.',
   hero: {
     eyebrow: 'Sprints · 04 · Pitch Deck Sprint',
-    title: 'A pitch deck in one *week.*',
-    line: 'A clear, senior pitch deck built for the conversation you’re having next.',
+    title: 'A clear, senior pitch deck built for the conversation you’re having *next.*',
+    line: 'Finished deck and editable template in five working days.',
     ctas: [startDeck, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
     height: 460,
     small: true,
@@ -150,18 +153,19 @@ export const deckSprint: SprintPage = {
   ],
   parts: {
     eyebrow: 'What you walk away with',
-    title: 'Story first, then *slides.*',
-    side: 'The same three parts every time. The story changes with the room you’re walking into.',
+    title: 'Four parts, one *week.*',
+    side: 'The same four parts every time. The story changes with the room you’re walking into.',
     cards: [
-      { name: 'The story', intro: 'What the deck has to say, in order.', items: ['Outline from your brief and current deck', 'One headline per slide', 'Copy edited to fit each slide'] },
-      { name: 'The deck', intro: 'Designed in your brand, built to be presented.', items: ['Every slide designed', 'Charts and diagrams redrawn', 'Images chosen or directed', 'Speaker notes'] },
-      { name: 'Handover', intro: 'Ready to send, present and reuse.', items: ['Editable file in the software you present from', 'PDF for sending', 'Master slides for the next deck', 'Recorded walkthrough'], dark: true },
+      { name: 'Story and structure locked', intro: 'Agreed before any design starts.', items: ['Audience and the ask', 'Outline, slide by slide', 'One headline per slide'] },
+      { name: 'Designed deck', intro: 'Every slide designed in your brand.', items: ['Charts and diagrams redrawn', 'Images chosen or directed', 'Speaker notes', 'PDF for sending'] },
+      { name: 'Editable template', intro: 'Ready for the next deck.', items: ['Master slides and layouts', 'Your type and colors set up', 'In the software you present from'] },
+      { name: 'Recorded walkthrough', intro: 'How to present it and how to edit it.', items: ['Video walkthrough of the deck', 'How to build new slides from the template'], dark: true },
     ],
   },
   menu: {
     eyebrow: 'Built for one conversation',
     title: 'Name the *room.*',
-    side: 'Built around the meeting it’s for, in the software you present from. Both agreed at kickoff.',
+    side: 'Built around the meeting it’s for, in the software you present from. Both agreed on day 1.',
     items: [
       ['Investor pitch', 'For a raise'],
       ['Sales deck', 'For the client you want'],
@@ -176,35 +180,40 @@ export const deckSprint: SprintPage = {
     title: 'Five days, start to *finish.*',
     side: 'A short questionnaire and your current deck before day 1. Decisions happen on live calls.',
     length: 5,
-    decisionDays: [1, 3, 5],
+    decisionDays: [1, 2, 3, 5],
     cap: 'Working days. Decision days in black.',
     days: [
-      { k: 'Day 1', t: 'Kickoff', p: 'Your brief and current deck become the outline. We agree the story.' },
-      { k: 'Day 3', t: 'Full draft', p: 'Every slide in design, walked through live.' },
-      { k: 'Day 5', t: 'Handover', p: 'Final deck, PDF and masters, in your name.' },
+      { k: 'Day 1', t: 'Story and audience', p: 'Who’s in the room, what you need from them, and the story that gets you there.' },
+      { k: 'Day 2', t: 'Outline signed off', p: 'Every slide’s headline, in order. You approve it before design starts.' },
+      { k: 'Day 3', t: 'Two design directions', p: 'Shown live on your opening slides. You pick one on the call.' },
+      { k: 'Day 5', t: 'Finished deck and handover', p: 'Deck, PDF and template, walked through and in your name.' },
     ],
   },
   fit: {
     eyebrow: 'Is it right for you?',
-    title: 'A settled story, a sharp *deck.*',
-    side: 'One week works when the story and the numbers are settled. If they aren’t, we’ll say so on the first call.',
-    good: ['You have a raise, pitch or meeting with a date', 'Your numbers and facts are settled', 'One person can approve the deck', 'You want masters you can reuse'],
-    not: ['You need the business plan or model written', 'The story is still changing week to week', 'Every slide needs a committee’s sign-off', 'You need a brand first: start with a Brand Sprint'],
+    title: 'A real conversation, a fast *deck.*',
+    side: 'A good fit if you have a real conversation coming and can decide quickly. Not a fit if the story or numbers are still undefined.',
+    good: ['A raise, pitch or partner meeting is coming', 'You can decide quickly, on short live calls', 'One person can approve the deck'],
+    not: ['The story is still undefined', 'The numbers are still undefined', 'Every slide needs a committee’s sign-off'],
   },
   yours: {
     eyebrow: 'Everything is yours',
     title: 'One fixed price. No *surprises.*',
-    steps: ownedLine('Editable files, masters and images are yours at handover.'),
+    steps: [
+      { k: '', t: 'In your name', p: 'Files and template are in your name.' },
+      { k: '', t: 'Recorded walkthrough', p: 'Every handover comes with a video of how to present and edit it.' },
+      { k: '', t: '30 days of fixes', p: 'Anything that doesn’t work as agreed is fixed free.' },
+    ],
     addonsTitle: 'Add-ons, agreed before kickoff',
     addons: ['One-page leave-behind', 'A second version for another audience', 'Motion version for screens', 'Photography direction'],
     addonsNote: 'Add-ons are quoted on the same call as the sprint, and agreed before kickoff.',
   },
   faq: [
-    { q: 'What does a Pitch Deck Sprint cost?', a: `${PRICE_LINE} One price covers everything on this page. Add-ons are quoted the same way, before kickoff.` },
+    { q: 'What does it cost?', a: PRICE_LINE },
+    { q: 'Who does the work?', a: 'Chris Dunn directs. AI assists drafting; structure and design calls stay human.' },
     { q: 'Is one week really enough?', a: 'Yes, when the story and the numbers are settled. You decide on live calls, and nothing sits waiting for feedback.' },
-    { q: 'Do you write the story?', a: 'We shape the outline and the headline on every slide with you. The numbers and facts come from you.' },
     { q: 'Which software do you use?', a: 'Google Slides, Keynote or PowerPoint, whichever you present from.' },
-    { q: 'Do we own everything?', a: 'Yes. Editable files, masters and images are yours at handover.' },
+    { q: 'Do we own everything?', a: 'Yes. Files and template are in your name, with 30 days of fixes.' },
     { q: 'What if we don’t have a brand yet?', a: 'Start with a Brand Sprint. The deck can follow on the new identity, and we agree the timing on the same call.' },
   ],
   others: {

@@ -30,7 +30,7 @@ const feature = b.featureArea ? { ...area(b.featureArea).page!.feature!, eyebrow
   </AHero>
 
   <ASection id="included" eyebrow={b.parts.eyebrow} title={b.parts.title} side={b.parts.side}>
-    <ul class="a-cards is-narrow">
+    <ul class={`a-cards is-narrow${b.parts.cards.length === 4 ? ' is-four' : ''}`}>
       {b.parts.cards.map((c) => (
         <li class={`a-card${c.dark ? ' is-dk' : ''}`}>
           <h3 class="a-d a-card__name" style="margin-top:0">{c.name}</h3>
@@ -92,3 +92,10 @@ const feature = b.featureArea ? { ...area(b.featureArea).page!.feature!, eyebrow
 
   <CtaPanel cta={b.cta} />
 </A>
+
+<style>
+  /* Four part cards sit in one row on desktop (Pitch Deck Sprint), two on tablets, one on phones. */
+  .a-cards.is-four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:1100px){.a-cards.is-four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.a-cards.is-four{grid-template-columns:1fr}}
+</style>
