@@ -18,6 +18,8 @@ export function getStaticPaths() {
 const { cs, next } = Astro.props as { cs: CaseStudy; next: CaseStudy };
 const ratio = (im: CsImage) => `aspect-ratio:${im.w}/${im.h}`;
 // A portrait image alone on its row is capped at 480px wide, so it doesn't run full width and very tall (QA #49).
+// Rows of two or more are justified (Freeman, 3 Dec): each image's width follows its shape, so every image in a row
+// is the same height, nothing is cropped, and the gaps are equal.
 const heroDark = cs.heroFit === 'contain';
 const pill = 'AI-directed mockup';
 // Brand-book hero (case study v7, Freeman 30 Nov): used when the case study sets brandHero (Ironwood and Deeper).
@@ -81,9 +83,9 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
           {c.images && (
             <div style="margin-top:28px;display:grid;gap:12px">
               {c.images.map((row) => (
-                <div class={row.length > 2 ? 'mods c3' : row.length > 1 ? 'mods c2' : ''} style={row.length > 1 ? 'align-items:start' : ''}>
+                <div class={row.length > 1 ? 'jrow' : undefined}>
                   {row.map((im) => (
-                    <figure style={row.length === 1 && im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
+                    <figure style={row.length > 1 ? `flex:${(im.w / im.h).toFixed(4)} 1 0` : im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
                       <div class="media" style={ratio(im)}>
                         <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
                         {im.ai && <span class="aipill">{pill}</span>}
@@ -119,6 +121,8 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
 <style>
   /* The rail is sticky as a whole; its chapter list must not stick on its own, or it slides over 'All work +' near the end of the page. */
   .rail6 .toc{position:static}
+  .jrow{display:flex;gap:12px;align-items:flex-start}
+  .jrow>figure{margin:0;min-width:0}
   .bh-s{padding:28px 0 0}
   .bh{border-radius:24px;background:#EDEAE4;padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;min-height:620px;box-sizing:border-box}
   .bh h1{font-size:clamp(56px,8.2vw,128px);font-weight:400;letter-spacing:-.045em;line-height:.94;margin:22px 0 0;color:#212121}

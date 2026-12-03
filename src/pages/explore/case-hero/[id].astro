@@ -87,9 +87,9 @@ const live = cs.liveUrl ? new URL(cs.liveUrl).hostname.replace(/^www\./, '') : '
           {c.images && (
             <div style="margin-top:28px;display:grid;gap:12px">
               {c.images.map((row) => (
-                <div class={row.length > 2 ? 'mods c3' : row.length > 1 ? 'mods c2' : ''} style={row.length > 1 ? 'align-items:start' : ''}>
+                <div class={row.length > 1 ? 'jrow' : undefined}>
                   {row.map((im) => (
-                    <figure style={row.length === 1 && im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
+                    <figure style={row.length > 1 ? `flex:${(im.w / im.h).toFixed(4)} 1 0` : im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
                       <div class="media" style={ratio(im)}>
                         <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
                         {im.ai && <span class="aipill">{pill}</span>}
@@ -125,6 +125,8 @@ const live = cs.liveUrl ? new URL(cs.liveUrl).hostname.replace(/^www\./, '') : '
 <style>
   /* The rail is sticky as a whole; its chapter list must not stick on its own, or it slides over 'All work +' near the end of the page. */
   .rail6 .toc{position:static}
+  .jrow{display:flex;gap:12px;align-items:flex-start}
+  .jrow>figure{margin:0;min-width:0}
   .ov-st span{color:var(--acc-intro)}
   .ov-st{max-width:none!important}
   .bh-s{padding:28px 0 0}
