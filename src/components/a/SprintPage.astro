@@ -54,10 +54,14 @@ const feature = b.featureArea ? { ...area(b.featureArea).page!.feature!, eyebrow
   )}
 
   <ASection eyebrow={b.runs.eyebrow} title={b.runs.title} side={b.runs.side}>
-    <ol class="a-days" aria-label={`Working days 1 to ${b.runs.length}; decision days marked`}>
-      {Array.from({ length: b.runs.length }, (_, i) => i + 1).map((d) => <li class={b.runs.decisionDays.includes(d) ? 'is-on' : undefined}>{d}</li>)}
-    </ol>
-    <p class="a-cap" style="margin:12px 0 40px">{b.runs.cap}</p>
+    {b.runs.length > 0 && (
+      <Fragment>
+        <ol class="a-days" aria-label={`Working days 1 to ${b.runs.length}; decision days marked`}>
+          {Array.from({ length: b.runs.length }, (_, i) => i + 1).map((d) => <li class={b.runs.decisionDays.includes(d) ? 'is-on' : undefined}>{d}</li>)}
+        </ol>
+        <p class="a-cap" style="margin:12px 0 40px">{b.runs.cap}</p>
+      </Fragment>
+    )}
     <Steps steps={b.runs.days} tone="light" />
   </ASection>
 
@@ -74,11 +78,11 @@ const feature = b.featureArea ? { ...area(b.featureArea).page!.feature!, eyebrow
     <div class="a-panel">
       <div class="a-panel__head"><div><p class="a-eyebrow">{b.yours.eyebrow}</p><h2 class="a-d a-h2 is-md" set:html={rich(b.yours.title)} /></div></div>
       <Steps steps={b.yours.steps} />
-      <div style="margin-top:48px">
+      {b.yours.addons.length > 0 && <div style="margin-top:48px">
         <p class="a-eyebrow">{b.yours.addonsTitle}</p>
         <ul class="a-caps" style="margin-top:14px">{b.yours.addons.map((t) => <li set:html={rich(t)} />)}</ul>
         <p class="a-panel__note" set:html={rich(b.yours.addonsNote)} />
-      </div>
+      </div>}
     </div>
   </section>
 

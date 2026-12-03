@@ -38,8 +38,8 @@ type HeroIn = Omit<Hero, 'image'> & { image?: HeroImage };
 export const sprints: Sprint[] = [
   { slug: 'audit', key: 'audit', name: 'Audit', term: 'Within a week', line: 'Start here if you’re not sure. A senior review of your brand, site and search, with a fix list.', price: FREE_AUDIT_LINE, href: startHref('audit'), cta: 'Start with Audit →' },
   { slug: 'brand-sprint', key: 'brand', name: 'Brand Sprint', term: '2 weeks', line: 'Two directions on day 3, a finished identity on day 10.', price: PRICE_LINE, href: BRAND_SPRINT, cta: 'See the Brand Sprint →' },
-  { slug: 'web-sprint', key: 'web', name: 'Web Sprint', term: '2–4 weeks', line: 'A landing page in two weeks or up to five pages in four, live on your domain.', price: PRICE_LINE, href: '/sprints/web-sprint/', cta: 'See the Web Sprint →' },
-  { slug: 'pitch-deck-sprint', key: 'deck', name: 'Pitch Deck Sprint', term: '1 week', line: 'A clear, senior pitch deck built for the conversation you’re having next.', price: PRICE_LINE, href: '/sprints/pitch-deck-sprint/', cta: 'See the Pitch Deck Sprint →' },
+  { slug: 'web-sprint', key: 'web', name: 'Web Sprint', term: '2–4 weeks', line: 'A landing page in two weeks or up to five pages in four, live on your domain.', price: PRICE_LINE, href: startHref('web'), cta: 'Start with Web Sprint →' },
+  { slug: 'pitch-deck-sprint', key: 'deck', name: 'Pitch Deck Sprint', term: '1 week', line: 'A clear, senior pitch deck built for the conversation you’re having next.', price: PRICE_LINE, href: startHref('deck'), cta: 'Start with Pitch Deck Sprint →' },
   { slug: 'film-campaign-sprint', key: 'film', name: 'Film Campaign Sprint', term: '3 weeks', line: 'Key art, trailer cutdowns and launch assets for a film or athlete project.', price: PRICE_LINE, href: startHref('film'), cta: 'Start with Film Campaign Sprint →' },
   { slug: 'ai-workflow-sprint', key: 'ai', name: 'AI Workflow Sprint', term: '2 weeks', line: 'We map how your team makes creative, then set up the pipeline.', price: PRICE_LINE, href: AI_SPRINT, cta: 'See the AI Workflow Sprint →' },
   { slug: 'creative-retainer', key: 'retainer', name: 'Creative Retainer', term: 'Ongoing', line: 'One request at a time, the same senior eye, month to month.', price: PRICE_LINE, href: startHref('retainer'), cta: 'Start with Creative Retainer →' },
@@ -303,3 +303,18 @@ export const aiSprint = {
     ctas: [startAi, auditBtn('dark-o')],
   } as Cta,
 };
+
+// ---------- Detail pages (Freeman, 3 Dec: a page for every sprint) ----------
+// Kept at the end of the file so the card rows above stay as v06 wrote them. Each card links to its detail page;
+// each detail page's Start buttons pass the sprint to the contact form.
+const DETAIL: Record<string, string> = {
+  audit: '/sprints/audit/',
+  'web-sprint': '/sprints/web-sprint/',
+  'pitch-deck-sprint': '/sprints/pitch-deck-sprint/',
+  'film-campaign-sprint': '/sprints/film-campaign-sprint/',
+  'creative-retainer': '/sprints/creative-retainer/',
+};
+for (const s of sprints) {
+  const d = DETAIL[s.slug];
+  if (d) { s.href = d; s.cta = `See the ${s.name} →`; }
+}
