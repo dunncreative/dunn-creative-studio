@@ -54,18 +54,17 @@ const live = cs.liveUrl ? new URL(cs.liveUrl).hostname.replace(/^www\./, '') : '
           <div class="ch-ctas"><a class="btn k" href={`#${cs.chapters[0].id}`}>Read the story ↓</a><a class="btn o" href={h.ctaHref}>{h.cta}</a></div>
         </div>
         {h.variant === 'split' && <div class="ch-media"><img src={h.image.src} alt={h.image.alt} width={h.image.w} height={h.image.h} decoding="async" /></div>}
-        <dl class="ch-f">
-          <div><dt>Client</dt><dd>{cs.title}</dd></div>
-          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-          {live && <div><dt>Live site</dt><dd><a href={cs.liveUrl} rel="noopener">{live} ↗</a></dd></div>}
-        </dl>
+
       </div>
     </div>
-    <nav class="ch-nav" aria-label="Case studies"><a href="/work/">← All work</a><span>Next: <a href={caseHref(next.slug)}>{next.title}</a></span></nav>
   </div></section>
   <section class="band"><div class="wrap tocgrid">
     <aside class="rail6">
       <p class="lbl teal">{cs.title}</p>
+      <dl class="facts" style="position:static">
+        {cs.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        {cs.liveUrl && <div><dt>Live site</dt><dd><a href={cs.liveUrl} rel="noopener">{new URL(cs.liveUrl).hostname.replace(/^www\./, '')}</a></dd></div>}
+      </dl>
 
       <nav class="toc" aria-label="Chapters">
         {cs.chapters.map((c, i) => <a href={`#${c.id}`}>{String(i + 1).padStart(2, '0')} · {c.title}</a>)}
@@ -127,6 +126,7 @@ const live = cs.liveUrl ? new URL(cs.liveUrl).hostname.replace(/^www\./, '') : '
   /* The rail is sticky as a whole; its chapter list must not stick on its own, or it slides over 'All work +' near the end of the page. */
   .rail6 .toc{position:static}
   .ov-st span{color:var(--acc-intro)}
+  .ov-st{max-width:none!important}
   .bh-s{padding:28px 0 0}
   .bh{border-radius:24px;background:#EDEAE4;padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;min-height:620px;box-sizing:border-box}
   .bh h1{font-size:clamp(56px,8.2vw,128px);font-weight:400;letter-spacing:-.045em;line-height:.94;margin:22px 0 0;color:#212121}
@@ -159,9 +159,9 @@ const live = cs.liveUrl ? new URL(cs.liveUrl).hostname.replace(/^www\./, '') : '
   .ch--photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,10,.05) 0%,rgba(8,9,10,.2) 30%,rgba(8,9,10,.78) 52%,rgba(8,9,10,.93) 72%,rgba(8,9,10,.96) 100%);pointer-events:none}
   .ch.fit-right .ch-img{left:auto;right:-2%;top:-17%;width:auto;max-width:none;height:120%;object-fit:contain}
   .ch.fit-right::after{background:linear-gradient(90deg,#000 34%,rgba(0,0,0,.6) 46%,rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85) 100%)}
-  .ch-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:clamp(28px,4.5vw,64px)}
-  .ch--photo .ch-in{min-height:900px;grid-template-columns:1fr;align-content:end}
-  .ch--photo.fit-right .ch-in{min-height:760px}
+  .ch-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;min-height:620px;padding:clamp(28px,4.5vw,64px)}
+  .ch--photo .ch-in{min-height:820px;grid-template-columns:1fr;align-content:end;padding-bottom:clamp(36px,5vw,72px)}
+  .ch--photo.fit-right .ch-in{min-height:680px}
   .ch-eb{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6B6E72}
   .ch.is-dark .ch-eb{color:rgba(255,255,255,.78)}
   .ch h1{color:inherit!important;font-size:clamp(56px,8vw,124px);font-weight:400;letter-spacing:-.045em;line-height:.94;margin:20px 0 0;max-width:12ch}
