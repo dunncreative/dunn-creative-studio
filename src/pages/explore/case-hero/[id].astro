@@ -1,0 +1,198 @@
+---
+// SCRATCH (Freeman's chat, 3 Dec): case study hero/intro explorations for Mountain Mind Project and Asymbol.
+// A copy of src/pages/work/[slug].astro with a new hero: a hybrid of the Web & Digital / Lab image hero and the
+// Ironwood / Deeper brand-book hero (title with one accent word, line, two buttons, facts strip), then a
+// condensed intro (statement + three columns, drawn from case study copy v03). Not linked from the site.
+import A from '../../../layouts/A.astro';
+import CtaPanel from '../../../components/a/CtaPanel.astro';
+import { caseStudies, caseHref, type CaseStudy, type CsImage, type CsIntro } from '../../../data/caseStudies';
+import { TALK } from '../../../lib/site';
+
+interface CH { variant: 'photo' | 'split'; accent: string; image: CsImage; bg?: string; dark?: boolean; fit?: 'cover' | 'right' | 'contain'; pos?: string; cta: string; ctaHref: string; accentColor: string; intro: CsIntro; line?: string }
+const mm = (f: string, w: number, h: number, alt: string): CsImage => ({ src: `/work/mountain-mind-project/${f}`, w, h, alt });
+const as = (f: string, w: number, h: number, alt: string): CsImage => ({ src: `/work/asymbol/${f}`, w, h, alt });
+const mmIntro: CsIntro = { statement: 'A website, photography and a plan,', accent: 'built to turn visitors into students.', cols: [
+  ['The brief', "The site was the professional launch of Sasha Dingle's practice. Its job: show the depth of her programs and turn visitors into students."],
+  ['The build', 'We designed and built mountainmindproject.com with a modern layout, a fresh palette, strong typography and clear paths into courses, retreats and coaching.'],
+  ['Photography and plan', 'We shot most of the photography ourselves, and wrote a website and marketing plan: SEO, a monthly newsletter, social, and a launch playbook for each course.'],
+] };
+const asIntro: CsIntro = { statement: 'A binding launch that read as', accent: 'one story on every channel.', cols: [
+  ['The client', 'An online store and art gallery in Jackson Hole, Wyoming, built around the art and artists of snowboarding.'],
+  ['Our role', "Marketing design partner: magazine ads, social imagery, email newsletters and t-shirt graphics that carried the gallery's look from print to inbox."],
+  ['The launch', 'The Asymbol × Union "Undefeated Spirit" binding with Bryan Iguchi: tease and launch imagery, social posts, a Facebook takeover and the email campaigns.'],
+] };
+const V: Record<string, { slug: string; h: CH }> = {
+  'mountain-mind-a': { slug: 'mountain-mind-project', h: { variant: 'photo', accent: 'Project', image: mm('site-laptop-home.webp', 2400, 1385, 'Mountain Mind Project home page on a laptop, over a mountain landscape'), pos: 'center 0%', cta: 'Start a Web Sprint', ctaHref: '/contact/?sprint=web#form', accentColor: '#D9542C', intro: mmIntro } },
+  'mountain-mind-b': { slug: 'mountain-mind-project', h: { variant: 'split', accent: 'Project', image: mm('site-devices.webp', 2400, 1319, 'Two Mountain Mind Project pages on tablets, over a misty forest'), bg: '#E6EAED', cta: 'Start a Web Sprint', ctaHref: '/contact/?sprint=web#form', accentColor: '#D9542C', intro: mmIntro } },
+  'asymbol-a': { slug: 'asymbol', h: { variant: 'photo', accent: 'Asymbol', image: as('union-now-available.webp', 1000, 1000, 'Asymbol × Union limited-edition binding, designed by Bryan Iguchi: “Now available”'), fit: 'right', bg: '#000', cta: 'Start a project', ctaHref: TALK, accentColor: '#2E9BE0', intro: asIntro } },
+  'asymbol-b': { slug: 'asymbol', h: { variant: 'split', accent: 'Asymbol', image: as('asymbol-x-union-thumb.webp', 1600, 1010, 'Asymbol × Union 2014/15 limited-edition binding, designed by Bryan Iguchi'), fit: 'contain', bg: '#ECEDEE', cta: 'Start a project', ctaHref: TALK, accentColor: '#1C7FC0', intro: asIntro } },
+};
+export function getStaticPaths() { return ['mountain-mind-a', 'mountain-mind-b', 'asymbol-a', 'asymbol-b'].map((id) => ({ params: { id } })); }
+const { id } = Astro.params as { id: string };
+const { slug, h } = V[id];
+const i = caseStudies.findIndex((c) => c.slug === slug);
+const base = caseStudies[i];
+const next = caseStudies[(i + 1) % caseStudies.length];
+// The intro replaces chapter 01's long paragraph (as on Ironwood v8).
+const cs: CaseStudy = { ...base, chapters: base.chapters.map((c, n) => (n === 0 ? { ...c, text: undefined, intro: h.intro } : c)) };
+const ratio = (im: CsImage) => `aspect-ratio:${im.w}/${im.h}`;
+const pill = 'AI-directed mockup';
+const titleLead = cs.title.endsWith(h.accent) ? cs.title.slice(0, -h.accent.length).trim() : cs.title;
+const facts: [string, string][] = cs.facts.filter(([k]) => k !== 'Client');
+const live = cs.liveUrl ? new URL(cs.liveUrl).hostname.replace(/^www\./, '') : '';
+---
+<A title={`${cs.title} · Work · Dunn Creative`} description={cs.summary} legacy>
+  <style is:inline set:html={`.ov-st span{color:${h.accentColor}!important}`} />
+  <section class="ch-s"><div class="wrap">
+    <div class:list={['ch', `ch--${h.variant}`, h.fit && `fit-${h.fit}`, (h.variant === 'photo' || h.dark) && 'is-dark']} style={`--bg:${h.bg ?? '#0b0c0d'};--acc:${h.accentColor}`}>
+      {h.variant === 'photo' && <img class="ch-img" src={h.image.src} alt={h.image.alt} width={h.image.w} height={h.image.h} style={h.pos ? `object-position:${h.pos}` : undefined} decoding="async" />}
+      <div class="ch-in">
+        <div class="ch-txt">
+          <p class="ch-eb">Work · {cs.category}</p>
+          <h1>{titleLead}{titleLead && ' '}<em>{h.accent}</em></h1>
+          <p class="ch-line">{h.line ?? cs.titleLine}</p>
+          <div class="ch-ctas"><a class="btn k" href={`#${cs.chapters[0].id}`}>Read the story ↓</a><a class="btn o" href={h.ctaHref}>{h.cta}</a></div>
+        </div>
+        {h.variant === 'split' && <div class="ch-media"><img src={h.image.src} alt={h.image.alt} width={h.image.w} height={h.image.h} decoding="async" /></div>}
+        <dl class="ch-f">
+          <div><dt>Client</dt><dd>{cs.title}</dd></div>
+          {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          {live && <div><dt>Live site</dt><dd><a href={cs.liveUrl} rel="noopener">{live} ↗</a></dd></div>}
+        </dl>
+      </div>
+    </div>
+    <nav class="ch-nav" aria-label="Case studies"><a href="/work/">← All work</a><span>Next: <a href={caseHref(next.slug)}>{next.title}</a></span></nav>
+  </div></section>
+  <section class="band"><div class="wrap tocgrid">
+    <aside class="rail6">
+      <p class="lbl teal">{cs.title}</p>
+
+      <nav class="toc" aria-label="Chapters">
+        {cs.chapters.map((c, i) => <a href={`#${c.id}`}>{String(i + 1).padStart(2, '0')} · {c.title}</a>)}
+      </nav>
+      <a class="tlink" href="/work/">All work +</a>
+    </aside>
+    <div>
+      {cs.chapters.map((c, i) => (
+        <section class="chap" id={c.id}>
+          <p class="lbl">{String(i + 1).padStart(2, '0')}</p>
+          <h2>{c.title}</h2>
+          {c.intro && (
+            <Fragment>
+              <p class="ov-st">{c.intro.statement} <span>{c.intro.accent}</span></p>
+              <div class="ov">{c.intro.cols.map(([k, v]) => <div><p class="lbl">{k}</p><p>{v}</p></div>)}</div>
+            </Fragment>
+          )}
+          {c.text && <p class="stand">{c.text}</p>}
+          {c.note && <p class="cap">{c.note}</p>}
+          {c.images && (
+            <div style="margin-top:28px;display:grid;gap:12px">
+              {c.images.map((row) => (
+                <div class={row.length > 2 ? 'mods c3' : row.length > 1 ? 'mods c2' : ''} style={row.length > 1 ? 'align-items:start' : ''}>
+                  {row.map((im) => (
+                    <figure style={row.length === 1 && im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
+                      <div class="media" style={ratio(im)}>
+                        <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
+                        {im.ai && <span class="aipill">{pill}</span>}
+                      </div>
+                      {im.caption && <figcaption class="cap">{im.caption}</figcaption>}
+                    </figure>
+                  ))}
+                </div>
+              ))}
+            </div>
+          )}
+          {c.caption && <p class="cap">{c.caption}</p>}
+          {c.held && <p style="margin-top:18px"><span class="held">{c.held}</span></p>}
+          {c.tags && <div class="dlv">{c.tags.map((t) => <span>{t}</span>)}</div>}
+        </section>
+      ))}
+    </div>
+  </div></section>
+  <section class="band grey"><div class="wrap">
+    <p class="lbl" style="margin-bottom:18px">Next project</p>
+    <a class="featw" href={caseHref(next.slug)}>
+      <div class="wimg "><img src={next.card.src} alt={next.card.alt} loading="lazy" decoding="async" />{next.card.ai && <span class="aipill">{pill}</span>}</div>
+      <div class="t"><p class="lbl">{next.category}</p><h2>{next.title}</h2><p>{next.summary}</p><span class="tlink" style="margin-top:18px">View project +</span></div>
+    </a>
+  </div></section>
+  <CtaPanel cta={{
+    title: 'Have a project in mind?',
+    lead: 'Dunn Creative helps brands build identities, websites, content and campaigns that connect and perform.',
+    ctas: [{ label: 'Start a project →', href: TALK, style: 'teal' }, { label: 'Get in touch', href: TALK, style: 'dark-o' }],
+  }} />
+</A>
+
+<style>
+  /* The rail is sticky as a whole; its chapter list must not stick on its own, or it slides over 'All work +' near the end of the page. */
+  .rail6 .toc{position:static}
+  .ov-st span{color:var(--acc-intro)}
+  .bh-s{padding:28px 0 0}
+  .bh{border-radius:24px;background:#EDEAE4;padding:clamp(28px,4.5vw,64px);display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center;min-height:620px;box-sizing:border-box}
+  .bh h1{font-size:clamp(56px,8.2vw,128px);font-weight:400;letter-spacing:-.045em;line-height:.94;margin:22px 0 0;color:#212121}
+  .bh h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .bh .stand{margin:28px 0 0;font-size:21px;line-height:1.5;color:#3A3C3E;max-width:30ch}
+  .bh-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .bh-ctas .btn{font-weight:500;border-radius:12px}
+  .bh-ctas .btn.k{background:#0B0C0D;border-color:#0B0C0D;color:#fff}
+  .bh-ctas .btn.k:hover{background:#2A2C2E}
+  .bh-ctas .btn.ghost{border-color:#0B0C0D;color:#0B0C0D}
+  .bh-ctas .btn.ghost:hover{background:#0B0C0D;color:#fff}
+  .ov-st{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.08;letter-spacing:-.01em;margin:4px 0 0;max-width:20ch;color:#212121}
+  .ov-st span{color:#A87A4F}
+  .ov{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+  .ov>div{border-top:1px solid #0B0C0D;padding-top:14px}
+  .ov p{margin:10px 0 0;font-size:16px;line-height:1.55;color:#3A3C3E}
+  .bh-m{display:flex;justify-content:center;align-items:center}
+  .bh-m img{height:min(440px,40vw);width:auto}
+  .bh.lg h1{font-size:clamp(52px,7vw,104px)}
+  .bh-m.lg img{height:min(520px,44vw);filter:drop-shadow(0 24px 40px rgba(0,0,0,.28))}
+  .bh-f{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 0;grid-column:1/-1;border-top:1px solid #CFCAC0;padding-top:20px}
+  .bh-f dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B6E72}
+  .bh-f dd{margin:6px 0 0;font-size:16px;color:#212121}
+  @media (max-width:900px){.ov{grid-template-columns:1fr;gap:20px}.bh{grid-template-columns:1fr;min-height:0}.bh-f{grid-template-columns:1fr 1fr}.bh-m{justify-content:flex-start}.bh-m img{height:200px}.bh-m.lg img{height:min(520px,44vw)}}
+
+  .ch-s{padding:28px 0 0}
+  .ch{position:relative;border-radius:24px;overflow:hidden;background:var(--bg);color:#212121}
+  .ch.is-dark{color:#fff}
+  .ch-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ch--photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,10,.05) 0%,rgba(8,9,10,.2) 30%,rgba(8,9,10,.78) 52%,rgba(8,9,10,.93) 72%,rgba(8,9,10,.96) 100%);pointer-events:none}
+  .ch.fit-right .ch-img{left:auto;right:-2%;top:-17%;width:auto;max-width:none;height:120%;object-fit:contain}
+  .ch.fit-right::after{background:linear-gradient(90deg,#000 34%,rgba(0,0,0,.6) 46%,rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85) 100%)}
+  .ch-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:clamp(28px,4.5vw,64px)}
+  .ch--photo .ch-in{min-height:900px;grid-template-columns:1fr;align-content:end}
+  .ch--photo.fit-right .ch-in{min-height:760px}
+  .ch-eb{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6B6E72}
+  .ch.is-dark .ch-eb{color:rgba(255,255,255,.78)}
+  .ch h1{color:inherit!important;font-size:clamp(56px,8vw,124px);font-weight:400;letter-spacing:-.045em;line-height:.94;margin:20px 0 0;max-width:12ch}
+  .ch--photo h1{max-width:none}
+  .ch h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .ch-line{margin:26px 0 0;font-size:21px;line-height:1.5;max-width:34ch;color:#3A3C3E}
+  .ch.is-dark .ch-line{color:rgba(255,255,255,.88)}
+  .ch-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .ch-ctas .btn{font-weight:500;border-radius:12px}
+  .ch-ctas .btn.k{background:#0B0C0D;border-color:#0B0C0D;color:#fff}
+  .ch-ctas .btn.o{background:transparent;border-color:#0B0C0D;color:#0B0C0D}
+  .ch.is-dark .ch-ctas .btn.k{background:#fff;border-color:#fff;color:#0B0C0D}
+  .ch.is-dark .ch-ctas .btn.o{border-color:rgba(255,255,255,.85);color:#fff}
+  .ch--photo .ch-txt{display:grid;grid-template-columns:1fr auto;column-gap:40px;align-items:end}
+  .ch--photo .ch-txt .ch-eb,.ch--photo .ch-txt h1{grid-column:1/-1}
+  .ch--photo .ch-ctas{margin:0}
+  .ch--photo.fit-right .ch-txt{grid-template-columns:1fr;max-width:640px}
+  .ch--photo.fit-right .ch-ctas{margin-top:30px}
+  .ch.fit-right .ch-f{grid-template-columns:repeat(3,1fr);max-width:680px}
+  .ch-media{display:flex;justify-content:center;align-items:center}
+  .ch-media img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;aspect-ratio:4/3}
+  .ch.fit-contain .ch-media img{aspect-ratio:auto;object-fit:contain;border-radius:10px;box-shadow:0 24px 48px rgba(0,0,0,.28)}
+  .ch-f{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:16px 0 0;grid-column:1/-1;border-top:1px solid rgba(0,0,0,.16);padding-top:20px}
+  .ch--photo .ch-f{margin-top:44px}
+  .ch.is-dark .ch-f{border-top-color:rgba(255,255,255,.28)}
+  .ch-f dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B6E72}
+  .ch.is-dark .ch-f dt{color:rgba(255,255,255,.66)}
+  .ch-f dd{margin:6px 0 0;font-size:16px;line-height:1.45}
+  .ch-f a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .ch-nav{display:flex;gap:32px;margin:22px 0 0;font-size:17px;color:#6B6E72}
+  .ch-nav a{color:#6B6E72;text-decoration:none}
+  .ch-nav span a{color:#0B0C0D;text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:900px){.ch-in{grid-template-columns:1fr}.ch--photo .ch-in{min-height:640px}.ch--photo .ch-txt{grid-template-columns:1fr}.ch--photo .ch-ctas{margin-top:26px}.ch-f{grid-template-columns:1fr 1fr}.ch.fit-right .ch-img{max-width:100%;width:100%;height:60%;top:0}.ch.fit-right::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,#000 62%)}}
+</style>
