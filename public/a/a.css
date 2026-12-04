@@ -94,28 +94,60 @@ h1.a-d em,.a-it{font-family:var(--a-serif);font-style:italic;font-weight:400;fon
 .a-btn.is-ink-o:hover{background:var(--a-ink);color:var(--a-white)}
 @media (max-width:420px){.a-btn{white-space:normal;text-align:center}}
 
-/* ---------- Header (light nav, logo black on light) ---------- */
-.ahdr{position:relative;z-index:50;background:var(--a-white);font-family:var(--a-font)}
-.ahdr .a-wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;column-gap:32px;min-height:80px}
-.ahdr .a-logo{display:block;flex:none;line-height:0;justify-self:start}
-.ahdr .a-logo img{height:40px;width:auto;display:block}
-.ahdr nav{justify-self:center}
-.anav{display:flex;gap:28px;margin-left:0;list-style:none;padding:0;margin-top:0;margin-bottom:0}
+/* ---------- Header B v2: clean at the top, floats on scroll (Freeman, 3 Dec; canvas "Header B v2 · spec") ----------
+   At the top: no containers, logo + nav on the left on white, outlined Let's talk on the right, lined up with the
+   hero's edges. After 40px of scroll (a small listener adds .is-s): the header stays pinned, the logo + nav sit in a
+   frosted pill and Let's talk grows into a matching pill. Pills 64px / 14px corners (56px / 12px on phones), growing
+   20px outward. Light by default; data-tone="dark" gives the near-black pill and white button for dark pages.
+   Classes ahdr / anav / amenu / acta kept (README page system, rule 6). */
+html{scroll-padding-top:104px}
+.ahdr{position:sticky;top:0;z-index:50;font-family:var(--a-font);pointer-events:none}
+.ahdr .a-wrap{display:block}
+.ahdr .hb-row{display:flex;justify-content:space-between;align-items:center;height:96px;margin:0 -20px}
+.ahdr .hb-pill,.ahdr .acta{pointer-events:auto}
+.ahdr .hb-pill{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:40px;height:64px;padding:0 28px 0 20px;border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,0)}
+.ahdr .a-logo{position:relative;display:block;flex:none;line-height:0;height:40px;width:84px}
+.ahdr .a-logo img{position:absolute;left:0;top:0;height:40px;width:auto;display:block}
+.ahdr .a-logo .lw{opacity:0}
+.anav{display:flex;gap:28px;margin:0;list-style:none;padding:0}
 .anav a{text-decoration:none;color:var(--a-g600);font-size:16px;font-weight:400;line-height:1.4}
 .anav a:hover,.anav a[aria-current]{color:var(--a-ink)}
-.acta{flex:none;justify-self:end;text-decoration:none;font-size:16px;font-weight:400;line-height:1.2;color:var(--a-ink);border:1px solid var(--a-ink);border-radius:var(--a-r-btn);padding:10px 16px;white-space:nowrap}
+.acta{box-sizing:border-box;flex:none;display:inline-flex;align-items:center;text-decoration:none;font-size:16px;font-weight:400;line-height:1.2;color:var(--a-ink);border:1px solid var(--a-ink);border-radius:var(--a-r-btn);height:44px;padding:0 18px;margin-right:20px;white-space:nowrap;background:transparent}
 .acta:hover{background:var(--a-ink);color:var(--a-white)}
 .amenu{display:none}
-.amenu summary{list-style:none;cursor:pointer;font-size:15px;color:var(--a-ink);border:1px solid var(--a-line);border-radius:var(--a-r-btn);padding:10px 14px;line-height:1.2}
+.amenu summary{list-style:none;cursor:pointer;font-size:16px;color:var(--a-ink);line-height:1.2;padding:8px 0}
 .amenu summary::-webkit-details-marker{display:none}
-.amenu .a-menu-panel{position:absolute;left:0;right:0;top:100%;background:var(--a-white);border-top:1px solid var(--a-line);border-bottom:1px solid var(--a-line);padding:8px var(--a-gut) 20px;box-shadow:0 20px 30px -24px rgba(11,12,13,.35)}
+.amenu .a-menu-panel{position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--a-white);border:1px solid var(--a-line);border-radius:14px;padding:8px 18px 12px;box-shadow:0 20px 40px -20px rgba(11,12,13,.35)}
 .amenu .a-menu-panel a{display:block;padding:14px 0;border-bottom:1px solid var(--a-line);text-decoration:none;font-size:18px;color:var(--a-ink)}
+.amenu .a-menu-panel a:last-child{border-bottom:0}
 .amenu .a-menu-panel a[aria-current]{color:var(--a-teal-deep)}
+/* Fade from the top state to the pills (the listener adds .is-s past 40px). */
+.ahdr .hb-pill,.ahdr .acta,.anav a,.ahdr .a-logo img{transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease,opacity .3s ease,height .3s ease,padding .3s ease,margin .3s ease,border-radius .3s ease,backdrop-filter .3s ease}
+.ahdr.is-s .hb-pill{background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.6);box-shadow:0 12px 32px -14px rgba(11,12,13,.28);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.ahdr.is-s .anav a{color:var(--a-ink)}
+.ahdr.is-s .anav a:hover,.ahdr.is-s .anav a[aria-current]{color:var(--a-teal-deep)}
+/* A light ring keeps the black pill's edge over dark heroes (QA #76). */
+.ahdr.is-s .acta{height:64px;padding:0 26px;background:var(--a-ink);color:var(--a-white);border-color:rgba(255,255,255,.22);border-radius:14px;margin-right:0;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 12px 32px -14px rgba(11,12,13,.45)}
+.ahdr.is-s .acta:hover{background:#2A2C2E}
+.ahdr a:focus-visible,.amenu summary:focus-visible{outline:2px solid var(--a-teal);outline-offset:3px;border-radius:6px}
+.ahdr.is-s .acta:focus-visible{outline-offset:4px;border-radius:14px}
+.ahdr[data-tone="dark"].is-s .hb-pill{background:rgba(17,18,20,.84);border-color:rgba(255,255,255,.08);box-shadow:0 12px 32px -14px rgba(0,0,0,.5)}
+.ahdr[data-tone="dark"].is-s .anav a{color:rgba(255,255,255,.72)}
+.ahdr[data-tone="dark"].is-s .anav a:hover,.ahdr[data-tone="dark"].is-s .anav a[aria-current],.ahdr[data-tone="dark"].is-s .amenu summary{color:var(--a-white)}
+.ahdr[data-tone="dark"].is-s .a-logo .lb{opacity:0}
+.ahdr[data-tone="dark"].is-s .a-logo .lw{opacity:1}
+.ahdr[data-tone="dark"].is-s .acta{background:var(--a-white);color:var(--a-ink);border-color:rgba(11,12,13,.12);box-shadow:0 12px 32px -14px rgba(11,12,13,.35)}
+@media (prefers-reduced-motion:reduce){.ahdr .hb-pill,.ahdr .acta,.anav a,.ahdr .a-logo img{transition:none}}
 @media (max-width:760px){
-  .ahdr .a-wrap{display:flex;gap:12px;min-height:68px}
+  html{scroll-padding-top:88px}
+  .ahdr .hb-row{height:80px;margin:0 -14px}
+  .ahdr .hb-pill{height:56px;border-radius:12px;gap:20px;padding:0 18px 0 14px;flex:1;justify-content:space-between;margin-right:10px}
+  .ahdr .a-logo{height:32px;width:68px}
   .ahdr .a-logo img{height:32px}
-  .anav{display:none}
-  .amenu{display:block;margin-left:auto}
+  .ahdr nav{display:none}
+  .amenu{display:block}
+  .acta{height:40px;padding:0 14px;margin-right:14px}
+  .ahdr.is-s .acta{height:56px;padding:0 18px;border-radius:12px}
 }
 
 /* ---------- Footer ---------- */
