@@ -26,9 +26,28 @@ const pill = 'AI-directed mockup';
 // 3 Dec (Freeman): the facts live only in the left rail, not in the hero.
 const bh = cs.brandHero;
 const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.accent.length).trim() : cs.title;
+// Case hero (DCTASK-75, Freeman's 3 Dec picks: Mountain Mind Project v2b 'split', Asymbol v2a 'photo'). One italic
+// accent word in the h1, no facts in the hero (they stay in the rail, as PR #40), no All work / Next row under it.
+const ch = cs.caseHero;
+const chLead = ch && cs.title.endsWith(ch.accent) ? cs.title.slice(0, -ch.accent.length).trim() : cs.title;
 ---
 <A title={`${cs.title} · Work · Dunn Creative`} description={cs.summary} legacy>
-  {bh ? (
+  {ch ? (
+    <section class="ch-s"><div class="wrap">
+      <div class:list={['ch', `ch--${ch.variant}`]} style={`--bg:${ch.bg}`}>
+        {ch.variant === 'photo' && <img class="ch-img" src={ch.image.src} alt={ch.image.alt} width={ch.image.w} height={ch.image.h} decoding="async" />}
+        <div class="ch-in">
+          <div class="ch-txt">
+            <p class="ch-eb">Work · {cs.category}</p>
+            <h1>{chLead}{chLead && ' '}<em>{ch.accent}</em></h1>
+            <p class="ch-line">{cs.titleLine}</p>
+            <div class="ch-ctas"><a class="btn k" href={`#${cs.chapters[0].id}`}>Read the story ↓</a><a class="btn o" href={ch.ctaHref ?? TALK}>{ch.cta ?? 'Start a project'}</a></div>
+          </div>
+          {ch.variant === 'split' && <div class="ch-media"><img src={ch.image.src} alt={ch.image.alt} width={ch.image.w} height={ch.image.h} decoding="async" /></div>}
+        </div>
+      </div>
+    </div></section>
+  ) : bh ? (
     <section class="bh-s"><div class="wrap">
       <div class:list={['bh', bh.large && 'lg']} style={bh.bg ? `background:${bh.bg}` : undefined}>
         <div>
@@ -74,7 +93,7 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
           <h2>{c.title}</h2>
           {c.intro && (
             <Fragment>
-              <p class="ov-st">{c.intro.statement} <span>{c.intro.accent}</span></p>
+              <p class:list={['ov-st', c.intro.wide && 'wide']}>{c.intro.statement} <span style={c.intro.color ? `color:${c.intro.color}` : undefined}>{c.intro.accent}</span></p>
               <div class="ov">{c.intro.cols.map(([k, v]) => <div><p class="lbl">{k}</p><p>{v}</p></div>)}</div>
             </Fragment>
           )}
@@ -146,5 +165,32 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
   .bh-f{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:40px 0 0;grid-column:1/-1;border-top:1px solid #CFCAC0;padding-top:20px}
   .bh-f dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B6E72}
   .bh-f dd{margin:6px 0 0;font-size:16px;color:#212121}
+  .ov-st.wide{max-width:none}
   @media (max-width:900px){.ov{grid-template-columns:1fr;gap:20px}.bh{grid-template-columns:1fr;min-height:0}.bh-f{grid-template-columns:1fr 1fr}.bh-m{justify-content:flex-start}.bh-m img{height:200px}.bh-m.lg img{height:min(520px,44vw)}}
+
+  /* Case hero (DCTASK-75), ported from Freeman's 3 Dec scratch (explore/case-hero, mountain-mind-b and asymbol-a). */
+  .ch-s{padding:28px 0 0}
+  .ch{position:relative;border-radius:24px;overflow:hidden;background:var(--bg);color:#212121}
+  .ch--photo{color:#fff}
+  .ch-img{position:absolute;max-width:none;object-fit:contain;left:auto;right:-2%;top:-17%;width:auto;height:120%}
+  .ch--photo::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000 34%,rgba(0,0,0,.6) 46%,rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85) 100%)}
+  .ch-in{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;min-height:620px;padding:clamp(28px,4.5vw,64px);box-sizing:border-box}
+  .ch--photo .ch-in{min-height:680px;grid-template-columns:1fr;align-content:end;padding-bottom:clamp(36px,5vw,72px)}
+  .ch--photo .ch-txt{max-width:640px}
+  .ch-eb{margin:0;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#6B6E72}
+  .ch--photo .ch-eb{color:rgba(255,255,255,.78)}
+  .ch h1{color:inherit!important;font-size:clamp(56px,8vw,124px);font-weight:400;letter-spacing:-.045em;line-height:.94;margin:20px 0 0;max-width:12ch}
+  .ch--photo h1{max-width:none}
+  .ch h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .ch-line{margin:26px 0 0;font-size:21px;line-height:1.5;max-width:34ch;color:#3A3C3E}
+  .ch--photo .ch-line{color:rgba(255,255,255,.88)}
+  .ch-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+  .ch-ctas .btn{font-weight:500;border-radius:12px}
+  .ch-ctas .btn.k{background:#0B0C0D;border-color:#0B0C0D;color:#fff}
+  .ch-ctas .btn.o{background:transparent;border-color:#0B0C0D;color:#0B0C0D}
+  .ch--photo .ch-ctas .btn.k{background:#fff;border-color:#fff;color:#0B0C0D}
+  .ch--photo .ch-ctas .btn.o{border-color:rgba(255,255,255,.85);color:#fff}
+  .ch-media{display:flex;justify-content:center;align-items:center}
+  .ch-media img{width:100%;height:auto;max-height:520px;object-fit:cover;border-radius:16px;aspect-ratio:4/3}
+  @media (max-width:900px){.ch-in{grid-template-columns:1fr}.ch-img{max-width:100%;width:100%;height:60%;top:-12%}.ch--photo::after{background:linear-gradient(180deg,rgba(0,0,0,0) 30%,#000 62%)}}
 </style>

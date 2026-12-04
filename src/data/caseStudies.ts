@@ -15,7 +15,13 @@
 
 export interface CsImage { src: string; alt: string; w: number; h: number; caption?: string; ai?: boolean }
 /** Condensed overview (Freeman, 30 Nov): an italic statement with one accent phrase, then three short columns. */
-export interface CsIntro { statement: string; accent: string; cols: [string, string][] }
+export interface CsIntro {
+  statement: string; accent: string; cols: [string, string][];
+  /** Accent phrase colour (DCTASK-75, Freeman 3 Dec). Default #A87A4F (Ironwood v8's bronze). */
+  color?: string;
+  /** No width cap on the statement, so it sits on one or two lines (Mountain Mind, Asymbol; Freeman 3 Dec). */
+  wide?: boolean;
+}
 /** caption: one caption for the whole chapter, shown under its images (Ironwood cards and letterhead, 30 Nov). */
 export interface CsChapter { id: string; title: string; text?: string; intro?: CsIntro; note?: string; images?: CsImage[][]; caption?: string; held?: string; tags?: string[] }
 /** Brand-book hero (Freeman, 30 Nov, case study v7): a light panel with the title, line, the client's monogram
@@ -26,6 +32,17 @@ export interface BrandHero {
   cta?: string;
   /** Larger image with a soft drop shadow (Deeper v3's DVD box). Off by default, so Ironwood's monogram is unchanged. */
   large?: boolean;
+}
+/** Case hero (Freeman's 3 Dec picks: Mountain Mind Project v2b, Asymbol v2a; DCTASK-75): eyebrow, title with one
+ *  italic accent word, the title line and two buttons. No facts in the hero; they stay in the left rail, and there's
+ *  no All work / Next row under it.
+ *  'split': a light panel, text left and the image right in a 16px-rounded frame.
+ *  'photo': a black panel, the image anchored right (cropped at the top) under a black fade from the left. */
+export interface CaseHero {
+  variant: 'split' | 'photo';
+  accent: string; image: CsImage; bg: string;
+  /** Second button, outlined. Default 'Start a project' to the contact form (TALK). */
+  cta?: string; ctaHref?: string;
 }
 export interface CaseStudy {
   slug: string;
@@ -41,6 +58,7 @@ export interface CaseStudy {
   liveUrl?: string;
   chapters: CsChapter[];
   brandHero?: BrandHero;
+  caseHero?: CaseHero;
 }
 
 const iw = (f: string, w: number, h: number, alt: string, caption?: string, ai = false): CsImage => ({ src: `/work/ironwood-homes/${f}`, w, h, alt, caption, ai });
@@ -119,9 +137,17 @@ export const caseStudies: CaseStudy[] = [
     card: as('asymbol-x-union-thumb.webp', 1600, 1010, 'Asymbol × Union 2014/15 limited-edition binding, designed by Bryan Iguchi'),
     hero: as('bi_asymbolxunion_teaser_social.webp', 1000, 1000, 'Teaser image for the Asymbol × Union limited-edition binding, designed by Bryan Iguchi'),
     heroFit: 'contain',
+    // Case hero v2a (Freeman, 3 Dec). The image is cropped at the top to hide its own headline.
+    caseHero: { variant: 'photo', accent: 'Asymbol', image: as('union-now-available.webp', 1000, 1000, 'Asymbol × Union limited-edition binding, designed by Bryan Iguchi: “Now available”'), bg: '#000' },
     facts: [['Client', 'Asymbol'], ['Location', 'Jackson Hole, Wyoming'], ['Services', 'Campaign design, email marketing, social media, magazine ads, marketing collateral, t-shirt graphics']],
     chapters: [
-      { id: 'project', title: 'The project', text: 'Asymbol is an online store and art gallery in Jackson Hole, Wyoming, built around the art and artists of snowboarding. We worked as its marketing design partner, making the magazine ads, social imagery, email newsletters and t-shirt graphics that carried the gallery\'s look from print to inbox. The biggest piece was the launch of the Asymbol × Union "Undefeated Spirit" binding collaboration with pro snowboarder and artist Bryan Iguchi. We built the tease and launch imagery, the social posts, a Facebook profile takeover and the email campaigns, so the release read as one story on every channel.' },
+      // Draft for Freeman (DCTASK-75): the intro statement and three columns are condensed from case study copy v03
+      // (the paragraph that was here). Text as in his 3 Dec scratch (asIntro). No quotes, results or numbers.
+      { id: 'project', title: 'The project', intro: { statement: 'A binding launch that read as', accent: 'one story on every channel.', color: '#2E9BE0', wide: true, cols: [
+        ['The client', 'An online store and art gallery in Jackson Hole, Wyoming, built around the art and artists of snowboarding.'],
+        ['Our role', "Marketing design partner: magazine ads, social imagery, email newsletters and t-shirt graphics that carried the gallery's look from print to inbox."],
+        ['The launch', 'The Asymbol × Union "Undefeated Spirit" binding with Bryan Iguchi: tease and launch imagery, social posts, a Facebook takeover and the email campaigns.'],
+      ] } },
       { id: 'launch', title: 'The Union launch', images: [
         [as('bi_asymbolxunion_teaser_social.webp', 1000, 1000, 'Teaser image for the Asymbol × Union limited-edition binding, designed by Bryan Iguchi', 'Tease.'), as('union-teaser-2.webp', 1000, 1000, 'Second teaser: the binding highback in blue light, with Bryan Iguchi’s signature and “Launching soon”', 'Second tease.')],
         [as('bi_asymbolxunion_teaser3_social12.webp', 1000, 1000, 'Social post announcing the launch day of the Asymbol × Union binding', 'Launch day.'), as('union-now-available.webp', 1000, 1000, 'Launch image: a rider adjusting the binding in the snow above a pair of the blue bindings, “Now available”', 'Now available.')],
@@ -148,9 +174,17 @@ export const caseStudies: CaseStudy[] = [
     card: mm('mountain-mind-project-web-thumb.webp', 1600, 924, 'Mountain Mind Project home page on a laptop, in front of mountains and pines'),
     hero: mm('site-laptop-home.webp', 2400, 1385, 'Mountain Mind Project home page on a laptop, over a mountain landscape'),
     liveUrl: 'https://mountainmindproject.com/',
+    // Case hero v2b (Freeman, 3 Dec).
+    caseHero: { variant: 'split', accent: 'Project', image: mm('site-devices.webp', 2400, 1319, 'Two Mountain Mind Project pages on tablets, over a misty forest'), bg: '#E6EAED', cta: 'Start a Web Sprint', ctaHref: '/contact/?sprint=web#form' },
     facts: [['Client', 'Mountain Mind Project'], ['Location', 'Jackson Hole, Wyoming'], ['Services', 'Web design, website development, photography, digital marketing consulting (website and marketing plan)']],
     chapters: [
-      { id: 'project', title: 'The project', text: "Mountain Mind Project is founder Sasha Dingle's mindfulness practice in Jackson Hole, Wyoming, offering evidence-based courses, retreats and one-to-one coaching for athletes, professionals, first responders, teens and anyone looking for resilience and peak performance. The website was the professional launch of the business, and its job was to show the depth of her programs and turn visitors into students. We designed and built mountainmindproject.com with a modern layout, a fresh palette, strong typography and clear paths into courses, retreats and coaching. We shot most of the photography ourselves, from Teton peaks to a portrait session with Sasha and a live meditation class, so the site shows the real practice rather than stock. We also wrote a website and marketing plan, covering SEO, a monthly newsletter, an Instagram and Facebook strategy and a launch playbook for each new course." },
+      // Draft for Freeman (DCTASK-75): the intro statement and three columns are condensed from case study copy v03
+      // (the paragraph that was here). Text as in his 3 Dec scratch (mmIntro). No quotes, results or numbers.
+      { id: 'project', title: 'The project', intro: { statement: 'A website, photography and a plan,', accent: 'built to turn visitors into students.', color: '#D9542C', wide: true, cols: [
+        ['The brief', "The site was the professional launch of Sasha Dingle's practice. Its job: show the depth of her programs and turn visitors into students."],
+        ['The build', 'We designed and built mountainmindproject.com with a modern layout, a fresh palette, strong typography and clear paths into courses, retreats and coaching.'],
+        ['Photography and plan', 'We shot most of the photography ourselves, and wrote a website and marketing plan: SEO, a monthly newsletter, social, and a launch playbook for each course.'],
+      ] } },
       { id: 'site', title: 'The site', images: [
         [mm('screen-home-1440.webp', 1440, 900, 'Mountain Mind Project home page', 'Home page.')],
         [mm('screen-inner-1440.webp', 1440, 900, 'Mountain Mind Project About page', 'About page.')],
