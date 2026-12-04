@@ -1,35 +1,28 @@
 ---
-// Privacy (footer link), on the V2 layout and footer (v04 · 10 QA). NOT a policy: studio agents never draft
-// legal text (held: privacy-copy). The live site (CONTEXT=production) shows one neutral holding line;
-// Deploy Previews keep the section titles with lorem ipsum so the shape can be reviewed.
-import V2 from '../layouts/V2.astro';
-import Held from '../components/Held.astro';
-import { LOREM } from '../lib/lorem';
-import { SHOW_HELD } from '../lib/held';
-import { EMAIL, TALK } from '../lib/site';
-const sections = ['What we collect', 'How we use it', 'Who we share it with', 'Cookies and analytics', 'How long we keep it', 'Your choices', 'Contact'];
+// Privacy (v06 · 7, DCTASK-74): Freeman's approved copy (3 Dec), word for word, on the Direction A template.
+// Copy: src/data/policy.ts. "Last updated" comes from PRIVACY_UPDATED (src/lib/site.ts), which stays "[launch date]"
+// until Freeman fills it on launch day. Guard: a production build (CONTEXT=production) fails while it still has a
+// bracket, so the placeholder can't reach the live site. Local checks only: ALLOW_PRIVACY_PLACEHOLDER=1 skips the
+// guard, and never on Netlify (NETLIFY=true).
+import A from '../layouts/A.astro';
+import AHero from '../components/a/AHero.astro';
+import PolicyRows from '../components/a/PolicyRows.astro';
+import CtaPanel from '../components/a/CtaPanel.astro';
+import { privacy as p, policyCta } from '../data/policy';
+import { PRIVACY_UPDATED } from '../lib/site';
+
+const production = process.env.CONTEXT === 'production';
+const skipGuard = process.env.ALLOW_PRIVACY_PLACEHOLDER === '1' && process.env.NETLIFY !== 'true';
+if (production && PRIVACY_UPDATED.includes('[') && !skipGuard) {
+  throw new Error(
+    `Privacy page: PRIVACY_UPDATED in src/lib/site.ts is still "${PRIVACY_UPDATED}". Set the launch date (e.g. "12 December 2026") before a production build.`,
+  );
+}
 ---
-<V2 title="Privacy · Dunn Creative" description="Dunn Creative privacy.">
-  <section class="lhero"><div class="wrap">
-    <p class="lbl">Privacy</p>
-    <h1>Privacy</h1>
-    <div class="lh2">
-      {SHOW_HELD
-        ? <p class="stand">Placeholder only. This page is not a privacy policy yet. <Held id="privacy-copy" /></p>
-        : <p class="stand">Our privacy policy is being finalized. Ask us anything on the <a href={TALK}>contact page</a>.</p>}
-      <div class="ctas"><a class="tlink" href={`mailto:${EMAIL}`}>{EMAIL}</a></div>
-    </div>
-  </div></section>
-  {SHOW_HELD && (
-    <section class="band grey"><div class="wrap"><div class="read">
-      {sections.map((t, i) => (
-        <>
-          <h2>{t}</h2>
-          {t === 'Contact'
-            ? <p>Questions about this policy: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-            : <><p>{LOREM[i % 3]}</p><p>{LOREM[(i + 1) % 3]}</p></>}
-        </>
-      ))}
-    </div></div></section>
-  )}
-</V2>
+<A title="Privacy · Dunn Creative" description="This page explains what dunncreative.com collects, why, and what you can ask us to do with it.">
+  <AHero hero={{ eyebrow: p.eyebrow, title: p.title, line: p.intro, height: 440, small: true, wideLine: true }} />
+  <section class="a-wrap a-sec is-tight" aria-label={p.eyebrow}>
+    <PolicyRows sections={p.sections} />
+  </section>
+  <CtaPanel cta={policyCta} />
+</A>

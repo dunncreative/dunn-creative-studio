@@ -31,4 +31,6 @@ Fixed price, quoted on one call.
 ## Studio
 
 - [About](https://dunncreative.com/about/)
+- [How we use AI](https://dunncreative.com/how-we-use-ai/)
+- [Privacy](https://dunncreative.com/privacy/)
 - [Lab](https://dunncreative.com/lab/)

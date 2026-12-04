@@ -2,7 +2,7 @@
 // Global footer: a Grey 50 band with the Black logo (Moodboard v02.2 band rhythm), tagline,
 // the main site links, the Explore lead pages and a bottom row.
 import Held from './Held.astro';
-import { FOOTER_NAV, EMAIL, PLACE } from '../lib/site';
+import { FOOTER_NAV, EMAIL, PLACE, AI_PAGE } from '../lib/site';
 const site: { label: string; href?: string }[] = FOOTER_NAV;
 const explore = [
   { label: 'A · Get started', href: '/explore/dunn-creative-lead-a-get-started.html' },
@@ -39,7 +39,7 @@ const live = process.env.CONTEXT === 'production';
         <div>
           <p class="head">Studio</p>
           <ul>
-            <li><a href="/ai-statement/">AI statement</a></li>
+            <li><a href={AI_PAGE.href}>{AI_PAGE.label}</a></li>
             <li><a href="/privacy/">Privacy</a></li>
             {!live && <li><a href="/held/">Open items (preview)</a></li>}
             {!live && <li class="social">Instagram · LinkedIn · Behance <Held id="social-handles" /></li>}

@@ -1,0 +1,40 @@
+---
+// Long-form policy sections (How we use AI, Privacy; v06 · 7): one row per section, the title on the left and the
+// text on the right, hairline rules between rows. Stacks on phones. The studio email becomes a mailto link.
+import type { PolicySection } from '../../data/policy';
+import { rich } from '../../lib/rich';
+import { EMAIL } from '../../lib/site';
+interface Props { sections: PolicySection[] }
+const { sections } = Astro.props;
+const txt = (s: string) => rich(s).replaceAll(EMAIL, `<a href="mailto:${EMAIL}">${EMAIL}</a>`);
+---
+<div class="a-policy">
+  {sections.map((s) => (
+    <section class="a-policy__row">
+      <h2 class="a-d a-policy__title">{s.title}</h2>
+      <div class="a-policy__body">
+        {s.paras?.map((p) => <p set:html={txt(p)} />)}
+        {s.list && <ul>{s.list.map(([lead, rest]) => <li><b>{lead}</b> <span set:html={txt(rest)} /></li>)}</ul>}
+        {s.link && <p><a class="a-link" href={s.link.href}>{s.link.label}</a></p>}
+      </div>
+    </section>
+  ))}
+</div>
+
+<style>
+  .a-policy{border-bottom:1px solid var(--a-line)}
+  .a-policy__row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px 48px;padding:36px 0;border-top:1px solid var(--a-line)}
+  .a-policy__title{font-size:clamp(24px,2.2vw,30px);line-height:1.15}
+  .a-policy__body{max-width:62ch}
+  .a-policy__body p,.a-policy__body li{margin:0;font-size:18px;line-height:1.6;color:#3d4043}
+  .a-policy__body p+p,.a-policy__body p+ul,.a-policy__body ul+p{margin-top:16px}
+  .a-policy__body ul{margin:0;padding-left:1.1em;display:grid;gap:12px}
+  .a-policy__body b{font-weight:500;color:var(--a-ink)}
+  .a-policy__body a:not(.a-link){color:var(--a-ink);text-decoration:underline;text-underline-offset:3px}
+  .a-policy__body a:not(.a-link):hover{color:var(--a-teal-deep)}
+  .a-policy__body .a-link{font-size:17px}
+  @media (max-width:760px){
+    .a-policy__row{grid-template-columns:1fr;padding:28px 0}
+    .a-policy__body p,.a-policy__body li{font-size:17px}
+  }
+</style>

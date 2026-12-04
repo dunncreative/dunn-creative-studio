@@ -1,0 +1,17 @@
+---
+// How we use AI (v06 · 7, DCTASK-74): Freeman's approved copy (3 Dec), word for word, on the Direction A template.
+// Replaces the 24 Nov AI G page (/ai/) and the placeholder AI statement (/ai-statement/); both 301 here (netlify.toml).
+// Copy: src/data/policy.ts. Type-only hero, no imagery.
+import A from '../layouts/A.astro';
+import AHero from '../components/a/AHero.astro';
+import PolicyRows from '../components/a/PolicyRows.astro';
+import CtaPanel from '../components/a/CtaPanel.astro';
+import { howWeUseAi as p, policyCta } from '../data/policy';
+---
+<A title="How we use AI · Dunn Creative" description={p.intro}>
+  <AHero hero={{ eyebrow: p.eyebrow, title: p.title, line: p.intro, height: 440, small: true, wideLine: true }} />
+  <section class="a-wrap a-sec is-tight" aria-label={p.eyebrow}>
+    <PolicyRows sections={p.sections} />
+  </section>
+  <CtaPanel cta={policyCta} />
+</A>

@@ -5,6 +5,13 @@
 export const EMAIL = 'chris@dunncreative.com';
 export const PLACE = 'Jackson, WY';
 
+/** Privacy "Last updated" date (v06 · 7). Freeman fills it on launch day. While it still contains "[", the
+ *  production build (CONTEXT=production) fails on purpose (src/pages/privacy.astro), so no bracket reaches the live site. */
+export const PRIVACY_UPDATED = '[launch date]';
+
+/** Footer link to the AI page (v06 · 7: label "How we use AI"). /ai/ and /ai-statement/ 301 here (netlify.toml). */
+export const AI_PAGE = { label: 'How we use AI', href: '/how-we-use-ai/' };
+
 /** Main CTA, "Let's talk". */
 export const TALK = '/contact/';
 /** Audit and lead path (decided 18 Nov). The free-audit links go to the form with the Audit preselected
