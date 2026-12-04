@@ -1,0 +1,105 @@
+---
+// Sprint detail page on the Brand Sprint template (src/pages/sprints/brand-sprint.astro), section for section:
+// type-only hero with fact strip, three part cards, the menu well, the day strip and plan, one real case study,
+// fit, everything-is-yours panel with add-ons, FAQ, other sprints, closing CTA. Data: src/data/sprintPages.ts.
+import A from '../../layouts/A.astro';
+import AHero from './AHero.astro';
+import ASection from './ASection.astro';
+import FactStrip from './FactStrip.astro';
+import Steps from './Steps.astro';
+import FeatureWork from './FeatureWork.astro';
+import SprintCards from './SprintCards.astro';
+import Faq from './Faq.astro';
+import CtaPanel from './CtaPanel.astro';
+import { sprints } from '../../data/sprints';
+import { area } from '../../data/areas';
+import type { SprintPage } from '../../data/sprintPages';
+import { rich, nn } from '../../lib/rich';
+interface Props { page: SprintPage }
+const { page: b } = Astro.props;
+const others = b.others.slugs.map((s) => {
+  const i = sprints.findIndex((x) => x.slug === s);
+  return { s: sprints[i], n: nn(i + 1), line: b.others.lines?.[s] };
+});
+const feature = b.featureArea ? { ...area(b.featureArea).page!.feature!, eyebrow: 'Selected work' } : undefined;
+---
+<A title={b.title} description={b.description}>
+  <AHero hero={b.hero}>
+    <FactStrip facts={b.facts} style="margin-top:28px" />
+    <p style="margin-top:20px"><a class="a-quiet" href="/sprints/">← All sprints</a></p>
+  </AHero>
+
+  <ASection id="included" eyebrow={b.parts.eyebrow} title={b.parts.title} side={b.parts.side}>
+    <ul class={`a-cards is-narrow${b.parts.cards.length === 4 ? ' is-four' : ''}`}>
+      {b.parts.cards.map((c) => (
+        <li class={`a-card${c.dark ? ' is-dk' : ''}`}>
+          <h3 class="a-d a-card__name" style="margin-top:0">{c.name}</h3>
+          <p class="a-card__intro">{c.intro}</p>
+          <ol class="a-card__list">{c.items.map((it, i) => <li><span>{nn(i + 1)}</span>{it}</li>)}</ol>
+        </li>
+      ))}
+    </ul>
+  </ASection>
+
+  {b.menu && (
+    <section class="a-wrap a-sec is-tight">
+      <div class="a-well">
+        <div class="a-shead">
+          <div><p class="a-eyebrow">{b.menu.eyebrow}</p><h2 class="a-d a-h2" style="margin-top:16px" set:html={rich(b.menu.title)} /></div>
+          <div class="a-shead__side"><p class="a-body">{b.menu.side}</p></div>
+        </div>
+        <ul class="a-menu">{b.menu.items.map(([n, d]) => <li><b>{n}</b><span set:html={rich(d)} /></li>)}</ul>
+      </div>
+    </section>
+  )}
+
+  <ASection eyebrow={b.runs.eyebrow} title={b.runs.title} side={b.runs.side}>
+    {b.runs.length > 0 && (
+      <Fragment>
+        <ol class="a-days" aria-label={`Working days 1 to ${b.runs.length}; decision days marked`}>
+          {Array.from({ length: b.runs.length }, (_, i) => i + 1).map((d) => <li class={b.runs.decisionDays.includes(d) ? 'is-on' : undefined}>{d}</li>)}
+        </ol>
+        <p class="a-cap" style="margin:12px 0 40px">{b.runs.cap}</p>
+      </Fragment>
+    )}
+    <Steps steps={b.runs.days} tone="light" />
+  </ASection>
+
+  {feature && <FeatureWork feature={feature} />}
+
+  <ASection eyebrow={b.fit.eyebrow} title={b.fit.title} side={b.fit.side}>
+    <div class="a-fit">
+      <div class="a-card a-fitcard"><p class="a-eyebrow">A good fit if</p><ul>{b.fit.good.map((t) => <li><span aria-hidden="true">✓</span>{t}</li>)}</ul></div>
+      <div class="a-card is-dk a-fitcard"><p class="a-eyebrow">Not a fit if</p><ul>{b.fit.not.map((t) => <li><span aria-hidden="true">—</span>{t}</li>)}</ul></div>
+    </div>
+  </ASection>
+
+  <section class="a-wrap a-sec is-tight">
+    <div class="a-panel">
+      <div class="a-panel__head"><div><p class="a-eyebrow">{b.yours.eyebrow}</p><h2 class="a-d a-h2 is-md" set:html={rich(b.yours.title)} /></div></div>
+      <Steps steps={b.yours.steps} />
+      {b.yours.addons.length > 0 && <div style="margin-top:48px">
+        <p class="a-eyebrow">{b.yours.addonsTitle}</p>
+        <ul class="a-caps" style="margin-top:14px">{b.yours.addons.map((t) => <li set:html={rich(t)} />)}</ul>
+        <p class="a-panel__note" set:html={rich(b.yours.addonsNote)} />
+      </div>}
+    </div>
+  </section>
+
+  <ASection eyebrow="Questions" title="Good *questions.*">
+    <Faq items={b.faq} />
+  </ASection>
+
+  <ASection eyebrow={b.others.eyebrow} title={b.others.title} side={b.others.side} space="tight">
+    <SprintCards items={others} />
+  </ASection>
+
+  <CtaPanel cta={b.cta} />
+</A>
+
+<style>
+  /* Four part cards sit in one row on desktop (Pitch Deck Sprint), two on tablets, one on phones. */
+  .a-cards.is-four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:1100px){.a-cards.is-four{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.a-cards.is-four{grid-template-columns:1fr}}
+</style>

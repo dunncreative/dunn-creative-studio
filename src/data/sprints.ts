@@ -87,7 +87,7 @@ export const sprintsCta: Cta = {
 };
 
 // ---------- Brand Sprint ----------
-const startBrand: Btn = { label: 'Start a sprint', href: startHref('brand'), style: 'teal' };
+const startBrand: Btn = { label: 'Start a sprint', href: `${startHref('brand')}#form`, style: 'teal' };
 
 export const brandSprint = {
   hero: {
@@ -181,7 +181,7 @@ export const brandSprint = {
 // ---------- AI Workflow Sprint ----------
 // v06 §4 "AI Workflow Sprint: spec (Locked)" and the Appendix, converted from the AI for Teams area page
 // (src/data/areas.ts, ai-for-teams). Everything marked v06 below is verbatim from the brief.
-const startAi: Btn = { label: 'Start a sprint', href: startHref('ai'), style: 'teal' };
+const startAi: Btn = { label: 'Start a sprint', href: `${startHref('ai')}#form`, style: 'teal' };
 
 /** Locked (v06 §4). */
 export const AI_DATA_LINE = 'Where a tool allows it, we set it up so your files aren’t used to train models, and we tell you which settings we used. Client imagery uses commercially safe models.';
@@ -302,3 +302,18 @@ export const aiSprint = {
     ctas: [startAi, auditBtn('dark-o')],
   } as Cta,
 };
+
+// ---------- Detail pages (Freeman, 3 Dec: a page for every sprint) ----------
+// Kept at the end of the file so the card rows above stay as v06 wrote them. Each card links to its detail page;
+// each detail page's Start buttons pass the sprint to the contact form.
+const DETAIL: Record<string, string> = {
+  audit: '/sprints/audit/',
+  'web-sprint': '/sprints/web-sprint/',
+  'pitch-deck-sprint': '/sprints/pitch-deck-sprint/',
+  'film-campaign-sprint': '/sprints/film-campaign-sprint/',
+  'creative-retainer': '/sprints/creative-retainer/',
+};
+for (const s of sprints) {
+  const d = DETAIL[s.slug];
+  if (d) { s.href = d; s.cta = `See the ${s.name} →`; }
+}
