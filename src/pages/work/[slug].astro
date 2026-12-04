@@ -21,6 +21,7 @@ const ratio = (im: CsImage) => `aspect-ratio:${im.w}/${im.h}`;
 const heroDark = cs.heroFit === 'contain';
 const pill = 'AI-directed mockup';
 // Brand-book hero (case study v7, Freeman 30 Nov): used when the case study sets brandHero (Ironwood and Deeper).
+// 3 Dec (Freeman): the facts live only in the left rail, not in the hero.
 const bh = cs.brandHero;
 const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.accent.length).trim() : cs.title;
 ---
@@ -35,7 +36,6 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
           <div class="bh-ctas"><a class="btn k" href={`#${cs.chapters[0].id}`}>Read the story ↓</a><a class="btn ghost" href={TALK}>{bh.cta ?? 'Start a project'}</a></div>
         </div>
         <div class:list={['bh-m', bh.large && 'lg']}><img src={bh.monogram.src} alt={bh.monogram.alt} width={bh.monogram.w} height={bh.monogram.h} decoding="async" /></div>
-        <dl class="bh-f">{cs.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div>
     </div></section>
   ) : (

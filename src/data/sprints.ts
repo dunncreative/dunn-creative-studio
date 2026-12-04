@@ -36,7 +36,7 @@ export interface Sprint {
 type HeroIn = Omit<Hero, 'image'> & { image?: HeroImage };
 
 export const sprints: Sprint[] = [
-  { slug: 'audit', key: 'audit', name: 'Audit', term: 'Within a week', line: 'Start here if you’re not sure. A senior review of your brand, site and search, with a fix list.', price: FREE_AUDIT_LINE, href: startHref('audit'), cta: 'Start with Audit →' },
+  { slug: 'audit', key: 'audit', name: 'Audit', term: 'Within a week', line: 'Start here if you’re not sure. A senior review of your brand, site and search, with a fix list.', price: FREE_AUDIT_LINE, href: `${startHref('audit')}#form`, cta: 'Start with Audit →' },
   { slug: 'brand-sprint', key: 'brand', name: 'Brand Sprint', term: '2 weeks', line: 'Two directions on day 3, a finished identity on day 10.', price: PRICE_LINE, href: BRAND_SPRINT, cta: 'See the Brand Sprint →' },
   { slug: 'web-sprint', key: 'web', name: 'Web Sprint', term: '2–4 weeks', line: 'A landing page in two weeks or up to five pages in four, live on your domain.', price: PRICE_LINE, href: startHref('web'), cta: 'Start with Web Sprint →' },
   { slug: 'pitch-deck-sprint', key: 'deck', name: 'Pitch Deck Sprint', term: '1 week', line: 'A clear, senior pitch deck built for the conversation you’re having next.', price: PRICE_LINE, href: startHref('deck'), cta: 'Start with Pitch Deck Sprint →' },
@@ -53,13 +53,13 @@ export const brandSprintDays: Step[] = [
   { k: 'Day 10', t: 'Handover', p: 'Guidelines and every file, in your name.' },
 ];
 
+// '30 days of fixes' is an AI Workflow Sprint term only (v06 §4; Freeman, Decision #69 = B, 3 Dec). Ownership holds for every sprint.
 export const owned: Step[] = [
   { k: '', t: 'In your name', p: 'Domain, repo, hosting and source files are yours from day one.' },
   { k: '', t: 'Recorded walkthrough', p: 'Every handover comes with a video of how to run it.' },
-  { k: '', t: '30 days of fixes', p: 'Anything that doesn’t work as agreed is fixed free.' },
 ];
 
-const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', href: startHref('audit'), style });
+const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', href: `${startHref('audit')}#form`, style });
 
 export const sprintsHero: HeroIn = {
   eyebrow: 'Sprints',
@@ -150,7 +150,6 @@ export const brandSprint = {
     steps: [
       { k: '', t: 'In your name', p: 'Final files, source files and rights to the finished identity are yours at handover.' },
       { k: '', t: 'Recorded walkthrough', p: 'Every handover comes with a video of how to use it.' },
-      { k: '', t: '30 days of fixes', p: 'Anything that doesn’t work as agreed is fixed free.' },
     ] as Step[],
     addonsTitle: 'Add-ons, agreed before kickoff',
     addons: ['Strategy and positioning day', 'Naming', 'Motion logo', 'Full pitch deck', 'Extra application', 'Photography direction'],

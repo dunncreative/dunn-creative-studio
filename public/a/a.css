@@ -53,7 +53,10 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
 /* ---------- Type ---------- */
 .a-d{font-family:var(--a-font);font-weight:300;font-optical-sizing:auto;font-variation-settings:'opsz' 32;letter-spacing:-.035em;margin:0;color:inherit}
-.a-d em,.a-it{font-family:var(--a-serif);font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:-.01em}
+/* One Instrument Serif italic accent per page, in the hero only (v06 §2; Freeman, Decision #68 = B, 3 Dec).
+   A *word* in any other headline renders in the headline face. */
+.a-d em{font-family:inherit;font-style:normal;font-weight:inherit;font-variation-settings:inherit;letter-spacing:inherit}
+h1.a-d em,.a-it{font-family:var(--a-serif);font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:-.01em}
 .a-h1{font-size:clamp(46px,6.9vw,100px);line-height:.98}
 .a-h2{font-size:clamp(40px,4.6vw,64px);line-height:1.02}
 .a-h2.is-md{font-size:clamp(36px,4vw,56px);line-height:1.04}
@@ -421,7 +424,7 @@ select.a-field{appearance:none;background-image:linear-gradient(45deg,transparen
 /* Case studies keep their live body (Decision B, Freeman 27 Nov): only the headings switch to type option 1,
    Inter Display Light (Inter at the display optical size, weight 300). Sizes, spacing and order stay as live. */
 .a-legacy :is(.lhero h1,.chap h2,.featw h2){font-family:var(--a-font);font-weight:300;font-optical-sizing:auto;font-variation-settings:'opsz' 32;letter-spacing:-.035em}
-.a-legacy :is(.lhero h1,.chap h2,.featw h2) em{font-family:var(--a-serif);font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:-.01em;color:inherit}
+.a-legacy .lhero h1 em{font-family:var(--a-serif);font-style:italic;font-weight:400;font-variation-settings:normal;letter-spacing:-.01em;color:inherit}
 
 /* About v3 (v04 · 18, Freeman's 27 Nov pick about-v3.html). */
 .a-about-cards .a-card{min-height:260px;gap:14px}
