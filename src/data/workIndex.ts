@@ -3,7 +3,8 @@
 // and GU Energy, which use their existing images and have no case study pages. The "More work" strip is retired.
 // Card lines are the live Work page lines.
 import type { Btn, Cta, Hero, HeroImage, Step, WorkItem } from '../lib/a';
-import { AUDIT_FREE, TALK } from '../lib/site';
+import { AUDIT_FREE, FREE_AUDIT_LINE, TALK } from '../lib/site';
+import { CLOSING_CTA } from './sprints';
 
 export interface WorkEntry extends WorkItem { homeLabel?: string }
 
@@ -60,15 +61,15 @@ export const workFilters = ['brand-identity', 'web-digital', 'content-campaigns'
 export const workCta: { cta: Cta; image: HeroImage; steps: Step[] } = {
   cta: {
     eyebrow: 'Next project',
-    title: 'Let’s make the brand match the *work.*',
+    title: CLOSING_CTA,
     lead: 'Brand, web, film and AI under one creative director. Tell us what you’re building, and we’ll come back with a plan.',
     ctas: [{ label: 'Start a project', href: TALK, style: 'teal' } as Btn, { label: 'Get a free audit', href: AUDIT_FREE, style: 'light-o' } as Btn],
   },
   // As on the artboard: Freeman's galaxy image, framed differently from the Sprints hero (center 30% vs 95%).
   image: { src: '/images/sprints-hero-galaxy.webp', w: 1152, h: 768, pos: 'center 30%' },
   steps: [
-    { k: '01', t: 'Free audit', p: 'An honest look at your brand and site: what’s working and what isn’t.' },
-    { k: '02', t: 'Sprint', p: 'Fixed scope, fixed date, senior work. Brand, web or a launch film.' },
+    { k: '01', t: 'Free audit', p: FREE_AUDIT_LINE },
+    { k: '02', t: 'Sprint', p: 'Fixed scope, fixed date, senior work. Brand, web, film or AI workflow.' },
     { k: '03', t: 'Retainer', p: 'The same team, month to month, once the foundation is in.' },
   ],
 };
