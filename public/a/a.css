@@ -123,9 +123,14 @@ html{scroll-padding-top:104px}
 .amenu .a-menu-panel a[aria-current]{color:var(--a-teal-deep)}
 /* Fade from the top state to the pills (the listener adds .is-s past 40px). */
 .ahdr .hb-pill,.ahdr .acta,.anav a,.ahdr .a-logo img{transition:background-color .3s ease,border-color .3s ease,box-shadow .3s ease,color .3s ease,opacity .3s ease,height .3s ease,padding .3s ease,margin .3s ease,border-radius .3s ease,backdrop-filter .3s ease}
-.ahdr.is-s .hb-pill{background:rgba(255,255,255,.82);border-color:rgba(255,255,255,.6);box-shadow:0 12px 32px -14px rgba(11,12,13,.28);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
-.ahdr.is-s .acta{height:64px;padding:0 26px;background:var(--a-ink);color:var(--a-white);border-color:var(--a-ink);border-radius:14px;margin-right:0}
-.ahdr.is-s .acta:hover{background:#2A2C2E;border-color:#2A2C2E}
+.ahdr.is-s .hb-pill{background:rgba(255,255,255,.94);border-color:rgba(255,255,255,.6);box-shadow:0 12px 32px -14px rgba(11,12,13,.28);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5)}
+.ahdr.is-s .anav a{color:var(--a-ink)}
+.ahdr.is-s .anav a:hover,.ahdr.is-s .anav a[aria-current]{color:var(--a-teal-deep)}
+/* A light ring keeps the black pill's edge over dark heroes (QA #76). */
+.ahdr.is-s .acta{height:64px;padding:0 26px;background:var(--a-ink);color:var(--a-white);border-color:rgba(255,255,255,.22);border-radius:14px;margin-right:0;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 12px 32px -14px rgba(11,12,13,.45)}
+.ahdr.is-s .acta:hover{background:#2A2C2E}
+.ahdr a:focus-visible,.amenu summary:focus-visible{outline:2px solid var(--a-teal);outline-offset:3px;border-radius:6px}
+.ahdr.is-s .acta:focus-visible{outline-offset:4px;border-radius:14px}
 .ahdr[data-tone="dark"].is-s .hb-pill{background:rgba(17,18,20,.84);border-color:rgba(255,255,255,.08);box-shadow:0 12px 32px -14px rgba(0,0,0,.5)}
 .ahdr[data-tone="dark"].is-s .anav a{color:rgba(255,255,255,.72)}
 .ahdr[data-tone="dark"].is-s .anav a:hover,.ahdr[data-tone="dark"].is-s .anav a[aria-current],.ahdr[data-tone="dark"].is-s .amenu summary{color:var(--a-white)}

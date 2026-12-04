@@ -31,5 +31,8 @@ const current = (href: string) => (path === href || path.startsWith(href) ? 'pag
     function set() { tick = false; var s = window.scrollY > 40; if (s !== on) { on = s; h.classList.toggle('is-s', s); } }
     set();
     window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(set); } }, { passive: true });
+    // Escape closes the phone menu.
+    var m = h.querySelector('.amenu');
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m && m.open) { m.open = false; m.querySelector('summary').focus(); } });
   })();
 </script>
