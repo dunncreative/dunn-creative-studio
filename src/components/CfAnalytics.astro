@@ -1,0 +1,11 @@
+---
+// Cloudflare Web Analytics beacon (v06 · 7; analytics decided by Freeman 3 Dec: Cloudflare Web Analytics, cookie-free,
+// plus Google Search Console verified by DNS. No Google Analytics, no cookie banner).
+// Rendered only on the production build (Netlify CONTEXT=production) AND when CF_ANALYTICS_TOKEN is set in the Netlify
+// environment (Site configuration → Environment variables; the token comes from Freeman's Cloudflare account).
+// Off on Deploy Previews, branch deploys and local builds. No token is committed to the repo.
+const token = (process.env.CF_ANALYTICS_TOKEN ?? '').trim();
+const on = process.env.CONTEXT === 'production' && token !== '';
+const beacon = JSON.stringify({ token });
+---
+{on && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beacon}></script>}
