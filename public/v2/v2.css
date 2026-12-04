@@ -870,4 +870,7 @@ h1,h2,
 /* Mid-size display h3s (26–36px) read better a touch looser. */
 .plan h3,.vs h3,.signup h3,.wrow.r2 .wc h3{letter-spacing:-.03em!important}
 /* The accent word: an <em> already in a headline's copy renders in Instrument Serif Italic (colour as the page sets it). */
-:is(h1,h2,h3) em{font-family:'Instrument Serif',Georgia,serif;font-style:italic!important;font-weight:400!important;font-variation-settings:normal;letter-spacing:-.01em!important}
+/* One accent per page, in the hero h1 only (v06 §2; Freeman, Decision #68 = B, 3 Dec). Other headlines render the
+   word in the headline face. */
+h1 em{font-family:'Instrument Serif',Georgia,serif;font-style:italic!important;font-weight:400!important;font-variation-settings:normal;letter-spacing:-.01em!important}
+:is(h2,h3) em{font-family:inherit;font-style:normal!important;font-weight:inherit!important;font-variation-settings:inherit;letter-spacing:inherit!important}

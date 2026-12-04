@@ -3,6 +3,7 @@
 // Markup: *accent word*, [[held chip]] (src/lib/rich.ts).
 import type { Btn, Hero } from '../lib/a';
 import { TALK, AUDIT_FREE, PLACE } from '../lib/site';
+import { CLOSING_CTA } from './sprints';
 
 const A = '/images';
 
@@ -23,7 +24,7 @@ export const aboutWhat = {
   cards: [
     { name: 'The studio', line: `A brand and digital studio in ${PLACE}, working with clients local, national and remote.` },
     { name: 'The model', line: 'One senior creative director, specialists brought in by the job, and an AI studio that drafts, versions and preps.' },
-    { name: 'The work', line: 'Brand identity, web and digital, marketing creative, film and motion, AI creative and AI for teams.' },
+    { name: 'The work', line: 'Brand identity, web and digital, content and campaigns, film and motion.' },
   ],
 };
 
@@ -32,7 +33,7 @@ export const aboutLed = {
   title: 'Twenty years where the work had to *deliver.*',
   body: '20+ years in creative direction, brand, web and content, most of it in action sports, film and lifestyle, where the work has to look as good as the footage. That standard comes to every Dunn Creative project.',
   portrait: { src: `${A}/about/chris-dunn-portrait-about.webp`, alt: 'Chris Dunn, creative director', w: 900, h: 900 },
-  caption: ['Christopher Dunn', `Owner and creative director · ${PLACE}`] as [string, string],
+  caption: ['Chris Dunn', `Owner and creative director · ${PLACE}`] as [string, string],
   credits: [
     ['Teton Gravity Research', 'Senior creative roles'],
     ['Brain Farm', 'Long-running creative work'],
@@ -52,7 +53,8 @@ export const aboutLed = {
 
 export const aboutWhy = {
   eyebrow: '03 · Why Dunn Creative',
-  title: 'Deliverables are easy. Systems are *rare.*',
+  // Draft (#71): replaces the retired 'Deliverables are easy. Systems are rare.' (v06 §1), taken from the side line.
+  title: 'The system behind the *files.*',
   side: 'Plenty of studios hand over files. Dunn Creative builds the system behind them, so the brand keeps working after launch.',
   points: [
     ['A creative director on every job', 'You work with Chris from the first call to the final file. No hand-off to a junior team.'],
@@ -71,7 +73,7 @@ export const aboutSprints = {
   cards: [
     { href: '/sprints/brand-sprint/', name: 'Brand Sprint', line: 'Positioning, identity and the system to hold it.' },
     { href: '/sprints/', name: 'Web Sprint', line: 'A site or landing page, designed and built.' },
-    { href: '/sprints/', name: 'Launch Film', line: 'Film-grade work for a launch or campaign.' },
+    { href: '/sprints/', name: 'Film Campaign Sprint', line: 'Key art, trailer cutdowns and launch assets for a film or athlete project.' },
     { href: '/sprints/', name: 'AI Workflow Sprint', line: 'The pipeline we run, set up for your team.' },
   ],
   footLine: 'Not sure which one fits? Start with a free audit.',
@@ -81,7 +83,8 @@ export const aboutSprints = {
 export const aboutCta = {
   cta: {
     eyebrow: 'Let’s talk',
-    title: 'Let’s make your brand impossible to *ignore.*',
+    // Locked (v06 §1): the site-wide closing CTA; retires 'impossible to ignore'.
+    title: CLOSING_CTA,
     lead: 'Tell us where you’re headed. We’ll come back with a clear first step.',
     ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'dark-o' }] as Btn[],
   },
