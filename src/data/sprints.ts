@@ -87,7 +87,7 @@ export const sprintsCta: Cta = {
 };
 
 // ---------- Brand Sprint ----------
-const startBrand: Btn = { label: 'Start a sprint', href: startHref('brand'), style: 'teal' };
+const startBrand: Btn = { label: 'Start a sprint', href: `${startHref('brand')}#form`, style: 'teal' };
 
 export const brandSprint = {
   hero: {
@@ -181,7 +181,7 @@ export const brandSprint = {
 // ---------- AI Workflow Sprint ----------
 // v06 §4 "AI Workflow Sprint: spec (Locked)" and the Appendix, converted from the AI for Teams area page
 // (src/data/areas.ts, ai-for-teams). Everything marked v06 below is verbatim from the brief.
-const startAi: Btn = { label: 'Start a sprint', href: startHref('ai'), style: 'teal' };
+const startAi: Btn = { label: 'Start a sprint', href: `${startHref('ai')}#form`, style: 'teal' };
 
 /** Locked (v06 §4). */
 export const AI_DATA_LINE = 'Where a tool allows it, we set it up so your files aren’t used to train models, and we tell you which settings we used. Client imagery uses commercially safe models.';

@@ -1,16 +1,19 @@
-// Web Sprint and Pitch Deck Sprint detail pages (Freeman, 3 Dec chat: "build the Sprint pages for Web Sprint and
-// Pitch Deck Sprint, consistent with the live Brand Sprint"). Same template and section order as the Brand Sprint.
-// Locked from Website Master Brief v06: names, lengths and card lines (§4), the price line, the Web & Digital platform
-// line (§3), Chris Dunn directs every sprint, ownership on every sprint, '30 days of fixes' on the AI Workflow Sprint
-// only (Decision #69 = B), no booking card, type-only heroes (§2).
-// DRAFT (3 Dec, for Freeman's review): the day plans, the card lists, the fit lists, add-ons and FAQ wording below.
-// No prices, numbers, clients or results are added.
+// Sprint detail pages: Web Sprint, Pitch Deck Sprint, Audit, Film Campaign Sprint, Creative Retainer (Freeman, 3 Dec
+// chat: a page for every sprint, consistent with the live Brand Sprint). Same template and section order.
+// Locked from Website Master Brief v06: names, lengths and card lines (§4), the price line, FREE_AUDIT_LINE, the Web &
+// Digital platform line (§3), Chris Dunn directs every sprint, ownership on every sprint, no booking card, type-only
+// heroes (§2). '30 days of fixes': the AI Workflow Sprint (v06) and the Pitch Deck Sprint (Freeman, 3 Dec) only;
+// Decision #69 = B for the rest. Retainer: no turnaround or minimum term (unconfirmed, v06 §4).
+// DRAFT (3 Dec, for Freeman's review): hero headlines except the Pitch Deck's, day plans, card lists, fit lists,
+// add-ons and FAQ wording, except the lines marked as Freeman's. No prices, numbers, clients or results are added.
 import type { Btn, Cta, Hero, HeroImage, Step } from '../lib/a';
 import { CLOSING_CTA, PRICE_LINE, startHref } from './sprints';
 import { FREE_AUDIT_LINE } from '../lib/site';
 
 type HeroIn = Omit<Hero, 'image'> & { image?: HeroImage };
 const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', href: `${startHref('audit')}#form`, style });
+/** Start links land on the form itself (QA #76). */
+const go = (k: Parameters<typeof startHref>[0]) => `${startHref(k)}#form`;
 
 export const WEB_SPRINT = '/sprints/web-sprint/';
 export const DECK_SPRINT = '/sprints/pitch-deck-sprint/';
@@ -38,7 +41,7 @@ const ownedLine = (what: string): Step[] => [
 ];
 
 // ---------- Web Sprint (v06 §4 row 03; §3 Web & Digital) ----------
-const startWeb: Btn = { label: 'Start a sprint', href: startHref('web'), style: 'teal' };
+const startWeb: Btn = { label: 'Start a sprint', href: go('web'), style: 'teal' };
 export const webSprint: SprintPage = {
   title: 'Web Sprint · Sprints · Dunn Creative',
   description: 'A Web Sprint from Dunn Creative: a landing page in two weeks or up to five pages in four, live on your domain.',
@@ -134,7 +137,7 @@ export const webSprint: SprintPage = {
 // Freeman, 3 Dec (chat): hero, the four parts, the day plan (days 1, 2, 3, 5), fit, ownership with 30 days of fixes,
 // the two FAQ answers below and the "Start a Pitch Deck Sprint" buttons are his. Card details, day notes and the
 // other FAQ answers are drafts that expand on them.
-const startDeck: Btn = { label: 'Start a Pitch Deck Sprint', href: startHref('deck'), style: 'teal' };
+const startDeck: Btn = { label: 'Start a Pitch Deck Sprint', href: go('deck'), style: 'teal' };
 export const deckSprint: SprintPage = {
   title: 'Pitch Deck Sprint · Sprints · Dunn Creative',
   description: 'A Pitch Deck Sprint from Dunn Creative: a clear, senior pitch deck built for the conversation you’re having next. Finished deck and editable template in five working days.',
@@ -201,9 +204,9 @@ export const deckSprint: SprintPage = {
     eyebrow: 'Everything is yours',
     title: 'One fixed price. No *surprises.*',
     steps: [
-      { k: '', t: 'In your name', p: 'Files and template are in your name.' },
+      // Freeman's line, word for word: "Files and template in your name. 30 days of fixes."
+      { k: '', t: 'In your name', p: 'Files and template in your name. 30 days of fixes.' },
       { k: '', t: 'Recorded walkthrough', p: 'Every handover comes with a video of how to present and edit it.' },
-      { k: '', t: '30 days of fixes', p: 'Anything that doesn’t work as agreed is fixed free.' },
     ],
     addonsTitle: 'Add-ons, agreed before kickoff',
     addons: ['One-page leave-behind', 'A second version for another audience', 'Motion version for screens', 'Photography direction'],
@@ -214,7 +217,7 @@ export const deckSprint: SprintPage = {
     { q: 'Who does the work?', a: 'Chris Dunn directs. AI assists drafting; structure and design calls stay human.' },
     { q: 'Is one week really enough?', a: 'Yes, when the story and the numbers are settled. You decide on live calls, and nothing sits waiting for feedback.' },
     { q: 'Which software do you use?', a: 'Google Slides, Keynote or PowerPoint, whichever you present from.' },
-    { q: 'Do we own everything?', a: 'Yes. Files and template are in your name, with 30 days of fixes.' },
+    { q: 'Do we own everything?', a: 'Yes. Files and template in your name. 30 days of fixes.' },
     { q: 'What if we don’t have a brand yet?', a: 'Start with a Brand Sprint. The deck can follow on the new identity, and we agree the timing on the same call.' },
   ],
   others: {
@@ -312,7 +315,7 @@ export const auditPage: SprintPage = {
 };
 
 // ---------- Film Campaign Sprint (v06 §4 row 05; §3 Film & Motion; no launch-film claims) ----------
-const startFilm: Btn = { label: 'Start a sprint', href: startHref('film'), style: 'teal' };
+const startFilm: Btn = { label: 'Start a sprint', href: go('film'), style: 'teal' };
 export const filmSprint: SprintPage = {
   title: 'Film Campaign Sprint · Sprints · Dunn Creative',
   description: 'A Film Campaign Sprint from Dunn Creative: key art, trailer cutdowns and launch assets for a film or athlete project, in three weeks.',
@@ -404,7 +407,7 @@ export const filmSprint: SprintPage = {
 
 // ---------- Creative Retainer (v06 §4 row 07, "Ongoing") ----------
 // The 48-hour turnaround and 3-month minimum are unconfirmed (v06 §4), so neither appears here.
-const startRetainer: Btn = { label: 'Start a sprint', href: startHref('retainer'), style: 'teal' };
+const startRetainer: Btn = { label: 'Start a sprint', href: go('retainer'), style: 'teal' };
 export const retainerPage: SprintPage = {
   title: 'Creative Retainer · Sprints · Dunn Creative',
   description: 'The Creative Retainer from Dunn Creative: one request at a time, the same senior eye, month to month.',
