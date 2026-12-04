@@ -130,3 +130,143 @@
   from = "/work/wind-river-builders/"
   to = "/work/"
   status = 302
+
+# Squarespace → new site (task #70, redirect map v01 in Dropbox 04_Review; Quinn passed it 2 Dec).
+# Table 1 (31 rows) plus the 3 flagged rows, as Freeman answered on 3 Dec: A, A, A, A
+# (/work/teton-gravity-research → /work/jeremy-jones-deeper/ instead of /work/).
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/blog"
+  to = "/lab/"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy/"
+  status = 301
+[[redirects]]
+  from = "/identity-branding"
+  to = "/services/brand-identity/"
+  status = 301
+[[redirects]]
+  from = "/digital-web-design"
+  to = "/services/web-digital/"
+  status = 301
+[[redirects]]
+  from = "/content-creation"
+  to = "/services/content-campaigns/"
+  status = 301
+[[redirects]]
+  from = "/print-packaging"
+  to = "/services/brand-identity/"
+  status = 301
+[[redirects]]
+  from = "/work/mountainmindproject-website-design-and-development"
+  to = "/work/mountain-mind-project/"
+  status = 301
+[[redirects]]
+  from = "/work/drinkwater-studios-brand-identity"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/outdoor-apparel-brand-logo-design"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/stio-website-redesign"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/mountain-cowork-alliance-logo-design"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/new-flight-charters-brand-identity"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/teton-gravity-research"
+  to = "/work/jeremy-jones-deeper/"
+  status = 301
+[[redirects]]
+  from = "/work/lfp-brand-identity"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/gu-energy-graphic-design"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/connecticut-signcraft-website-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/pro-motion-chiropractic-website-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/windriverbuilders-brand-identity"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/vale-brand-identity"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/professional-fishing-book-design-carter-andrews-media-kit"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/peace-park-website-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/sagebrush-grille-website-design-and-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/florio-imports-brand-identity"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/dwelling-website-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/glacier-power-solutions-website-design-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/hines-goldsmiths-jewelry-ecommerce-website-design-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/animal-hospital-of-boone-website-design-and-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/jackson-hole-public-art-website-design-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/jackson-hole-international-film-festival"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/squidtek-website-landing-page-design-development"
+  to = "/work/"
+  status = 301
+[[redirects]]
+  from = "/work/asymbol-x-union-digital-marketing-campaign"
+  to = "/work/asymbol/"
+  status = 301
+[[redirects]]
+  from = "/terms-and-conditions"
+  to = "/privacy/"
+  status = 301
+[[redirects]]
+  from = "/cart"
+  to = "/"
+  status = 301
