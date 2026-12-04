@@ -3,6 +3,7 @@
 // Small-studio care." Edit copy here.
 import type { BuyPanel, Cta, Hero } from '../lib/a';
 import { AUDIT_FREE, FREE_AUDIT_LINE, TALK } from '../lib/site';
+import { CLOSING_CTA } from './sprints';
 
 export const homeHero: Hero = {
   eyebrow: 'Brand · Web & Digital · Content & Campaigns · Film & Motion',
@@ -43,6 +44,6 @@ export const whoYouWorkWith = {
 };
 
 export const homeCta: Cta = {
-  title: 'Have a project in mind?',
+  title: CLOSING_CTA,
   ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'dark-o' }],
 };
