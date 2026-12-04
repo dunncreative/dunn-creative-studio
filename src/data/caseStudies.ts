@@ -155,17 +155,12 @@ export const caseStudies: CaseStudy[] = [
         [mm('screen-home-1440.webp', 1440, 900, 'Mountain Mind Project home page', 'Home page.')],
         [mm('screen-inner-1440.webp', 1440, 900, 'Mountain Mind Project About page', 'About page.')],
         [mm('site-laptop-about.webp', 2400, 1385, 'Mountain Mind Project About page on a laptop, over a mountain landscape', 'About, on a laptop.')],
-        [mm('site-tablets.webp', 1100, 765, 'Two Mountain Mind Project pages on tablets: Courses & Retreats and mPEAK', 'Course pages, on tablets.')],
         [mm('site-phone-home.webp', 305, 600, 'Mountain Mind Project home page on a phone', 'Home, on a phone.'), mm('site-phone-mpeak.webp', 305, 600, 'Mountain Mind Project mPEAK course page on a phone', 'mPEAK, on a phone.')],
       ] },
       { id: 'photography', title: 'Photography', note: 'Photos by Chris Dunn.', images: [
         [mm('photo-teton-peaks.webp', 800, 600, 'Snow-covered Teton peaks under a blue sky'), mm('photo-sasha-portrait.webp', 800, 532, 'Portrait of Sasha Dingle smiling in warm light')],
         [mm('photo-meditation-class.webp', 800, 532, 'A live meditation class standing in a studio'), mm('photo-group-meditation.webp', 800, 532, 'Three people meditating side by side on cushions in a sunlit room')],
-        [mm('photo-seated-meditation.webp', 532, 800, 'Seated meditation on a studio floor')],
-        [mm('photo-rock-peaks.webp', 800, 532, 'Jagged rock peaks above a valley'), mm('photo-snow-trail.webp', 800, 533, 'A hiker with a red pack on a snowy trail through pines')],
-        [mm('photo-teton-ridge.webp', 800, 457, 'Snow-covered mountain ridge under a clear sky')],
-        [mm('photo-meditation-class.webp', 800, 532, 'A live meditation class standing in a studio'), mm('photo-seated-meditation.webp', 532, 800, 'Seated meditation on a studio floor')],
-        [mm('photo-group-meditation.webp', 800, 532, 'Three people meditating side by side on cushions in a sunlit room'), mm('photo-rock-peaks.webp', 800, 532, 'Jagged rock peaks above a valley')],
+        [mm('photo-seated-meditation.webp', 532, 800, 'Seated meditation on a studio floor'), mm('photo-rock-peaks.webp', 800, 532, 'Jagged rock peaks above a valley')],
         [mm('photo-snow-trail.webp', 800, 533, 'A hiker with a red pack on a snowy trail through pines'), mm('photo-teton-ridge.webp', 800, 457, 'Snow-covered mountain ridge under a clear sky')],
       ] },
       { id: 'plan', title: 'Website and marketing plan', images: [
