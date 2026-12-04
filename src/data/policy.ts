@@ -25,9 +25,9 @@ export interface PolicyPage {
 /** The site-wide closing CTA, as written in the approved copy (straight apostrophes). Same words as CLOSING_CTA in
  *  src/data/sprints.ts and closingCta in src/data/areas.ts, which use curly ones. */
 export const policyCta: Cta = {
-  title: "Have a project in mind? Let's make the brand match the *work.*",
+  title: "Have a project in mind? Let’s make the brand match the *work.*",
   ctas: [
-    { label: "Let's talk", href: TALK, style: 'teal' },
+    { label: "Let’s talk", href: TALK, style: 'teal' },
     { label: 'Get a free audit', href: AUDIT_FREE, style: 'dark-o' },
   ] as Btn[],
 };
@@ -35,7 +35,7 @@ export const policyCta: Cta = {
 export const howWeUseAi: PolicyPage = {
   eyebrow: 'How we use AI',
   title: 'AI in the production line. People in *charge*.',
-  intro: "We use AI in the studio every day. This page says what it does, what people decide, and how you'll know which is which.",
+  intro: "We use AI in the studio every day. This page says what it does, what people decide, and how you’ll know which is which.",
   sections: [
     {
       title: 'What AI does',
@@ -51,11 +51,11 @@ export const howWeUseAi: PolicyPage = {
     },
     {
       title: 'Rules for AI imagery',
-      paras: ["Client imagery comes from commercially safe models. AI doesn't draw your logo or set your type. We don't use a real person's likeness without their permission."],
+      paras: ["Client imagery comes from commercially safe models. AI doesn’t draw your logo or set your type. We don’t use a real person’s likeness without their permission."],
     },
     {
       title: 'Your files',
-      paras: ["Where a tool allows it, we set it up so your files aren't used to train models, and we tell you which settings we used."],
+      paras: ["Where a tool allows it, we set it up so your files aren’t used to train models, and we tell you which settings we used."],
     },
     {
       title: 'Who owns the work',
@@ -85,12 +85,12 @@ export const privacy: PolicyPage = {
       list: [
         ['When you use the contact form:', 'your name and email, and anything else you choose to add: company, what you need, timing, budget range and your message.'],
         ['When you email us:', 'whatever you send.'],
-        ['When you browse the site:', "anonymous visit counts (pages viewed, referring site, country and device type). They don't identify you, and we don't use cookies to collect them."],
+        ['When you browse the site:', "anonymous visit counts (pages viewed, referring site, country and device type). They don’t identify you, and we don’t use cookies to collect them."],
       ],
     },
     {
       title: 'How we use it',
-      paras: ["To reply to you, prepare a quote or proposal, and run the project if we work together. That's all. We don't sell or rent your information, and we don't add you to a mailing list unless you ask to join one."],
+      paras: ["To reply to you, prepare a quote or proposal, and run the project if we work together. That’s all. We don’t sell or rent your information, and we don’t add you to a mailing list unless you ask to join one."],
     },
     {
       title: 'Who else handles it',
@@ -103,19 +103,19 @@ export const privacy: PolicyPage = {
     },
     {
       title: 'How long we keep it',
-      paras: ["If an inquiry doesn't become a project, we delete it within two years. If we work together, we keep project records for as long as we need them for the work, our accounts and the law."],
+      paras: ["If an inquiry doesn’t become a project, we delete it within two years. If we work together, we keep project records for as long as we need them for the work, our accounts and the law."],
     },
     {
       title: 'Cookies',
-      paras: ["The site doesn't use advertising or tracking cookies."],
+      paras: ["The site doesn’t use advertising or tracking cookies."],
     },
     {
       title: 'Your choices',
-      paras: ["You can ask us to show you what we hold about you, correct it, or delete it. Email chris@dunncreative.com and we'll reply within one business day and act on it promptly."],
+      paras: ["You can ask us to show you what we hold about you, correct it, or delete it. Email chris@dunncreative.com and we’ll reply within one business day and act on it promptly."],
     },
     {
       title: 'Changes',
-      paras: ["If this policy changes, we'll update this page and the date at the top."],
+      paras: ["If this policy changes, we’ll update this page and the date at the top."],
     },
   ],
 };
