@@ -106,7 +106,6 @@ const chLead = ch && cs.title.endsWith(ch.accent) ? cs.title.slice(0, -ch.accent
               {c.images.map((row) => (
                 <div class={row.length > 1 ? 'jrow' : undefined}>
                   {row.map((im) => (
-                    <figure style={row.length > 1 ? `flex:${(im.w / im.h).toFixed(4)} 1 0` : im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
                     <figure style={row.length > 1 ? `flex:${((im.w / im.h) * 100).toFixed(2)} 1 0` : im.h > im.w ? 'margin:0;max-width:min(100%,480px)' : 'margin:0'}>
                       <div class="media" style={ratio(im)}>
                         <img src={im.src} alt={im.alt} width={im.w} height={im.h} loading="lazy" decoding="async" />
