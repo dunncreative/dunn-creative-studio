@@ -13,7 +13,7 @@ import CtaPanel from '../../components/a/CtaPanel.astro';
 import { lab, labHref, type LabPiece } from '../../data/lab';
 import { labPosts, type LabPost } from '../../data/labPosts';
 import { SHOW_HELD } from '../../lib/held';
-import { TALK } from '../../lib/site';
+import { TALK, AUDIT_FREE } from '../../lib/site';
 import { rich, plain, nn } from '../../lib/rich';
 import type { Hero } from '../../lib/a';
 
@@ -172,5 +172,5 @@ const nextCard = (x: LabPiece) => labPosts[x.slug]?.card;
     </ul>
   </section>}
 
-  <CtaPanel cta={{ title: 'Want this thinking on your *brand?*', lead: 'Tell us what you’re building.', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'Get a free audit', href: '/contact/?way=free#audit', style: 'dark-o' }] }} />
+  <CtaPanel cta={{ title: 'Want this thinking on your *brand?*', lead: 'Tell us what you’re building.', ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'dark-o' }] }} />
 </A>

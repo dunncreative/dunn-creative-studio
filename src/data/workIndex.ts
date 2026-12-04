@@ -68,7 +68,7 @@ export const workCta: { cta: Cta; image: HeroImage; steps: Step[] } = {
   image: { src: '/images/sprints-hero-galaxy.webp', w: 1152, h: 768, pos: 'center 30%' },
   steps: [
     { k: '01', t: 'Free audit', p: 'An honest look at your brand and site: what’s working and what isn’t.' },
-    { k: '02', t: 'Sprint', p: 'Fixed scope, fixed date, senior work. Brand, web or a launch film.' },
+    { k: '02', t: 'Sprint', p: 'Fixed scope, fixed date, senior work. Brand, web, film or AI workflow.' },
     { k: '03', t: 'Retainer', p: 'The same team, month to month, once the foundation is in.' },
   ],
 };
