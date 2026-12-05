@@ -24,7 +24,6 @@
   status = 301
 
 # v06 · 2 (#68): four service areas (Website Master Brief v06 §5, Redirects). Permanent moves.
-# /ai/ and /ai-statement/ → /how-we-use-ai/ wait until that page is built (Freeman approves its draft first).
 [[redirects]]
   from = "/services/marketing-creative/"
   to = "/services/content-campaigns/"
@@ -64,6 +63,17 @@
 [[redirects]]
   from = "/services/decks-presentations/"
   to = "/sprints/"
+  status = 301
+
+# v06 · 7 (DCTASK-74): How we use AI replaces the 24 Nov AI page and the placeholder AI statement (Freeman approved
+# the copy 3 Dec; v06 §5). Permanent moves.
+[[redirects]]
+  from = "/ai/"
+  to = "/how-we-use-ai/"
+  status = 301
+[[redirects]]
+  from = "/ai-statement/"
+  to = "/how-we-use-ai/"
   status = 301
 
 # 24 Nov page picks: four case studies only. Older work routes point to /work/.

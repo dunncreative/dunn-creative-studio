@@ -4,6 +4,7 @@
 // Facts only from the brief: Jackson, WY; chris@dunncreative.com; no phone number. Social profiles (sameAs) wait on
 // Freeman naming the accounts (v06 §8), so none are listed.
 import { EMAIL } from '../lib/site';
+import CfAnalytics from './CfAnalytics.astro';
 interface Props { title: string; description?: string; image?: string }
 const { title, description, image = '/images/og-default.jpg' } = Astro.props;
 const site = Astro.site ?? new URL('https://dunncreative.com');
@@ -54,3 +55,4 @@ const ld = JSON.stringify(service ? [org, service] : org).replace(/</g, '\\u003c
 {description && <meta name="twitter:description" content={description} />}
 <meta name="twitter:image" content={ogImage} />
 <script type="application/ld+json" set:html={ld} />
+<CfAnalytics />

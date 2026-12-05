@@ -9,9 +9,9 @@ const SITE = 'https://dunncreative.com';
 // Freeman can still open /explore/ and /held/; the production build (Netlify CONTEXT=production) drops them.
 const PRODUCTION = process.env.CONTEXT === 'production';
 const NOT_IN_PRODUCTION = ['explore', 'held'];
-// Not listed in sitemap.xml on any build: the reference pages, the 404, and pages still waiting on copy Freeman
-// approves (privacy and the AI statement still carry placeholder text; v06: How we use AI and Privacy replace them).
-const NOT_IN_SITEMAP = [/^\/explore\//, /^\/held\//, /^\/404\//, /^\/privacy\//, /^\/ai-statement\//, /^\/ai\//];
+// Not listed in sitemap.xml on any build: the reference pages and the 404. /how-we-use-ai/ and /privacy/ are listed
+// since v06 · 7 (Freeman approved their copy 3 Dec); /ai/ and /ai-statement/ are 301s in netlify.toml.
+const NOT_IN_SITEMAP = [/^\/explore\//, /^\/held\//, /^\/404\//];
 
 async function htmlRoutes(dir, base = '') {
   const out = [];
