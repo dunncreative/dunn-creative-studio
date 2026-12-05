@@ -1,0 +1,154 @@
+---
+// DCTASK-81 · Hero options (Cole directs, Kai builds), 5 Dec 2026.
+// Freeman's note: many pages still show the grey placeholder hero and the service-page heroes are off. This noindex
+// contact sheet shows, per page, the current hero (main at a6c2071) and options A/B/C from real client work (the four
+// case studies, GU Energy as already shown on the site), Chris's own photography and Freeman's AI-directed images
+// (tagged). Each option is cropped the way the A hero panel would crop it at desktop (1328 × 560) and mobile
+// (364 × 640), with the hero gradient and headline over it. No live page changes. Not linked from nav or footer.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { heroPages, okPages, TAGS } from '../../data/heroOptions';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/hero-options/**/*.webp', { eager: true });
+const img = (name: string): ImageMetadata => {
+  const hit = files[`../../assets/hero-options/${name}.webp`];
+  if (!hit) throw new Error(`hero-options: missing image ${name}`);
+  return hit.default;
+};
+const kindLabel: Record<string, string> = {
+  work: 'Real client work',
+  'photo-by-chris': 'Chris Dunn photograph',
+  'photo-of-chris': 'Real photo of Chris',
+  'ai-image': 'AI-directed image',
+  'ai-mockup': 'AI-directed mockup',
+  'type-only': 'Type-only (current)',
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Hero options · Dunn Creative</title>
+    <link rel="preload" href="/fonts/inter-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/a/a.css" />
+  </head>
+  <body class="a ho">
+    <main class="a-wrap">
+      <header class="ho-head">
+        <p class="a-eyebrow">DCTASK-81 · for Freeman · 5 Dec 2026</p>
+        <h1 class="a-d">Hero options</h1>
+        <p class="ho-lede">Every page whose hero is the grey placeholder or is off, with the current hero first and three options after it.
+          Each option is shown as the hero would crop it on desktop and on a phone, under the same gradient and headline.
+          <strong>Our pick is marked.</strong> Pick one letter per page; nothing on the live site changes until you do.</p>
+        <ul class="ho-rules">
+          <li>Real client work comes only from the four case studies (and GU Energy, already on the Work page). No tag.</li>
+          <li>Chris’s own photographs are credited. Several from the Mountain Mind shoot are only 800px wide in Dropbox; they’re marked, and the originals would fix that.</li>
+          <li>AI-made images keep the “AI-directed” tag and never stand in for a photo of real work. One image per page: where two pages share an option, the note says which page gets it.</li>
+        </ul>
+        <nav class="ho-toc" aria-label="Pages">
+          {heroPages.map((p) => <a href={`#${p.slug}`}>{p.name}</a>)}
+        </nav>
+      </header>
+
+      {heroPages.map((p) => (
+        <section class="ho-page" id={p.slug}>
+          <div class="ho-page__head">
+            <h2>{p.name} <a href={p.route}>{p.route}</a></h2>
+            <p><strong>Now:</strong> {p.problem}</p>
+            <p><strong>Our pick: {p.rec}.</strong> {p.recNote}</p>
+          </div>
+
+          <div class="ho-row">
+            <div class="ho-label">Current</div>
+            <div class="ho-shots">
+              <Image src={img(`current/${p.slug}-d`)} alt={`Current ${p.name} hero at 1440px`} widths={[600, 1000]} sizes="(max-width: 760px) 100vw, 760px" class="ho-shot-d" />
+              <Image src={img(`current/${p.slug}-m`)} alt={`Current ${p.name} hero at 390px`} width={195} class="ho-shot-m" />
+            </div>
+          </div>
+
+          {p.options.map((o) => (
+            <div class={`ho-row${o.key === p.rec ? ' is-rec' : ''}`}>
+              <div class="ho-label">{o.key}{o.key === p.rec && <span class="ho-rec">Our pick</span>}</div>
+              <div class="ho-opt">
+                <div class="ho-frames">
+                  {['d', 'm'].map((v) => (
+                    <div class={`ho-frame ho-frame--${v}${o.file ? '' : ' is-type'}`}>
+                      {o.file && <Image src={img(o.file)} alt="" widths={v === 'd' ? [700, 1400] : [400]} sizes={v === 'd' ? '(max-width: 760px) 100vw, 640px' : '200px'} style={`object-position:${(v === 'm' ? o.mpos : undefined) ?? o.pos ?? 'center'}`} />}
+                      {o.file && TAGS[o.kind] && <span class="ho-tag">{TAGS[o.kind]}</span>}
+                      <div class="ho-copy">
+                        <span class="ho-eyebrow">{p.eyebrow}</span>
+                        <span class="ho-title">{p.title}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <dl class="ho-meta">
+                  <dt>File</dt><dd><code>{o.file ? `src/assets/hero-options/${o.file}.webp` : '(none: keep the type-only hero)'}</code></dd>
+                  <dt>Type</dt><dd>{kindLabel[o.kind]}</dd>
+                  <dt>Source</dt><dd>{o.source}</dd>
+                  <dt>Why</dt><dd>{o.why}</dd>
+                </dl>
+              </div>
+            </div>
+          ))}
+        </section>
+      ))}
+
+      <section class="ho-page">
+        <h2>Checked and left alone</h2>
+        <ul class="ho-ok">{okPages.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  .ho{background:var(--a-white);color:var(--a-ink)}
+  .ho main{padding-block:48px 96px}
+  .ho a{color:var(--a-teal-deep)}
+  .ho-head h1{margin-top:12px;font-size:clamp(40px,6vw,72px)}
+  .ho-lede{max-width:70ch;margin-top:16px;color:var(--a-g600);font-size:17px;line-height:1.55}
+  .ho-lede strong{color:var(--a-ink);font-weight:600}
+  .ho-rules{margin:16px 0 0;padding-left:18px;color:var(--a-g600);font-size:14px;line-height:1.6;max-width:80ch}
+  .ho-toc{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:24px;font-size:14px}
+  .ho-page{margin-top:72px;padding-top:32px;border-top:1px solid var(--a-line)}
+  .ho-page h2{font-size:28px;font-weight:400;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+  .ho-page h2 a{font-size:14px}
+  .ho-page__head p{margin-top:8px;color:var(--a-g600);font-size:15px;max-width:80ch}
+  .ho-page__head strong{color:var(--a-ink);font-weight:600}
+  .ho-row{display:grid;grid-template-columns:96px 1fr;gap:16px;margin-top:28px;padding:16px;border-radius:var(--a-r-media);background:var(--a-card)}
+  .ho-row.is-rec{background:var(--a-white);outline:2px solid var(--a-ink)}
+  .ho-label{font-size:24px;font-weight:300;line-height:1}
+  .ho-rec{display:block;margin-top:8px;font-size:12px;font-weight:500;letter-spacing:.02em}
+  .ho-shots{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .ho-shot-d{width:min(100%,640px);height:auto;border-radius:8px;border:1px solid var(--a-line)}
+  .ho-shot-m{width:160px;height:auto;border-radius:8px;border:1px solid var(--a-line)}
+  .ho-opt{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .ho-frames{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+  .ho-frame{position:relative;isolation:isolate;overflow:hidden;background:var(--a-ink);color:var(--a-white);display:flex;flex-direction:column;justify-content:flex-end}
+  .ho-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;max-width:none}
+  .ho-frame::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,12,13,0) 25%,rgba(11,12,13,.62) 55%,rgba(11,12,13,.9) 100%)}
+  .ho-frame--d{width:min(100%,640px);aspect-ratio:1328/560;border-radius:12px;padding:22px}
+  .ho-frame--m{width:160px;aspect-ratio:364/640;border-radius:10px;padding:12px}
+  .ho-frame--m::after{background:linear-gradient(180deg,rgba(11,12,13,.05) 0%,rgba(11,12,13,.55) 32%,rgba(11,12,13,.88) 60%,rgba(11,12,13,.94) 100%)}
+  .ho-frame.is-type{background:var(--a-card);color:var(--a-ink);border:1px solid var(--a-cap-line)}
+  .ho-frame.is-type::after{display:none}
+  .ho-frame.is-type .ho-eyebrow{color:var(--a-g600)}
+  .ho-tag{position:absolute;right:8px;top:8px;font-size:10px;line-height:1.3;background:rgba(255,255,255,.92);color:var(--a-ink);border-radius:var(--a-r-pill);padding:3px 8px}
+  .ho-copy{display:flex;flex-direction:column;gap:6px}
+  .ho-eyebrow{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--a-g300)}
+  .ho-title{font-weight:300;letter-spacing:-.02em;line-height:1.02;font-size:clamp(16px,3.2vw,34px)}
+  .ho-frame--m .ho-title{font-size:19px}
+  .ho-meta{display:grid;grid-template-columns:64px 1fr;gap:4px 12px;margin:0;font-size:14px;line-height:1.5}
+  .ho-meta dt{color:var(--a-g600)}
+  .ho-meta dd{margin:0}
+  .ho-meta code{font-size:12.5px;word-break:break-all}
+  .ho-ok{margin-top:12px;padding-left:18px;color:var(--a-g600);font-size:15px;line-height:1.7}
+  @media (max-width:760px){
+    .ho-row{grid-template-columns:1fr;padding:12px}
+    .ho-frame--m{width:46%}
+    .ho-shot-m{width:46%}
+  }
+</style>
