@@ -1,5 +1,6 @@
 // Tiny markup for copy in the Direction A data files (src/data/*), so Freeman can edit copy without touching HTML:
-//   *word*        -> the one Instrument Serif italic accent word (<em>)
+//   *phrase*      -> the Instrument Serif italic accent (<em>): one phrase per hero headline, two to four words,
+//                    about 25–50% of the line (Freeman, 6 Dec: e.g. 'Big-studio craft. *Small-studio care.*')
 //   [[To come…]]  -> a held chip (<span class="held">), shown on Deploy Previews, removed on production
 //   \n            -> line break (headlines only)
 // Everything else is escaped.

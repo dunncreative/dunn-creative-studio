@@ -9,7 +9,7 @@ const A = '/images';
 
 export const aboutHero: Hero = {
   eyebrow: 'About Dunn Creative',
-  title: 'A senior studio, rebuilt for *now.*',
+  title: 'A senior studio, *rebuilt for now.*',
   line: `Brand and digital work from ${PLACE}. One creative director on every project, specialists by the job, and an AI studio in the production line.`,
   image: { src: `${A}/heroes/spare-hero-galaxy-bw.webp`, w: 1152, h: 768, pos: 'center 45%' },
   ctas: [{ label: 'See the work', href: '/work/', style: 'light' }, { label: 'Let’s talk', href: TALK, style: 'light-o' }],

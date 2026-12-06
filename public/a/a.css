@@ -5,7 +5,8 @@
    only to pages built on the A layout and never outrank a component class.
 
    Type: option 1 as self-hosted in PR #23. Inter variable (opsz + wght) for body, Inter Display = opsz 32 at
-   weight 300 for headlines, one Instrument Serif italic accent word (<em>). The artboards' Inter Tight was only a
+   weight 300 for headlines, one Instrument Serif italic accent phrase per hero headline (<em>, two to four words, about
+   25–50% of the line; Freeman, 6 Dec). The artboards' Inter Tight was only a
    stand-in. */
 @font-face{font-family:Inter;font-style:normal;font-weight:100 900;font-display:swap;src:url(/fonts/inter-latin-opsz-normal.woff2) format('woff2-variations'),url(/fonts/inter-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/instrument-serif-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}

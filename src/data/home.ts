@@ -7,7 +7,7 @@ import { CLOSING_CTA } from './sprints';
 
 export const homeHero: Hero = {
   eyebrow: 'Brand · Web & Digital · Content & Campaigns · Film & Motion',
-  title: 'Big-studio craft.\nSmall-studio *care.*',
+  title: 'Big-studio craft.\n*Small-studio care.*',
   // Locked (Website Master Brief v06 §1): the short Home hero line. The full buyer sentence moves out of the hero.
   line: 'Brand, web and film for outdoor brands, filmmakers and founder-led businesses.',
   wideLine: true,
