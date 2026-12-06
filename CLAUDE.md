@@ -38,7 +38,9 @@ Owner and creative director: Freeman (Chris Dunn).
 - Type is SETTLED (Freeman, 25 and 27 Nov): specimen option 1, Inter Display Light headlines with one Instrument
   Serif italic accent word, Inter for body, self-hosted as in PR #23. The design-round artboards' Inter Tight is only
   a stand-in for Inter Display.
-- Home and About use the portrait Freeman approved: `src/assets/studio/chris-dunn-portrait-bw.webp`.
+- Approved portrait (Freeman, 6 Dec, Decision C): `public/v2/assets/chris-portrait.webp`, the black-and-white one on
+  Home, everywhere (site, deck, guidelines). About shows it at the Home size. Don't use `chris-dunn-portrait-bw.webp`
+  or `chris-dunn-portrait-about.webp`.
 - Draft PR #7 (`feat/client-logo-bar`, Freeman's client logos in the homepage logo bar) stays parked. Freeman's
   chat session owns that branch. Studio runs don't push to it; send changes for it through the Notion Inbox.
 - What to build from, in this order: the Client Zero job's Project Direction field in Notion (newest dated
