@@ -51,7 +51,7 @@ export const webSprint: SprintPage = {
   meta: { who: 'For founder-led and family-run businesses whose brand hasn’t caught up with their work.', proof: { label: 'Mountain Mind Project — full site redesign, designed and built by the same team.', href: '/work/mountain-mind-project/' } },
   hero: {
     eyebrow: 'Sprints · 03 · Web Sprint',
-    title: 'Live on your domain in four *weeks.*',
+    title: 'Live on your domain *in four weeks.*',
     line: 'A landing page in two weeks or up to five pages in four, live on your domain.',
     ctas: [startWeb, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
@@ -148,7 +148,7 @@ export const deckSprint: SprintPage = {
   meta: {},
   hero: {
     eyebrow: 'Sprints · 04 · Pitch Deck Sprint',
-    title: 'A clear, senior pitch deck built for the conversation you’re having *next.*',
+    title: 'A clear, senior pitch deck built for *the conversation you’re having next.*',
     line: 'Finished deck and editable template in five working days.',
     ctas: [startDeck, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
@@ -248,7 +248,7 @@ export const auditPage: SprintPage = {
   meta: { trust: 'Reviewed by Chris Dunn. The fix list is yours to keep, whatever you do next.', audit: false },
   hero: {
     eyebrow: 'Sprints · 01 · Audit',
-    title: 'Start here if you’re not *sure.*',
+    title: 'Start here *if you’re not sure.*',
     line: FREE_AUDIT_LINE,
     ctas: [startAudit, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
     height: 460,
@@ -328,7 +328,7 @@ export const filmSprint: SprintPage = {
   meta: { who: 'For filmmakers, athletes and brands with a release date.', proof: { label: 'Jeremy Jones’ Deeper — key art, packaging, and campaign assets for TGR.', href: '/work/jeremy-jones-deeper/' } },
   hero: {
     eyebrow: 'Sprints · 05 · Film Campaign Sprint',
-    title: 'A film campaign in three *weeks.*',
+    title: 'A film campaign *in three weeks.*',
     line: 'Key art, trailer cutdowns and launch assets for a film or athlete project.',
     ctas: [startFilm, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
@@ -421,7 +421,7 @@ export const retainerPage: SprintPage = {
   meta: { trust: 'Chris Dunn directs every request. Files are yours from day one.', proof: { label: 'Asymbol — ads, email, social and a binding launch with Union.', href: '/work/asymbol/' } },
   hero: {
     eyebrow: 'Sprints · 07 · Creative Retainer',
-    title: 'The same senior eye, month to *month.*',
+    title: 'The same senior eye, *month to month.*',
     line: 'Best for brands that ship every week. One request at a time, the same senior eye.',
     ctas: [startRetainer, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
