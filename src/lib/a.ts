@@ -1,7 +1,7 @@
 // Shared shapes for the Direction A components (src/components/a/) and their data (src/data/).
 // Copy strings take the tiny markup in src/lib/rich.ts: *accent word*, [[held chip]].
 
-export type BtnStyle = 'light' | 'light-o' | 'teal' | 'dark-o' | 'ink' | 'ink-o';
+export type BtnStyle = 'light' | 'light-o' | 'teal' | 'dark-o' | 'ink' | 'ink-o' | 'text';
 export interface Btn { label: string; href: string; style?: BtnStyle; data?: Record<string, string> }
 
 export interface HeroImage {

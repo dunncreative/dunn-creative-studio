@@ -7,8 +7,9 @@
 // DRAFT (3 Dec, for Freeman's review): hero headlines except the Pitch Deck's, day plans, card lists, fit lists,
 // add-ons and FAQ wording, except the lines marked as Freeman's. No prices, numbers, clients or results are added.
 import type { Btn, Cta, Hero, HeroImage, Step } from '../lib/a';
+import type { Meta } from '../components/a/SprintExtras.astro';
 import { CLOSING_CTA, PRICE_LINE, startHref } from './sprints';
-import { FREE_AUDIT_LINE } from '../lib/site';
+import { FREE_AUDIT_LINE, AUDIT_FREE } from '../lib/site';
 
 type HeroIn = Omit<Hero, 'image'> & { image?: HeroImage };
 const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', href: `${startHref('audit')}#form`, style });
@@ -33,6 +34,8 @@ export interface SprintPage {
   faq: { q: string; a: string }[];
   others: { eyebrow: string; title: string; side: string; slugs: string[]; lines?: Record<string, string> };
   cta: Cta;
+  /** Trust line, who it's for, audit link and one real proof link under the hero (6 Dec list). */
+  meta?: Meta;
 }
 
 const ownedLine = (what: string): Step[] => [
@@ -41,15 +44,16 @@ const ownedLine = (what: string): Step[] => [
 ];
 
 // ---------- Web Sprint (v06 §4 row 03; §3 Web & Digital) ----------
-const startWeb: Btn = { label: 'Start a sprint', href: go('web'), style: 'teal' };
+const startWeb: Btn = { label: 'Start a Web Sprint →', href: go('web'), style: 'teal' };
 export const webSprint: SprintPage = {
   title: 'Web Sprint · Sprints · Dunn Creative',
   description: 'A Web Sprint from Dunn Creative: a landing page in two weeks or up to five pages in four, live on your domain.',
+  meta: { who: 'For founder-led and family-run businesses whose brand hasn’t caught up with their work.', proof: { label: 'Mountain Mind Project — full site redesign, designed and built by the same team.', href: '/work/mountain-mind-project/' } },
   hero: {
     eyebrow: 'Sprints · 03 · Web Sprint',
-    title: 'Live on your domain in four *weeks.*',
+    title: 'Live on your domain *in four weeks.*',
     line: 'A landing page in two weeks or up to five pages in four, live on your domain.',
-    ctas: [startWeb, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
+    ctas: [startWeb, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
     small: true,
   },
@@ -137,15 +141,16 @@ export const webSprint: SprintPage = {
 // Freeman, 3 Dec (chat): hero, the four parts, the day plan (days 1, 2, 3, 5), fit, ownership with 30 days of fixes,
 // the two FAQ answers below and the "Start a Pitch Deck Sprint" buttons are his. Card details, day notes and the
 // other FAQ answers are drafts that expand on them.
-const startDeck: Btn = { label: 'Start a Pitch Deck Sprint', href: go('deck'), style: 'teal' };
+const startDeck: Btn = { label: 'Start a Pitch Deck Sprint →', href: go('deck'), style: 'teal' };
 export const deckSprint: SprintPage = {
   title: 'Pitch Deck Sprint · Sprints · Dunn Creative',
   description: 'A Pitch Deck Sprint from Dunn Creative: a clear, senior pitch deck built for the conversation you’re having next. Finished deck and editable template in five working days.',
+  meta: {},
   hero: {
     eyebrow: 'Sprints · 04 · Pitch Deck Sprint',
-    title: 'A clear, senior pitch deck built for the conversation you’re having *next.*',
+    title: 'A clear, senior pitch deck built for *the conversation you’re having next.*',
     line: 'Finished deck and editable template in five working days.',
-    ctas: [startDeck, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
+    ctas: [startDeck, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
     small: true,
   },
@@ -236,14 +241,15 @@ export const deckSprint: SprintPage = {
 };
 
 // ---------- Audit (v06 §4 row 01; the audit format is FREE_AUDIT_LINE, word for word) ----------
-const startAudit: Btn = { label: 'Get a free audit', href: `${startHref('audit')}#form`, style: 'teal' };
+const startAudit: Btn = { label: 'Get a free audit →', href: `${startHref('audit')}#form`, style: 'teal' };
 export const auditPage: SprintPage = {
   title: 'Audit · Sprints · Dunn Creative',
   description: 'A free audit from Dunn Creative: a written fix list and a short recorded walkthrough of your brand, site and search, within a week.',
+  meta: { trust: 'Reviewed by Chris Dunn. The fix list is yours to keep, whatever you do next.', audit: false },
   hero: {
     eyebrow: 'Sprints · 01 · Audit',
-    title: 'Start here if you’re not *sure.*',
-    line: 'A senior review of your brand, site and search, with a fix list.',
+    title: 'Start here *if you’re not sure.*',
+    line: FREE_AUDIT_LINE,
     ctas: [startAudit, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
     height: 460,
     small: true,
@@ -315,15 +321,16 @@ export const auditPage: SprintPage = {
 };
 
 // ---------- Film Campaign Sprint (v06 §4 row 05; §3 Film & Motion; no launch-film claims) ----------
-const startFilm: Btn = { label: 'Start a sprint', href: go('film'), style: 'teal' };
+const startFilm: Btn = { label: 'Start a Film Campaign Sprint →', href: go('film'), style: 'teal' };
 export const filmSprint: SprintPage = {
   title: 'Film Campaign Sprint · Sprints · Dunn Creative',
   description: 'A Film Campaign Sprint from Dunn Creative: key art, trailer cutdowns and launch assets for a film or athlete project, in three weeks.',
+  meta: { who: 'For filmmakers, athletes and brands with a release date.', proof: { label: 'Jeremy Jones’ Deeper — key art, packaging, and campaign assets for TGR.', href: '/work/jeremy-jones-deeper/' } },
   hero: {
     eyebrow: 'Sprints · 05 · Film Campaign Sprint',
-    title: 'A film campaign in three *weeks.*',
+    title: 'A film campaign *in three weeks.*',
     line: 'Key art, trailer cutdowns and launch assets for a film or athlete project.',
-    ctas: [startFilm, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
+    ctas: [startFilm, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
     small: true,
   },
@@ -407,15 +414,16 @@ export const filmSprint: SprintPage = {
 
 // ---------- Creative Retainer (v06 §4 row 07, "Ongoing") ----------
 // The 48-hour turnaround and 3-month minimum are unconfirmed (v06 §4), so neither appears here.
-const startRetainer: Btn = { label: 'Start a sprint', href: go('retainer'), style: 'teal' };
+const startRetainer: Btn = { label: 'Start the Creative Retainer →', href: go('retainer'), style: 'teal' };
 export const retainerPage: SprintPage = {
   title: 'Creative Retainer · Sprints · Dunn Creative',
   description: 'The Creative Retainer from Dunn Creative: one request at a time, the same senior eye, month to month.',
+  meta: { trust: 'Chris Dunn directs every request. Files are yours from day one.', proof: { label: 'Asymbol — ads, email, social and a binding launch with Union.', href: '/work/asymbol/' } },
   hero: {
     eyebrow: 'Sprints · 07 · Creative Retainer',
-    title: 'The same senior eye, month to *month.*',
-    line: 'One request at a time, the same senior eye, month to month.',
-    ctas: [startRetainer, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
+    title: 'The same senior eye, *month to month.*',
+    line: 'Best for brands that ship every week. One request at a time, the same senior eye.',
+    ctas: [startRetainer, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
     small: true,
   },
