@@ -7,6 +7,7 @@
 // DRAFT (3 Dec, for Freeman's review): hero headlines except the Pitch Deck's, day plans, card lists, fit lists,
 // add-ons and FAQ wording, except the lines marked as Freeman's. No prices, numbers, clients or results are added.
 import type { Btn, Cta, Hero, HeroImage, Step } from '../lib/a';
+import type { Meta } from '../components/a/SprintExtras.astro';
 import { CLOSING_CTA, PRICE_LINE, startHref } from './sprints';
 import { FREE_AUDIT_LINE } from '../lib/site';
 
@@ -33,6 +34,8 @@ export interface SprintPage {
   faq: { q: string; a: string }[];
   others: { eyebrow: string; title: string; side: string; slugs: string[]; lines?: Record<string, string> };
   cta: Cta;
+  /** Trust line, who it's for, audit link and one real proof link under the hero (6 Dec list). */
+  meta?: Meta;
 }
 
 const ownedLine = (what: string): Step[] => [
@@ -45,6 +48,7 @@ const startWeb: Btn = { label: 'Start a sprint', href: go('web'), style: 'teal' 
 export const webSprint: SprintPage = {
   title: 'Web Sprint · Sprints · Dunn Creative',
   description: 'A Web Sprint from Dunn Creative: a landing page in two weeks or up to five pages in four, live on your domain.',
+  meta: { who: 'For founder-led and family-run businesses whose brand hasn’t caught up with their work.', proof: { label: 'Selected work: Mountain Mind Project · Website', href: '/work/mountain-mind-project/' } },
   hero: {
     eyebrow: 'Sprints · 03 · Web Sprint',
     title: 'Live on your domain in four *weeks.*',
@@ -141,6 +145,7 @@ const startDeck: Btn = { label: 'Start a Pitch Deck Sprint', href: go('deck'), s
 export const deckSprint: SprintPage = {
   title: 'Pitch Deck Sprint · Sprints · Dunn Creative',
   description: 'A Pitch Deck Sprint from Dunn Creative: a clear, senior pitch deck built for the conversation you’re having next. Finished deck and editable template in five working days.',
+  meta: {},
   hero: {
     eyebrow: 'Sprints · 04 · Pitch Deck Sprint',
     title: 'A clear, senior pitch deck built for the conversation you’re having *next.*',
@@ -240,10 +245,11 @@ const startAudit: Btn = { label: 'Get a free audit', href: `${startHref('audit')
 export const auditPage: SprintPage = {
   title: 'Audit · Sprints · Dunn Creative',
   description: 'A free audit from Dunn Creative: a written fix list and a short recorded walkthrough of your brand, site and search, within a week.',
+  meta: { trust: 'Reviewed by Chris Dunn. The fix list is yours to keep, whatever you do next.', audit: false },
   hero: {
     eyebrow: 'Sprints · 01 · Audit',
     title: 'Start here if you’re not *sure.*',
-    line: 'A senior review of your brand, site and search, with a fix list.',
+    line: FREE_AUDIT_LINE,
     ctas: [startAudit, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
     height: 460,
     small: true,
@@ -319,6 +325,7 @@ const startFilm: Btn = { label: 'Start a sprint', href: go('film'), style: 'teal
 export const filmSprint: SprintPage = {
   title: 'Film Campaign Sprint · Sprints · Dunn Creative',
   description: 'A Film Campaign Sprint from Dunn Creative: key art, trailer cutdowns and launch assets for a film or athlete project, in three weeks.',
+  meta: { who: 'For filmmakers, athletes and brands with a release date.', proof: { label: 'Selected work: Jeremy Jones’ Deeper · Film campaign', href: '/work/jeremy-jones-deeper/' } },
   hero: {
     eyebrow: 'Sprints · 05 · Film Campaign Sprint',
     title: 'A film campaign in three *weeks.*',
@@ -411,10 +418,11 @@ const startRetainer: Btn = { label: 'Start a sprint', href: go('retainer'), styl
 export const retainerPage: SprintPage = {
   title: 'Creative Retainer · Sprints · Dunn Creative',
   description: 'The Creative Retainer from Dunn Creative: one request at a time, the same senior eye, month to month.',
+  meta: { trust: 'Chris Dunn directs every request. Files are yours from day one.', proof: { label: 'Selected work: Asymbol · Campaigns', href: '/work/asymbol/' } },
   hero: {
     eyebrow: 'Sprints · 07 · Creative Retainer',
     title: 'The same senior eye, month to *month.*',
-    line: 'One request at a time, the same senior eye, month to month.',
+    line: 'Best for brands that ship every week. One request at a time, the same senior eye.',
     ctas: [startRetainer, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
     height: 460,
     small: true,
