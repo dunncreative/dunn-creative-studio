@@ -46,6 +46,7 @@ export interface AreaPage {
   description: string;
 }
 
+// Hero headlines and the hero's second button: Freeman's comments on the Claude Design site mirror, 6 Dec.
 const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', href: AUDIT_FREE, style });
 /** Locked (v06 §1): the site-wide closing CTA, with the two locked calls to action. */
 export const closingCta: Cta = { title: CLOSING_CTA, ctas: [{ label: 'Let’s talk', href: TALK, style: 'teal' }, auditBtn('dark-o')] };
@@ -65,12 +66,12 @@ export const areas: Area[] = [
       description: 'Brand strategy, a logo and identity system and the guidelines that hold it together, from Dunn Creative in Jackson, WY.',
       hero: {
         eyebrow: 'Services · 01 · Brand Identity',
-        title: 'A brand that *lasts.*',
+        title: 'Build a brand people *recognize and remember.*',
         // v06 §3: "Rebrand and refresh" leaves the cards and becomes the hero line.
         line: 'Strategy, a logo system and the guidelines that hold it together. For a new business, or one that’s outgrown its look.',
         // v06 §2: area heroes are that area's case study. Ironwood Homes logo system (client work, not AI).
         image: { src: '/work/ironwood-homes/logo-system-bone-on-iron.webp', alt: 'Ironwood Homes logo system: stacked logo, horizontal lockup, monogram and seal in bone on iron', w: 2400, h: 1500, pos: 'center 100%', real: true },
-        ctas: [{ label: 'Start a Brand Sprint', href: BRAND_SPRINT, style: 'light' }, auditBtn('light-o')],
+        ctas: [{ label: 'Start a Brand Sprint', href: BRAND_SPRINT, style: 'light' }, { label: 'View Brand Work', href: '/work/ironwood-homes/', style: 'light-o' }],
         height: 520,
       },
       next: 'web-digital',
@@ -138,11 +139,11 @@ export const areas: Area[] = [
       description: 'Websites and landing pages from Dunn Creative, designed and built to look right, load fast and get found.',
       hero: {
         eyebrow: 'Services · 02 · Web & Digital',
-        title: 'A website that *works.*',
-        line: 'Sites that look right, load fast and get found. For a first site, a redesign or a single landing page.',
+        title: 'Sites that look right, load fast, *and get found.*',
+        line: 'For a first site, a redesign or a single landing page. Built on Webflow, Astro or Shopify, whichever your team can run.',
         // v06 §2: Mountain Mind Project screens (client work).
         image: { src: '/images/heroes/web-digital-hero-mountain-mind.webp', alt: 'Mountain Mind Project home page on a laptop, in front of mountains and pines', w: 1600, h: 923, pos: 'center 45%', real: true },
-        ctas: [{ label: 'Start a Web Sprint', href: startHref('web'), style: 'light' }, auditBtn('light-o')],
+        ctas: [{ label: 'Start a Web Sprint', href: startHref('web'), style: 'light' }, { label: 'View Web Work', href: '/work/mountain-mind-project/', style: 'light-o' }],
         height: 520,
       },
       next: 'content-campaigns',
@@ -208,11 +209,11 @@ export const areas: Area[] = [
       hero: {
         eyebrow: 'Services · 03 · Content & Campaigns',
         // Drafted 24 Nov for Marketing Creative, still waiting on Freeman's check (CLAUDE.md).
-        title: 'One brand, every *channel.*',
+        title: 'One brand. Every channel. *Same standard.*',
         line: 'The ongoing work that keeps a brand in front of people: ads, social, email, content and decks.',
         // v06 §2: the Asymbol launch (client work).
         image: { src: '/work/asymbol/asymbol-x-union-thumb.webp', alt: 'Asymbol × Union 2014/15 limited-edition binding launch, designed by Bryan Iguchi', w: 1600, h: 1010, pos: 'center 40%', real: true },
-        ctas: [{ label: 'Start a Creative Retainer', href: startHref('retainer'), style: 'light' }, auditBtn('light-o')],
+        ctas: [{ label: 'Start a Creative Retainer', href: startHref('retainer'), style: 'light' }, { label: 'View Campaign Work', href: '/work/asymbol/', style: 'light-o' }],
         height: 520,
       },
       next: 'film-motion',
@@ -278,11 +279,11 @@ export const areas: Area[] = [
       hero: {
         eyebrow: 'Services · 04 · Film & Motion',
         // Draft (#68): the 24 Nov page's section heading, promoted to the hero.
-        title: 'Film and motion, *directed.*',
-        line: 'Film-grade campaigns, key art and motion for launches. For a film, an athlete project or a brand with a release date.',
+        title: 'Film-grade campaigns, key art, *and motion.*',
+        line: 'For launches: a film, an athlete project or a brand with a release date.',
         // v06 §2 and §6: Deeper key art (client work).
         image: { src: '/work/jeremy-jones-deeper/magazine-ad-landscape.webp', alt: 'Jeremy Jones’ Deeper key art: the film title over a black-and-white mountain face', w: 1200, h: 775, pos: 'center 72%', real: true },
-        ctas: [{ label: 'Start a Film Campaign Sprint', href: startHref('film'), style: 'light' }, auditBtn('light-o')],
+        ctas: [{ label: 'Start a Film Campaign Sprint', href: startHref('film'), style: 'light' }, { label: 'View Film Work', href: '/work/jeremy-jones-deeper/', style: 'light-o' }],
         height: 520,
       },
       next: 'brand-identity',
