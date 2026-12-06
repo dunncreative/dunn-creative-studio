@@ -3,6 +3,7 @@
 // template. Copy: src/data/home.ts and src/data/areas.ts. The 24 Nov Home K markup (src/v2/home.html) stays in the
 // repo until Freeman confirms it can go.
 import A from '../layouts/A.astro';
+import SprintExtras from '../components/a/SprintExtras.astro';
 import AHero from '../components/a/AHero.astro';
 import ASection from '../components/a/ASection.astro';
 import NumberedRows from '../components/a/NumberedRows.astro';
@@ -21,6 +22,7 @@ const selected = homeWork.map((s) => {
 ---
 <A title="Dunn Creative · Creative studio in Jackson, WY" description="Dunn Creative brings strategy, design and execution together for brands: identity, web and digital, marketing creative, film and motion, and AI.">
   <AHero hero={homeHero}>
+    <SprintExtras part="meta" meta={{ audit: false }} />
     <ul class="a-names" aria-label="Work for">{['Work for', ...workFor].map((n) => <li>{n}</li>)}</ul>
   </AHero>
   <ASection title="What we do" id="services">

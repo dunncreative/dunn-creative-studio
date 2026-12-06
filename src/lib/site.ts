@@ -86,3 +86,8 @@ export const SERVICE_AREAS = [
   { label: 'Content & Campaigns', href: '/services/content-campaigns/' },
   { label: 'Film & Motion', href: '/services/film-motion/' },
 ];
+
+/** Locked buyer sentence (Website Master Brief v06 §1), word for word. */
+export const BUYER_LINE = 'Dunn Creative works with founder-led and family-run businesses whose brand hasn’t caught up with their work: outdoor and lifestyle brands, filmmakers and athletes, wellness studios and retreats, and established local companies ready to modernize.';
+/** Trust line (Freeman, 6 Dec). */
+export const TRUST_LINE = 'Fixed price. Creative director on every call. Files are yours from day one.';

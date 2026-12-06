@@ -3,6 +3,7 @@
 // Direction A template. Copy: src/data/about.ts. Replaces the 24 Nov About E body (src/v2/about.html stays in the
 // repo until Freeman confirms it can go). Both images are AI-directed and tagged.
 import A from '../layouts/A.astro';
+import { BUYER_LINE, TRUST_LINE } from '../lib/site';
 import AHero from '../components/a/AHero.astro';
 import ASection from '../components/a/ASection.astro';
 import ABtns from '../components/a/ABtns.astro';
@@ -48,6 +49,7 @@ const L = aboutLed;
         <p class="a-panel__side">{aboutWhy.side}</p>
       </div>
       <ol class="a-about-points">{aboutWhy.points.map(([t, p], i) => <li><span>{nn(i + 1)}</span><h3 class="a-d">{t}</h3><p>{p}</p></li>)}</ol>
+      <div class="about-who"><p class="about-trust">{TRUST_LINE}</p><p>{BUYER_LINE}</p></div>
     </div>
   </section>
 
@@ -75,3 +77,10 @@ const L = aboutLed;
 
   <CtaPanel cta={aboutCta.cta} image={aboutCta.image} />
 </A>
+
+<style>
+  /* Trust line and the locked buyer sentence in the Why panel (Freeman, 6 Dec site review). */
+  .about-who{margin-top:48px;padding-top:28px;border-top:1px solid var(--a-g700);display:grid;gap:10px;max-width:72ch}
+  .about-who p{margin:0;color:var(--a-g400);font-size:16px;line-height:1.5}
+  .about-who .about-trust{color:var(--a-white);font-weight:500}
+</style>

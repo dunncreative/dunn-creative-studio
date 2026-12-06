@@ -1,6 +1,7 @@
 // Home (v04 · 12): Freeman's pick A · Home v2c (home-v2c.html): v2 hero, the service list first, Selected work
 // two per row, How to work with us, Who you work with, closing CTA. Headline settled: "Big-studio craft.
 // Small-studio care." Edit copy here.
+import { BUYER_LINE } from '../lib/site';
 import type { BuyPanel, Cta, Hero } from '../lib/a';
 import { AUDIT_FREE, FREE_AUDIT_LINE, TALK } from '../lib/site';
 import { CLOSING_CTA } from './sprints';
@@ -26,6 +27,7 @@ export const homeWork = ['ironwood-homes', 'mountain-mind-project', 'jeremy-jone
 export const howToWork: BuyPanel = {
   eyebrow: 'How to work with us',
   title: 'Start small. Scale when it works.',
+  side: BUYER_LINE,
   steps: [
     { k: '01', t: 'Audit', p: FREE_AUDIT_LINE },
     { k: '02', t: 'Sprint', p: 'Fixed scope, fixed date: brand, web, film or AI workflow.' },
