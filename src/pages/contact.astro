@@ -13,9 +13,12 @@ import ASection from '../components/a/ASection.astro';
 import { contactHero, needs, kinds, timings, nextSteps, otherWays, sprintOptions, REPLY_LINE } from '../data/contact';
 import { EMAIL, PLACE } from '../lib/site';
 import { nn } from '../lib/rich';
+import SprintExtras from '../components/a/SprintExtras.astro';
 ---
 <A title="Let’s talk · Dunn Creative" description="Tell Dunn Creative what you’re building, or start smaller with a free audit.">
-  <AHero hero={contactHero} />
+  <AHero hero={contactHero}>
+    <SprintExtras part="meta" meta={{ trust: 'One creative director on every project. Fixed price, quoted on one call.', audit: false }} />
+  </AHero>
 
   <ASection id="form" eyebrow="Your project" title="A few quick *questions.*" side={`Skip what doesn’t fit. ${REPLY_LINE}`}>
     <div class="a-two">

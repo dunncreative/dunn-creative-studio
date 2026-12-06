@@ -22,7 +22,7 @@ export interface Area {
   line: string;
   /** Sub-services as capsules on the Services hub: the six offer names. */
   caps: string[];
-  buyAs: { name: string; term?: string };
+  buyAs: { name: string; term?: string; href?: string };
   seeIn?: string;
   page?: AreaPage;
 }
@@ -60,7 +60,7 @@ export const areas: Area[] = [
     href: '/services/brand-identity/',
     line: 'Strategy, identity and the system that holds it together.',
     caps: ['Brand strategy', 'Logo and identity system', 'Brand guidelines', 'Story, messaging and copywriting', 'Branded imagery', 'Print, packaging and merch'],
-    buyAs: { name: 'Brand Sprint', term: '2 weeks' },
+    buyAs: { name: 'Brand Sprint', term: '2 weeks', href: '/sprints/brand-sprint/' },
     seeIn: 'Ironwood Homes',
     page: {
       description: 'Brand strategy, a logo and identity system and the guidelines that hold it together, from Dunn Creative in Jackson, WY.',
@@ -133,7 +133,7 @@ export const areas: Area[] = [
     href: '/services/web-digital/',
     line: 'Sites that look right, load fast and get found.',
     caps: ['Web design', 'Website development', 'Landing pages', 'E-commerce', 'Get found: SEO and AEO', 'Care and updates'],
-    buyAs: { name: 'Web Sprint, then Care', term: '2–4 weeks' },
+    buyAs: { name: 'Web Sprint, then Care', term: '2–4 weeks', href: '/sprints/web-sprint/' },
     seeIn: 'Mountain Mind Project',
     page: {
       description: 'Websites and landing pages from Dunn Creative, designed and built to look right, load fast and get found.',
@@ -202,7 +202,7 @@ export const areas: Area[] = [
     href: '/services/content-campaigns/',
     line: 'The ongoing work that keeps a brand in front of people.',
     caps: ['Ad creative', 'Social content', 'Email campaigns', 'Content and copywriting', 'Pitch decks and presentations', 'AI-directed imagery and content at scale'],
-    buyAs: { name: 'Creative Retainer, or the Pitch Deck Sprint', term: 'Ongoing' },
+    buyAs: { name: 'Creative Retainer, or the Pitch Deck Sprint', term: 'Ongoing', href: '/sprints/creative-retainer/' },
     seeIn: 'Asymbol',
     page: {
       description: 'Ads, social, email, content and pitch decks from Dunn Creative: the ongoing work that keeps a brand in front of people.',
@@ -272,7 +272,7 @@ export const areas: Area[] = [
     href: '/services/film-motion/',
     line: 'Film-grade campaigns, key art and motion for launches.',
     caps: ['Film campaigns', 'Key art and packaging', 'Trailers and cutdowns', 'Titles and intros', 'Motion design'],
-    buyAs: { name: 'Film Campaign Sprint', term: '3 weeks' },
+    buyAs: { name: 'Film Campaign Sprint', term: '3 weeks', href: '/sprints/film-campaign-sprint/' },
     seeIn: 'Jeremy Jones’ Deeper',
     page: {
       description: 'Film campaigns, key art, trailers and motion from Dunn Creative, for film releases, athlete projects and launches.',

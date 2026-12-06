@@ -3,6 +3,7 @@
 // → What we offer (six cards) → How AI helps here (one line) → selected work → How to buy it → Often paired with →
 // FAQ → closing CTA. Copy: src/data/areas.ts. Used by src/pages/services/[service].astro and film-motion.astro.
 import A from '../../layouts/A.astro';
+import SprintExtras from './SprintExtras.astro';
 import AHero from './AHero.astro';
 import ASection from './ASection.astro';
 import OfferGrid from './OfferGrid.astro';
@@ -21,6 +22,7 @@ const paired = p.paired.map((s) => { const x = area(s); return { n: areaNumber(s
 ---
 <A title={`${a.name} · Services · Dunn Creative`} description={p.description}>
   <AHero hero={p.hero}>
+    <SprintExtras part="meta" meta={{ audit: true }} />
     <div class="a-hero__after"><a href="/services/">← All services</a><span>Next: <a class="is-strong" href={next.href}>{next.name}</a></span></div>
   </AHero>
   <ASection title="What we *offer*" lead={p.offersLead} side={p.offersSide}>
