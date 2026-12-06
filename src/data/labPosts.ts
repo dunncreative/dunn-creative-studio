@@ -73,7 +73,7 @@ const finRen: LabPost = {
       fr('618-907-tang-dynasty-flying-cash', '618–907', 'Tang dynasty China'),
     ] },
     { id: 'silver-and-the-first-banks', title: 'Silver and the first *banks*', span: '1497–1792',
-      line: 'Spain’s piece of eight became the first global coin, the Bank of England showed how a bank could finance a state, and the American colonies fought for control of their own money.',
+      line: 'Spain’s piece of eight is often called the first global coin, the Bank of England showed how a bank could finance a state, and the American colonies fought for control of their own money.',
       cards: [
       fr('1497-spains-silver-empire', '1497', 'Spain’s silver empire'),
       fr('1694-bank-of-england', '1694', 'Britain’s sterling standard'),
@@ -97,7 +97,7 @@ const finRen: LabPost = {
       fr('1900-us-gold-standard-act', '1900', 'U.S. Gold Standard Act'),
     ] },
     { id: 'gold-to-dollar', title: 'Gold to *dollar*', span: '1907–1971',
-      line: 'After the Panic of 1907 the U.S. built the Federal Reserve, called in private gold in 1933 and, at Bretton Woods in 1944, fixed the dollar to gold at $35 an ounce as the anchor for the world’s money, until Nixon cut the tie in 1971.',
+      line: 'After the Panic of 1907 the U.S. built the Federal Reserve, called in private gold in 1933 and, at Bretton Woods in 1944, fixed the dollar to gold at $35 an ounce.',
       cards: [
       fr('1907-panic-spurs-a-central-bank', '1907', 'Panic spurs a central bank'),
       fr('1907-1944-rise-of-modern-central-banks', '1907–1944', 'Rise of modern central banks'),
