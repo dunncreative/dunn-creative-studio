@@ -7,6 +7,7 @@ import A from '../../layouts/A.astro';
 import AHero from '../../components/a/AHero.astro';
 import ASection from '../../components/a/ASection.astro';
 import ServiceCards from '../../components/a/ServiceCards.astro';
+import SprintExtras from '../../components/a/SprintExtras.astro';
 import Faq from '../../components/a/Faq.astro';
 import CtaPanel from '../../components/a/CtaPanel.astro';
 import { areas, closingCta } from '../../data/areas';
@@ -30,7 +31,9 @@ const faq = [
 ];
 ---
 <A title="Services · Dunn Creative" description="Brand Identity, Web & Digital, Content & Campaigns and Film & Motion from Dunn Creative in Jackson, WY.">
-  <AHero hero={hero} />
+  <AHero hero={hero}>
+    <SprintExtras part="meta" meta={{ who: 'Dunn Creative works with founder-led and family-run businesses whose brand hasn’t caught up with their work: outdoor and lifestyle brands, filmmakers and athletes, wellness studios and retreats, and established local companies ready to modernize.', audit: false }} />
+  </AHero>
   <section class="a-wrap a-sec is-tight" aria-label="Service areas">
     <ServiceCards areas={areas} />
     <p class="svc-teams"><a href={AI_SPRINT}>For teams: the AI Workflow Sprint →</a></p>

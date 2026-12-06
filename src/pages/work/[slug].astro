@@ -32,6 +32,14 @@ const titleLead = bh && cs.title.endsWith(bh.accent) ? cs.title.slice(0, -bh.acc
 // accent word in the h1, no facts in the hero (they stay in the rail, as PR #40), no All work / Next row under it.
 const ch = cs.caseHero;
 const chLead = ch && cs.title.endsWith(ch.accent) ? cs.title.slice(0, -ch.accent.length).trim() : cs.title;
+// Each case study ends on its matching sprint (Freeman, 6 Dec), under the locked closing CTA.
+import { CLOSING_CTA } from '../../data/sprints';
+const caseSprint: Record<string, { label: string; href: string; style: 'teal' }> = {
+  'ironwood-homes': { label: 'Start a Brand Sprint →', href: '/sprints/brand-sprint/', style: 'teal' },
+  'mountain-mind-project': { label: 'Start a Web Sprint →', href: '/sprints/web-sprint/', style: 'teal' },
+  'jeremy-jones-deeper': { label: 'Start a Film Campaign Sprint →', href: '/sprints/film-campaign-sprint/', style: 'teal' },
+  asymbol: { label: 'Start a Creative Retainer →', href: '/sprints/creative-retainer/', style: 'teal' },
+};
 ---
 <A title={`${cs.title} · Work · Dunn Creative`} description={cs.summary} legacy>
   {ch ? (
@@ -133,9 +141,8 @@ const chLead = ch && cs.title.endsWith(ch.accent) ? cs.title.slice(0, -ch.accent
     </a>
   </div></section>
   <CtaPanel cta={{
-    title: 'Have a project in mind?',
-    lead: 'Dunn Creative helps brands build identities, websites, content and campaigns that connect and perform.',
-    ctas: [{ label: 'Start a project →', href: TALK, style: 'teal' }, { label: 'Get in touch', href: TALK, style: 'dark-o' }],
+    title: CLOSING_CTA,
+    ctas: [caseSprint[cs.slug] ?? { label: 'Let’s talk', href: TALK, style: 'teal' }, { label: 'Let’s talk', href: TALK, style: 'dark-o' }],
   }} />
 </A>
 
