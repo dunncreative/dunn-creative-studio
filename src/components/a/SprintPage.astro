@@ -11,6 +11,7 @@ import FeatureWork from './FeatureWork.astro';
 import SprintCards from './SprintCards.astro';
 import Faq from './Faq.astro';
 import CtaPanel from './CtaPanel.astro';
+import SprintExtras from './SprintExtras.astro';
 import { sprints } from '../../data/sprints';
 import { area } from '../../data/areas';
 import type { SprintPage } from '../../data/sprintPages';
@@ -26,6 +27,7 @@ const feature = b.featureArea ? { ...area(b.featureArea).page!.feature!, eyebrow
 <A title={b.title} description={b.description}>
   <AHero hero={b.hero}>
     <FactStrip facts={b.facts} style="margin-top:28px" />
+    <SprintExtras part="meta" meta={b.meta} />
     <p style="margin-top:20px"><a class="a-quiet" href="/sprints/">← All sprints</a></p>
   </AHero>
 
@@ -94,7 +96,9 @@ const feature = b.featureArea ? { ...area(b.featureArea).page!.feature!, eyebrow
     <SprintCards items={others} />
   </ASection>
 
+  <SprintExtras part="next" />
   <CtaPanel cta={b.cta} />
+  <SprintExtras part="sticky" cta={b.cta.ctas[0]} />
 </A>
 
 <style>

@@ -11,6 +11,7 @@ import Steps from '../../components/a/Steps.astro';
 import SprintCards from '../../components/a/SprintCards.astro';
 import Faq from '../../components/a/Faq.astro';
 import CtaPanel from '../../components/a/CtaPanel.astro';
+import SprintExtras from '../../components/a/SprintExtras.astro';
 import { aiSprint as s, sprints } from '../../data/sprints';
 import { rich, nn } from '../../lib/rich';
 const others = s.others.slugs.map((slug) => {
@@ -21,6 +22,7 @@ const others = s.others.slugs.map((slug) => {
 <A title="AI Workflow Sprint · Sprints · Dunn Creative" description={s.description}>
   <AHero hero={s.hero}>
     <FactStrip facts={s.facts} style="margin-top:28px" />
+    <SprintExtras part="meta" meta={{ who: 'For in-house marketing and creative teams, and small agencies, that already ship work every week.' }} />
     <p style="margin-top:20px"><a class="a-quiet" href="/sprints/">← All sprints</a></p>
   </AHero>
 
@@ -79,7 +81,9 @@ const others = s.others.slugs.map((slug) => {
     <SprintCards items={others} />
   </ASection>
 
+  <SprintExtras part="next" />
   <CtaPanel cta={s.cta} />
+  <SprintExtras part="sticky" cta={s.cta.ctas[0]} />
 </A>
 
 <style>

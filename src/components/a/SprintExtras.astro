@@ -1,0 +1,76 @@
+---
+// Sprint page conversion pieces (Freeman, 6 Dec, sprint-page implementation list, Phase 1 + safe Phase 2/3 items):
+// <SprintMeta> under the hero fact strip: trust line, who it's for, "Not sure? Start with a free audit", one real proof link.
+// <NextSteps> before the closing CTA. <StickyCta> on phones once the hero has scrolled away.
+// No outcomes, prices or terms are added: proof links name real case studies only.
+import { AUDIT_FREE } from '../../lib/site';
+export interface Meta { trust?: string | false; who?: string; audit?: boolean; proof?: { label: string; href: string } }
+interface Props { part: 'meta' | 'next' | 'sticky'; meta?: Meta; cta?: { label: string; href: string } }
+const { part, meta = {}, cta } = Astro.props;
+const trust = meta.trust === false ? undefined : meta.trust ?? 'Fixed price. Creative director on every call. Files are yours from day one.';
+---
+{part === 'meta' && (
+  <div class="sx-meta">
+    {trust && <p class="sx-trust">{trust}</p>}
+    {meta.who && <p class="sx-who">{meta.who}</p>}
+    {(meta.audit === true || meta.proof) && (
+      <p class="sx-links">
+        {meta.audit === true && <a href={AUDIT_FREE}>Not sure? Start with a free audit →</a>}
+        {meta.proof && <a href={meta.proof.href}>{meta.proof.label}</a>}
+      </p>
+    )}
+  </div>
+)}
+{part === 'next' && (
+  <section class="a-wrap a-sec is-tight">
+    <div class="sx-next">
+      <p class="a-eyebrow">What happens next</p>
+      <ol>
+        <li><b>Tell us</b><span>Send the form: what you need and when.</span></li>
+        <li><b>We review</b><span>Chris reads it. We reply within one business day.</span></li>
+        <li><b>Short call</b><span>We check the fit and quote a fixed price.</span></li>
+        <li><b>Clear next step</b><span>A start date, or a better fit if a sprint isn’t right.</span></li>
+      </ol>
+    </div>
+  </section>
+)}
+{part === 'sticky' && cta && (
+  <Fragment>
+    <a class="sx-sticky" href={cta.href} aria-hidden="true" tabindex="-1">{cta.label}</a>
+    <script is:inline>
+      (function () {
+        var b = document.querySelector('.sx-sticky'), h = document.querySelector('.a-hero'), f = document.querySelector('.a-cta, footer');
+        if (!b || !h) return;
+        function upd() {
+          var past = h.getBoundingClientRect().bottom < 0;
+          var atEnd = f && f.getBoundingClientRect().top < window.innerHeight;
+          var on = past && !atEnd;
+          b.classList.toggle('is-on', on); b.setAttribute('aria-hidden', on ? 'false' : 'true'); b.tabIndex = on ? 0 : -1;
+        }
+        window.addEventListener('scroll', upd, { passive: true }); upd();
+      })();
+    </script>
+  </Fragment>
+)}
+<style is:global>
+  .sx-meta{margin-top:22px;display:grid;gap:8px}
+  .sx-trust{margin:0;font-size:15px;color:var(--a-ink);font-weight:500}
+  .a-hero__panel.is-dark .sx-trust,.a-hero__panel:not(.is-type) .sx-trust{color:inherit}
+  .sx-who{margin:0;font-size:15px;color:var(--a-g600);max-width:62ch}
+  .sx-links{margin:4px 0 0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px}
+  .sx-links a{color:var(--a-teal-deep);text-decoration:underline;text-underline-offset:3px}
+  .sx-next{background:var(--a-well);border-radius:var(--a-r-panel);padding:clamp(24px,4vw,48px)}
+  .sx-next ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:sx}
+  .sx-next li{counter-increment:sx;display:grid;gap:6px}
+  .sx-next li::before{content:counter(sx,decimal-leading-zero);font-size:13px;color:var(--a-g600)}
+  .sx-next b{font-weight:500;font-size:18px}
+  .sx-next span{color:var(--a-g600);font-size:15px;line-height:1.45}
+  @media (max-width:900px){.sx-next ol{grid-template-columns:1fr 1fr}}
+  @media (max-width:520px){.sx-next ol{grid-template-columns:1fr}}
+  .sx-sticky{display:none}
+  @media (max-width:760px){
+    .sx-sticky{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:40;justify-content:center;align-items:center;height:52px;border-radius:12px;background:var(--a-ink);color:#fff;text-decoration:none;font-size:16px;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 12px 32px -12px rgba(11,12,13,.5);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+    .sx-sticky.is-on{opacity:1;transform:none;pointer-events:auto}
+  }
+  @media (prefers-reduced-motion:reduce){.sx-sticky{transition:none}}
+</style>

@@ -11,6 +11,7 @@ import FeatureWork from '../../components/a/FeatureWork.astro';
 import SprintCards from '../../components/a/SprintCards.astro';
 import Faq from '../../components/a/Faq.astro';
 import CtaPanel from '../../components/a/CtaPanel.astro';
+import SprintExtras from '../../components/a/SprintExtras.astro';
 import { brandSprint as b, sprints } from '../../data/sprints';
 import { area } from '../../data/areas';
 import { rich, nn } from '../../lib/rich';
@@ -25,6 +26,7 @@ feature.item = { ...feature.item, caps: undefined, img: { src: feature.item.img.
 <A title="Brand Sprint · Sprints · Dunn Creative" description="A Brand Sprint from Dunn Creative: a logo system, color, type and real pieces of your brand in use, in ten working days.">
   <AHero hero={b.hero}>
     <FactStrip facts={b.facts} style="margin-top:28px" />
+    <SprintExtras part="meta" meta={{ who: 'For founder-led and family-run businesses whose brand hasn’t caught up with their work.', proof: { label: 'Ironwood Homes — logo system, brand guide and production files.', href: '/work/ironwood-homes/' } }} />
     <p style="margin-top:20px"><a class="a-quiet" href="/sprints/">← All sprints</a></p>
   </AHero>
 
@@ -87,5 +89,7 @@ feature.item = { ...feature.item, caps: undefined, img: { src: feature.item.img.
     <SprintCards items={others} />
   </ASection>
 
+  <SprintExtras part="next" />
   <CtaPanel cta={b.cta} />
+  <SprintExtras part="sticky" cta={b.cta.ctas[0]} />
 </A>

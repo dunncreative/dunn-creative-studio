@@ -7,7 +7,7 @@
 // Every "Start" link passes its sprint to the contact form: /contact/?sprint=<key> (the form preselects it).
 // Brand Sprint rhythm settled by Freeman: check-ins on days 1, 3, 5, 8 and 10.
 import type { Btn, Cta, Hero, HeroImage, Step } from '../lib/a';
-import { FREE_AUDIT_LINE, TALK } from '../lib/site';
+import { FREE_AUDIT_LINE, TALK, AUDIT_FREE } from '../lib/site';
 
 /** Locked (v06 §4): on every card and in the FAQ. */
 export const PRICE_LINE = 'Fixed price, quoted on one call.';
@@ -87,14 +87,14 @@ export const sprintsCta: Cta = {
 };
 
 // ---------- Brand Sprint ----------
-const startBrand: Btn = { label: 'Start a sprint', href: `${startHref('brand')}#form`, style: 'teal' };
+const startBrand: Btn = { label: 'Start a Brand Sprint →', href: `${startHref('brand')}#form`, style: 'teal' };
 
 export const brandSprint = {
   hero: {
     eyebrow: 'Sprints · 02 · Brand Sprint',
     title: 'A brand in ten working *days.*',
     line: 'Logo system, color, type and three applications from the menu, plus the guidelines and files your team needs to run with it.',
-    ctas: [startBrand, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
+    ctas: [startBrand, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
     small: true,
   } as HeroIn,
@@ -181,7 +181,7 @@ export const brandSprint = {
 // ---------- AI Workflow Sprint ----------
 // v06 §4 "AI Workflow Sprint: spec (Locked)" and the Appendix, converted from the AI for Teams area page
 // (src/data/areas.ts, ai-for-teams). Everything marked v06 below is verbatim from the brief.
-const startAi: Btn = { label: 'Start a sprint', href: `${startHref('ai')}#form`, style: 'teal' };
+const startAi: Btn = { label: 'Start an AI Workflow Sprint →', href: `${startHref('ai')}#form`, style: 'teal' };
 
 /** Locked (v06 §4). */
 export const AI_DATA_LINE = 'Where a tool allows it, we set it up so your files aren’t used to train models, and we tell you which settings we used. Client imagery uses commercially safe models.';
@@ -192,7 +192,7 @@ export const aiSprint = {
     eyebrow: 'Sprints · 06 · AI Workflow Sprint',
     title: 'Our pipeline, your *team.*',
     line: 'We map how your team makes creative, then set up the pipeline.',
-    ctas: [startAi, { label: 'See what’s included', href: '#included', style: 'ink-o' }],
+    ctas: [startAi, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
     small: true,
   } as HeroIn,
