@@ -63,7 +63,7 @@ const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', hre
 
 export const sprintsHero: HeroIn = {
   eyebrow: 'Sprints',
-  title: 'Senior work, on a fixed *date.*',
+  title: 'Senior work, *on a fixed date.*',
   line: 'Fixed scope, a day-by-day plan, and the creative director on every call. Start with an Audit if you’re not sure which you need.',
   ctas: [{ label: 'Start a sprint', href: TALK, style: 'teal' }, auditBtn('ink-o')],
   height: 460,
@@ -92,7 +92,7 @@ const startBrand: Btn = { label: 'Start a Brand Sprint →', href: `${startHref(
 export const brandSprint = {
   hero: {
     eyebrow: 'Sprints · 02 · Brand Sprint',
-    title: 'A brand in ten working *days.*',
+    title: 'A brand in *ten working days.*',
     line: 'Logo system, color, type and three applications from the menu, plus the guidelines and files your team needs to run with it.',
     ctas: [startBrand, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,
@@ -190,7 +190,7 @@ export const aiSprint = {
   description: 'The AI Workflow Sprint from Dunn Creative: in two weeks we map how your team makes creative, set up the pipeline in your accounts, build a prompt and template library for up to three output types, and train your team.',
   hero: {
     eyebrow: 'Sprints · 06 · AI Workflow Sprint',
-    title: 'Our pipeline, your *team.*',
+    title: 'Our pipeline, *your team.*',
     line: 'We map how your team makes creative, then set up the pipeline.',
     ctas: [startAi, { label: 'Not sure? Start with a free audit →', href: AUDIT_FREE, style: 'text' }],
     height: 460,

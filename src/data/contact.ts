@@ -8,7 +8,7 @@ import { FREE_AUDIT_LINE } from '../lib/site';
 /** v06 §2: Contact takes a type-only hero panel (the DC-logo moon art is off the sales pages). */
 export const contactHero: Omit<Hero, 'image'> = {
   eyebrow: 'Contact',
-  title: 'Tell us what you’re *building.*',
+  title: 'Tell us *what you’re building.*',
   line: 'We’ll review it and follow up with the best next step.',
   ctas: [{ label: 'Start the form ↓', href: '#form', style: 'teal' }, { label: 'Get a free audit', href: '#audit', style: 'ink-o' }],
   height: 460,

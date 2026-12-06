@@ -8,7 +8,7 @@
 // Retired as areas (v06 §3): Marketing Creative (→ Content & Campaigns), AI Creative (→ Content & Campaigns) and
 // AI for Teams (→ /sprints/ai-workflow-sprint/). Their old routes 301 in netlify.toml.
 //
-// Markup in strings (src/lib/rich.ts): *accent word* (one per headline). No prices anywhere: the locked price
+// Markup in strings (src/lib/rich.ts): *accent phrase* (one per hero headline, two to four words, ~25–50% of the line). No prices anywhere: the locked price
 // line only. No [[To come]] chips (v06 §6: no "Terms To come" in the How to buy it panel).
 import type { Btn, BuyPanel, Cta, Feature, Hero, Offer, Step } from '../lib/a';
 import { AUDIT_FREE, TALK } from '../lib/site';
