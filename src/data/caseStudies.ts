@@ -89,7 +89,7 @@ export const caseStudies: CaseStudy[] = [
         [dp('dvd-menu-main.webp', 2400, 1350, 'Deeper DVD main menu: the film title over a snowy forest with Play, Chapters and Extras', 'DVD menu: main.'), dp('dvd-menu-chapters.webp', 2400, 1350, 'Deeper DVD chapters menu listing the movie chapters', 'DVD menu: chapters.')],
         [dp('dvd-menu-extras.webp', 2400, 1350, 'Deeper DVD extra features menu', 'DVD menu: extras.'), dp('dvd-menu-unplugged.webp', 2400, 1350, 'Deeper Unplugged DVD menu listing short segments', 'DVD menu: Deeper Unplugged.')],
       ] },
-      { id: 'delivered', title: 'What Chris made', tags: ['Art direction', 'Packaging', 'Poster', 'Magazine ads', 'DVD menu', 'Marketing collateral'] },
+      { id: 'made', title: 'What Chris made' },
       { id: 'delivered', title: 'What we delivered', tags: ['Art direction', 'Packaging', 'Poster', 'Magazine ads', 'DVD menu', 'Marketing collateral'] },
     ],
   },
