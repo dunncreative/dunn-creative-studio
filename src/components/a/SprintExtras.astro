@@ -13,10 +13,10 @@ const trust = meta.trust === false ? undefined : meta.trust ?? 'Fixed price. Cre
   <div class="sx-meta">
     {trust && <p class="sx-trust">{trust}</p>}
     {meta.who && <p class="sx-who">{meta.who}</p>}
-    {(meta.audit !== false || meta.proof) && (
+    {(meta.audit === true || meta.proof) && (
       <p class="sx-links">
-        {meta.audit !== false && <a href={AUDIT_FREE}>Not sure? Start with a free audit →</a>}
-        {meta.proof && <a href={meta.proof.href}>{meta.proof.label} →</a>}
+        {meta.audit === true && <a href={AUDIT_FREE}>Not sure? Start with a free audit →</a>}
+        {meta.proof && <a href={meta.proof.href}>{meta.proof.label}</a>}
       </p>
     )}
   </div>

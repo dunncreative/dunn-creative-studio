@@ -92,6 +92,9 @@ h1.a-d em,.a-it{font-family:var(--a-serif);font-style:italic;font-weight:400;fon
 .a-btn.is-ink:hover{background:#2a2c2e;color:var(--a-white)}
 .a-btn.is-ink-o{color:var(--a-ink);border-color:var(--a-ink);background:transparent}
 .a-btn.is-ink-o:hover{background:var(--a-ink);color:var(--a-white)}
+/* Quiet text action beside a primary button (sprint pages: "Not sure? Start with a free audit →"). */
+.a-btn.is-text{border-color:transparent;background:transparent;color:var(--a-teal-deep);text-decoration:underline;text-underline-offset:3px;padding-left:6px;padding-right:6px}
+.a-btn.is-text:hover{background:transparent;color:var(--a-ink)}
 @media (max-width:420px){.a-btn{white-space:normal;text-align:center}}
 
 /* ---------- Header B v2: clean at the top, floats on scroll (Freeman, 3 Dec; canvas "Header B v2 · spec") ----------
