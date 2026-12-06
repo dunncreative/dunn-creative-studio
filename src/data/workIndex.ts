@@ -48,7 +48,8 @@ export const work: WorkEntry[] = [
 export const workHero: Hero = {
   eyebrow: 'Work · 6 projects',
   title: 'Work that *holds up.*',
-  line: 'Brands, websites and films for founder-led businesses, outdoor brands and filmmakers. 20+ years of it, from Teton Gravity Research to a home builder in Star Valley.',
+  // Freeman, 6 Dec (Decision 'Work page hero: new description copy'): exact text, no comma before 'and film'.
+  line: 'Selected brand systems, websites, campaigns and film for founder-led businesses. Built to last, and to grow with them.',
   // README hero mapping (proposed by Claude, Freeman can swap): Dunn-Creative-Graphics-Armor-009-Wide.
   image: { src: '/images/heroes/work-hero-cd-armor.webp', w: 1536, h: 1024, pos: 'center 40%' },
   ctas: [{ label: 'Start a project', href: TALK, style: 'light' }, { label: 'Get a free audit', href: AUDIT_FREE, style: 'light-o' }],

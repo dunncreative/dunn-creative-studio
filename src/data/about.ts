@@ -32,7 +32,8 @@ export const aboutLed = {
   eyebrow: '02 · Led by Chris Dunn',
   title: 'Twenty years where the work had to *deliver.*',
   body: '20+ years in creative direction, brand, web and content, most of it in action sports, film and lifestyle, where the work has to look as good as the footage. That standard comes to every Dunn Creative project.',
-  portrait: { src: `${A}/about/chris-dunn-portrait-about.webp`, alt: 'Chris Dunn, creative director', w: 900, h: 900 },
+  // Freeman, 6 Dec (portrait Decision C): the Home portrait on About too, at the Home size.
+  portrait: { src: '/v2/assets/chris-portrait.webp', alt: 'Chris Dunn, creative director', w: 900, h: 900 },
   caption: ['Chris Dunn', `Owner and creative director · ${PLACE}`] as [string, string],
   credits: [
     ['Teton Gravity Research', 'Senior creative roles'],
