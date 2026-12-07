@@ -3,7 +3,7 @@
 // Audit → Sprint → Retainer, email link).
 import type { Cta, HeroImage, Step } from '../../lib/a';
 import { rich } from '../../lib/rich';
-import { EMAIL } from '../../lib/site';
+import { EMAIL, PRICE_NOTE } from '../../lib/site';
 import ABtns from './ABtns.astro';
 import Steps from './Steps.astro';
 interface Props { cta: Cta; image?: HeroImage; steps?: Step[]; mail?: boolean; id?: string }
@@ -34,7 +34,12 @@ const { cta, image, steps, mail = false, id = 'talk' } = Astro.props;
         <h2 class="a-d" set:html={rich(cta.title)} />
         {cta.lead && <p class="a-cta__lead" set:html={rich(cta.lead)} />}
       </div>
-      <ABtns items={cta.ctas} />
+      {cta.from ? (
+        <div class="a-cta__act">
+          <ABtns items={cta.ctas} />
+          <p class="a-cta__price">From <b>{cta.from}</b> · {PRICE_NOTE}</p>
+        </div>
+      ) : <ABtns items={cta.ctas} />}
     </div>
   )}
 </section>

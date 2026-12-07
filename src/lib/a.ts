@@ -45,7 +45,7 @@ export interface BuyPanel {
   big?: boolean;
 }
 
-export interface Cta { eyebrow?: string; title: string; lead?: string; ctas: Btn[] }
+export interface Cta { eyebrow?: string; title: string; lead?: string; ctas: Btn[]; /** Small "From $X" line under the buttons (sprint pages). */ from?: string }
 
 export interface WorkItem {
   slug: string;

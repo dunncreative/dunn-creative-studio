@@ -7,7 +7,7 @@
 // Every "Start" link passes its sprint to the contact form: /contact/?sprint=<key> (the form preselects it).
 // Brand Sprint rhythm settled by Freeman: check-ins on days 1, 3, 5, 8 and 10.
 import type { Btn, Cta, Hero, HeroImage, Step } from '../lib/a';
-import { FREE_AUDIT_LINE, TALK, AUDIT_FREE } from '../lib/site';
+import { FREE_AUDIT_LINE, TALK, AUDIT_FREE, FROM_PRICE } from '../lib/site';
 
 /** Locked (v06 §4): on every card and in the FAQ. */
 export const PRICE_LINE = 'Fixed price, quoted on one call.';
@@ -172,6 +172,7 @@ export const brandSprint = {
   },
   cta: {
     eyebrow: 'Start a Brand Sprint',
+    from: FROM_PRICE.brand,
     title: CLOSING_CTA,
     lead: 'One call. We’ll check the fit, confirm the sprint and agree your start week.',
     ctas: [startBrand, auditBtn('dark-o')],

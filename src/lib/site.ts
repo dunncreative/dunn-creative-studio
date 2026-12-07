@@ -91,3 +91,9 @@ export const SERVICE_AREAS = [
 export const BUYER_LINE = 'Dunn Creative works with founder-led and family-run businesses whose brand hasn’t caught up with their work: outdoor and lifestyle brands, filmmakers and athletes, wellness studios and retreats, and established local companies ready to modernize.';
 /** Trust line (Freeman, 6 Dec). */
 export const TRUST_LINE = 'Fixed price. Creative director on every call. Files are yours from day one.';
+
+// Public "From" prices on sprint pages (Freeman, 7 Dec). Taken from the Starter-tier floors of his old offerings page
+// (Dropbox 00_Brand-Brain/Pricing-References) so the start is lower while the pipeline is light. Change them here only.
+// AI Workflow Sprint and Film Campaign Sprint are held: no price shown until Freeman sets one.
+export const FROM_PRICE = { brand: '$2,500', web: '$3,500', deck: '$2,000', retainer: '$2,500/month' } as const;
+export const PRICE_NOTE = 'Fixed price, quoted on one call.';
