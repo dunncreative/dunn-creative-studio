@@ -318,6 +318,9 @@ a.a-card:hover .a-go{background:var(--a-ink);color:var(--a-white);border-color:v
 .a-cta.is-image .a-steps__t{font-weight:400;font-size:26px;letter-spacing:-.035em;font-variation-settings:'opsz' 32;margin:8px 0}
 .a-cta.is-image .a-steps__p{color:#D0D2D4}
 .a-cta__base{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:44px}
+.a-cta__act{display:grid;gap:16px}
+.a-cta__price{margin:0;font-size:14px;color:var(--a-g400)}
+.a-cta__price b{color:var(--a-white);font-weight:500}
 .a-cta__mail{color:var(--a-white)!important;font-size:15px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5)}
 @media (max-width:760px){
   .a-cta.is-image{min-height:0}

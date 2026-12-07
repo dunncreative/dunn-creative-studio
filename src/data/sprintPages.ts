@@ -9,7 +9,7 @@
 import type { Btn, Cta, Hero, HeroImage, Step } from '../lib/a';
 import type { Meta } from '../components/a/SprintExtras.astro';
 import { CLOSING_CTA, PRICE_LINE, startHref } from './sprints';
-import { FREE_AUDIT_LINE, AUDIT_FREE } from '../lib/site';
+import { FREE_AUDIT_LINE, AUDIT_FREE, FROM_PRICE } from '../lib/site';
 
 type HeroIn = Omit<Hero, 'image'> & { image?: HeroImage };
 const auditBtn = (style: Btn['style']): Btn => ({ label: 'Get a free audit', href: `${startHref('audit')}#form`, style });
@@ -131,6 +131,7 @@ export const webSprint: SprintPage = {
   },
   cta: {
     eyebrow: 'Start a Web Sprint',
+    from: FROM_PRICE.web,
     title: CLOSING_CTA,
     lead: 'One call. We’ll check the fit, confirm the size and agree your start week.',
     ctas: [startWeb, auditBtn('dark-o')],
@@ -234,6 +235,7 @@ export const deckSprint: SprintPage = {
   },
   cta: {
     eyebrow: 'Start a Pitch Deck Sprint',
+    from: FROM_PRICE.deck,
     title: CLOSING_CTA,
     lead: 'One call. We’ll check the fit, confirm the deck and agree your start week.',
     ctas: [startDeck, auditBtn('dark-o')],
@@ -486,6 +488,7 @@ export const retainerPage: SprintPage = {
   },
   cta: {
     eyebrow: 'Start the Creative Retainer',
+    from: FROM_PRICE.retainer,
     title: CLOSING_CTA,
     lead: 'One call. We’ll check the fit and agree how the retainer runs.',
     ctas: [startRetainer, auditBtn('dark-o')],
